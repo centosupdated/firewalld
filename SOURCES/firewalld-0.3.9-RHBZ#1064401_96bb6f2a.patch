@@ -1,0 +1,19 @@
+commit 96bb6f2abb012e2043a4cef8d4dca71c98a76b73
+Author: Jiri Popelka <jpopelka@redhat.com>
+Date:   Tue Feb 11 18:58:11 2014 +0100
+
+    firewall-cmd(1): fix typo
+
+diff --git a/doc/xml/firewall-cmd.xml b/doc/xml/firewall-cmd.xml
+index 869b1e4..a74c795 100644
+--- a/doc/xml/firewall-cmd.xml
++++ b/doc/xml/firewall-cmd.xml
+@@ -78,7 +78,7 @@
+           <term><option>--help</option></term>
+           <listitem>
+ 	    <para>
+-	      Prints a short help text and exists.
++	      Prints a short help text and exits.
+ 	    </para>
+ 	  </listitem>
+ 	</varlistentry>

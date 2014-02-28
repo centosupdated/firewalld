@@ -1,7 +1,7 @@
 Summary: A firewall daemon with D-BUS interface providing a dynamic firewall
 Name: firewalld
-Version: 0.3.8
-Release: 1%{?dist}
+Version: 0.3.9
+Release: 7%{?dist}
 URL: http://fedorahosted.org/firewalld
 License: GPLv2+
 Group: System Environment/Base
@@ -9,6 +9,30 @@ Source0: https://fedorahosted.org/released/firewalld/%{name}-%{version}.tar.bz2
 %if 0%{?fedora} > 17
 Patch0: firewalld-0.2.6-MDNS-default.patch
 %endif
+Patch1: firewalld-0.3.9-RHBZ#1054270_36a54c11.patch
+Patch2: firewalld-0.3.9-RHBZ#1054289_80946eb1.patch
+Patch3: firewalld-0.3.9-RHBZ#1054289_48b6c1b7.patch
+Patch4: firewalld-0.3.9-RHBZ#1054289_5043e7d8.patch
+Patch5: firewalld-0.3.9-RHBZ#1054289_0f23c071.patch
+Patch6: firewalld-0.3.9-RHBZ#1054289_91e32f1c.patch
+Patch7: firewalld-0.3.9-RHBZ#1054415_7f1f7e79.patch
+Patch8: firewalld-0.3.9-RHBZ#1057628_c01ec3db.patch
+Patch9: firewalld-0.3.9-RHBZ#1057629_2dc9c4ab_9c56a72b.patch
+Patch10: firewalld-0.3.9-RHBZ#1057684_b77b00ba.patch
+Patch11: firewalld-0.3.9-RHBZ#1058339_b2b5b88c.patch
+Patch12: firewalld-0.3.9-RHBZ#1064386_2f435f7a_b270c289_89e03476.patch
+Patch13: firewalld-0.3.9-RHBZ#1058853_85f0beed.patch
+Patch14: firewalld-0.3.9-RHBZ#1058791_d4779272_ffc70ef5_a9770f96.patch
+Patch15: firewalld-0.3.9-RHBZ#1064401_96bb6f2a.patch
+Patch16: firewalld-0.3.9-RHBZ#993740_3f1b42f3.patch
+Patch17: firewalld-0.3.9-RHBZ#993782_d545084d.patch
+Patch18: firewalld-0.3.9-RHBZ#1030330.patch
+Patch19: firewalld-0.3.9-RHBZ#1067639_d6b16d44.patch
+Patch20: firewalld-0.3.9-RHBZ#1067652_59b0e97a.patch
+Patch21: firewalld-0.3.9-RHBZ#1068148_2afef77d.patch
+Patch22: firewalld-0.3.9-RHBZ#1059800.patch
+Patch23: firewalld-0.3.9-RHBZ#1070683_80d94d0_86539a2.patch
+
 BuildArch: noarch
 BuildRequires: desktop-file-utils
 BuildRequires: gettext
@@ -20,14 +44,8 @@ BuildRequires: docbook-style-xsl
 Requires: dbus-python
 Requires: python-slip-dbus
 Requires: python-decorator
-%if 0%{?fedora} > 17 || 0%{?rhel} > 6
 Requires: pygobject3-base
-%else
-Requires: pygobject3
-%endif
 Requires: iptables, ebtables
-Requires(post): chkconfig
-Requires(preun): chkconfig
 Requires(post): systemd
 Requires(preun): systemd
 Requires(postun): systemd
@@ -43,11 +61,7 @@ Requires: %{name} = %{version}-%{release}
 Requires: firewall-config = %{version}-%{release}
 Requires: hicolor-icon-theme
 Requires: gtk3
-%if 0%{?fedora} > 17 || 0%{?rhel} > 6
 Requires: pygobject3-base
-%else
-Requires: pygobject3
-%endif
 
 %description -n firewall-applet
 The firewall panel applet provides a status information of firewalld and also 
@@ -59,11 +73,7 @@ Group: System Environment/Base
 Requires: %{name} = %{version}-%{release}
 Requires: hicolor-icon-theme
 Requires: gtk3
-%if 0%{?fedora} > 17 || 0%{?rhel} > 6
 Requires: pygobject3-base
-%else
-Requires: pygobject3
-%endif
 
 %description -n firewall-config
 The firewall configuration application provides an configuration interface for 
@@ -74,6 +84,30 @@ firewalld.
 %if 0%{?fedora} > 17
 %patch0 -p1
 %endif
+%patch1 -p1 -b .RHBZ#1054270_36a54c11
+%patch2 -p1 -b .RHBZ#1054289_80946eb1
+%patch3 -p1 -b .RHBZ#1054289_48b6c1b7
+%patch4 -p1 -b .RHBZ#1054289_5043e7d8
+%patch5 -p1 -b .RHBZ#1054289_0f23c071
+%patch6 -p1 -b .RHBZ#1054289_91e32f1c
+%patch7 -p1 -b .RHBZ#1054415_7f1f7e79
+%patch8 -p1 -b .RHBZ#1057628_c01ec3db
+#-b .RHBZ#1057629_2dc9c4ab_9c56a72b
+%patch9 -p1 
+%patch10 -p1 -b .RHBZ#1057684_b77b00ba
+%patch11 -p1 -b .RHBZ#1058339_b2b5b88c
+%patch12 -p1 -b .RHBZ#1064386_2f435f7a_b270c289_89e03476
+%patch13 -p1 -b .RHBZ#1058853_85f0beed
+%patch14 -p1 -b .RHBZ#1058791_d4779272_ffc70ef5_a9770f96
+%patch15 -p1 -b .RHBZ#1064401_96bb6f2a
+%patch16 -p1 -b .RHBZ#993740_3f1b42f3
+%patch17 -p1 -b .RHBZ#993782_d545084d
+%patch18 -p1 -b .RHBZ#1030330
+%patch19 -p1 -b .RHBZ#1067639_d6b16d44
+%patch20 -p1 -b .RHBZ#1067652_59b0e97a
+%patch21 -p1 -b .RHBZ#1068148_2afef77d
+%patch22 -p1 -b .RHBZ#1059800
+%patch23 -p1 -b .RHBZ#1070683
 
 %build
 %configure --enable-sysconfig
@@ -189,6 +223,66 @@ fi
 %{_mandir}/man1/firewall-config*.1*
 
 %changelog
+* Fri Feb 28 2014 Jiri Popelka <jpopelka@redhat.com> - 0.3.9-7
+- firewall-cmd: prevent argparse from parsing iptables options (RHBZ#1070683)
+
+* Wed Feb 26 2014 Jiri Popelka <jpopelka@redhat.com> - 0.3.9-6
+- firewall-offline-cmd: options from 'firewall-cmd --permanent *' (RHBZ#1059800)
+
+* Sun Feb 23 2014 Thomas Woerner <twoerner@redhat.com> - 0.3.9-5
+- fixed rich language log level (RHBZ#993740)
+- firewall-config: use simple tool to change zones for connections (RHBZ#993782)
+- translations update (RHBZ#1030330)
+- firewall-config: fixed service and icmptype name dulications (RHBZ#1067639)
+- allow router advertisements for IPv6 rpfilter (RHBZ#1067652)
+- firewall-applet: allow to bind connections to the defaut zone (RHBZ#1068148)
+
+* Wed Feb 12 2014 Thomas Woerner <twoerner@redhat.com> - 0.3.9-4
+- firewall-config creates unloadable config; port forwarding broken
+  (RHBZ#1057628)
+- Network connection is lost after changing Zones Default Target to DROP
+  (RHBZ#1057629)
+- permanently adding rich rule with audit creates unloadable config XML
+  (RHBZ#1057684)
+- firewalld input_zones has default rule for public zone (RHBZ#1058339)
+- firewall-cmd is not able to add and remove zones, services and icmptypes
+  (RHBZ#1064386)
+- firewall-config leaves deleted services shown if they were in use
+  (RHBZ#1058853)
+- firewall-cmd does not allow user to change zone default target (RHBZ#1058791)
+- firewall-cmd man page has a typo in --help description (RHBZ#1064401)
+
+* Fri Jan 17 2014 Thomas Woerner <twoerner@redhat.com> - 0.3.9-3
+- fixed enforcing of trusted, drop and block zones (RHBZ#1054415)
+
+* Thu Jan 16 2014 Thomas Woerner <twoerner@redhat.com> - 0.3.9-2
+- fixed rich rules (RHBZ#1054270)
+- fixed small defects in firewall-cmd and firewall-config (RHBZ#1054289)
+
+* Wed Jan 15 2014 Thomas Woerner <twoerner@redhat.com> - 0.3.9-1
+- rebase to 0.3.9 version:
+- translation updates
+- New IPv6_rpfilter setting to enable source address validation (RHBZ#847707)
+- Do not mix original and customized zones in case of target changes,
+  apply only used zones
+- firewall-cmd: fix --*_lockdown_whitelist_uid to work with uid 0
+- Don't show main window maximized. (RHBZ#1046811)
+- Use rmmod instead of 'modprobe -r' (RHBZ#1031102)
+- Deprecate 'enabled' attribute of 'masquerade' element
+- firewall-config: new zone was added twice to the list
+- firewalld.dbus(5)
+- Enable python shebang fix again
+- firewall/client: handle_exceptions: Use loop in decorator
+- firewall-offline-cmd: Do not mask firewalld service with disabled option
+- firewall-config: richRuleDialogActionRejectType Entry -> ComboBox
+- Rich_Rule: fix parsing of reject element (RHBZ#1027373)
+- Show combined zones in permanent configuration (RHBZ#1002016)
+- firewall-cmd(1): document exit code 2 and colored output (RHBZ#1028507)
+- firewall-config: fix RHBZ#1028853
+
+* Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 0.3.8-2
+- Mass rebuild 2013-12-27
+
 * Tue Nov 05 2013 Jiri Popelka <jpopelka@redhat.com> - 0.3.8-1
 - fix memory leaks
 - New option --debug-gc

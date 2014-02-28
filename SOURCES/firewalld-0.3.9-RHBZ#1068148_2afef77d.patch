@@ -1,0 +1,30 @@
+commit 2afef77d20f2df78aa8b527ef89a765eecf88074
+Author: Thomas Woerner <twoerner@redhat.com>
+Date:   Wed Feb 19 13:54:32 2014 +0100
+
+    firewall-applet: ZoneConnectionEditor is missing the Default Zone entry
+
+diff --git a/src/firewall-applet b/src/firewall-applet
+index fc0e479..d2e9444 100755
+--- a/src/firewall-applet
++++ b/src/firewall-applet
+@@ -128,6 +128,7 @@ class ZoneConnectionEditor(Gtk.Dialog):
+ 
+         self.combo = Gtk.ComboBoxText()
+         zones = self.fw.getZones()
++        self.combo.append_text(_("Default Zone"))
+         for zone in zones:
+             self.combo.append_text(zone)
+         vbox.pack_start(self.combo, True, True, 0)
+@@ -152,7 +153,10 @@ class ZoneConnectionEditor(Gtk.Dialog):
+             self.combo_changed(None)
+ 
+     def get_zone(self):
+-        return self.combo.get_active_text()
++        text = self.combo.get_active_text()
++        if text == _("Default Zone"):
++            text = ""
++        return text
+ 
+     def run(self):
+         result = super(ZoneConnectionEditor, self).run()
