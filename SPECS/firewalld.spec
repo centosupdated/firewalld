@@ -1,7 +1,7 @@
 Summary: A firewall daemon with D-BUS interface providing a dynamic firewall
 Name: firewalld
 Version: 0.3.9
-Release: 7%{?dist}
+Release: 11%{?dist}
 URL: http://fedorahosted.org/firewalld
 License: GPLv2+
 Group: System Environment/Base
@@ -32,6 +32,26 @@ Patch20: firewalld-0.3.9-RHBZ#1067652_59b0e97a.patch
 Patch21: firewalld-0.3.9-RHBZ#1068148_2afef77d.patch
 Patch22: firewalld-0.3.9-RHBZ#1059800.patch
 Patch23: firewalld-0.3.9-RHBZ#1070683_80d94d0_86539a2.patch
+Patch24: firewalld-0.3.9-RHBZ#993655.patch
+Patch25: firewalld-0.3.9-RHBZ#993650.patch
+Patch26: firewalld-0.3.9-RHBZ#994044.patch
+Patch27: firewalld-0.3.9-RHBZ#1048119.patch
+Patch28: firewalld-0.3.9-RHBZ#1057095.patch
+Patch29: firewalld-0.3.9-RHBZ#1075675.patch
+Patch30: firewalld-0.3.9-RHBZ#1097765.patch
+Patch31: firewalld-0.3.9-RHBZ#1111573.patch
+Patch32: firewalld-0.3.9-RHBZ#1135634.patch
+Patch33: firewalld-0.3.9-RHBZ#1097841.patch
+Patch34: firewalld-0.3.9-RHBZ#1099065.patch
+Patch35: firewalld-0.3.9-RHBZ#1127706.patch
+Patch36: firewalld-0.3.9-RHBZ#1120212.patch
+Patch37: firewalld-0.3.9-RHBZ#1112742.patch
+Patch38: firewalld-0.3.9-RHBZ#1058794.patch
+Patch39: firewalld-0.3.9-RHBZ#1061809.patch
+Patch40: firewalld-0.3.9-RHBZ#993650_add.patch
+Patch41: firewalld-0.3.9-RHBZ#1127706_add.patch
+Patch42: firewalld-0.3.9-RHBZ#993650_add2.patch
+Patch43: firewalld-0.3.9-RHBZ#1057095_add.patch
 
 BuildArch: noarch
 BuildRequires: desktop-file-utils
@@ -41,6 +61,7 @@ BuildRequires: intltool
 BuildRequires: glib2, glib2-devel
 BuildRequires: systemd-units
 BuildRequires: docbook-style-xsl
+BuildRequires: libxslt
 Requires: dbus-python
 Requires: python-slip-dbus
 Requires: python-decorator
@@ -108,9 +129,31 @@ firewalld.
 %patch21 -p1 -b .RHBZ#1068148_2afef77d
 %patch22 -p1 -b .RHBZ#1059800
 %patch23 -p1 -b .RHBZ#1070683
+%patch24 -p1 -b .RHBZ#993655
+%patch25 -p1 -b .RHBZ#993650
+%patch26 -p1 -b .RHBZ#994044
+%patch27 -p1 -b .RHBZ#1048119
+%patch28 -p1 -b .RHBZ#1057095
+%patch29 -p1 -b .RHBZ#1075675
+%patch30 -p1 -b .RHBZ#1097765
+%patch31 -p1 -b .RHBZ#1111573
+#-b .RHBZ#1135634
+%patch32 -p1
+%patch33 -p1 -b .RHBZ#1097841
+%patch34 -p1 -b .RHBZ#1099065
+%patch35 -p1 -b .RHBZ#1127706
+%patch36 -p1 -b .RHBZ#1120212
+%patch37 -p1 -b .RHBZ#1112742
+%patch38 -p1 -b .RHBZ#1058794
+%patch39 -p1 -b .RHBZ#1061809
+%patch40 -p1 -b .RHBZ#993650_add
+%patch41 -p1 -b .RHBZ#1127706_add
+%patch42 -p1 -b .RHBZ#993650_add2
+%patch43 -p1 -b .RHBZ#1057095_add
 
 %build
 %configure --enable-sysconfig
+make
 
 %install
 make install DESTDIR=%{buildroot}
@@ -223,6 +266,38 @@ fi
 %{_mandir}/man1/firewall-config*.1*
 
 %changelog
+* Tue Jan 13 2015 Thomas Woerner <twoerner@redhat.com> - 0.3.9-11
+- added missing upstream commit 265bfe90 for (RHBZ#993650)
+- also add log message in the firewall-cmd output (RHBZ#1057095)
+
+* Mon Oct 20 2014 Thomas Woerner <twoerner@redhat.com> - 0.3.9-10
+- additional upstream commits for (RHBZ#993650)
+- additional upstream commits for (RHBZ#1127706)
+
+* Tue Oct  7 2014 Thomas Woerner <twoerner@redhat.com> - 0.3.9-9
+- added lost runtime passthrough check and reverse patch (RHBZ#993650)
+
+* Mon Sep 29 2014 Thomas Woerner <twoerner@redhat.com> - 0.3.9-8
+- fixed GUI missing name of active zone (RHBZ#993655)
+- recreate man pages at build time (RHBZ#1071303)
+  - fixes rich language log level (RHBZ#993740)
+  - fixes typo in firewall-cmd man page (RHBZ#1064401)
+- new support to save runtime as permanent (RHBZ#993650)
+- new cli --timeout time specifiers support (RHBZ#994044)
+- updated translations (RHBZ#1048119) (RHBZ#1083592)
+- more descriptive error message in case of mistakes in iptables (RHBZ#1057095)
+- use apparent name for default target (RHBZ#1075675)
+- simplified firewalld usage on servers by dropping at_console (RHBZ#1097765)
+- fixed enable/disable of lockdown (RHBZ#1111573)
+- new Satellite 6 service (RHBZ#1135634)
+- fixed inconsistent color usage for firewall-cmd messages (RHBZ#1097841)
+- fixed missing -Es in lockdown whitelist firewall-config command (RHBZ#1099065)
+- unified runtime and permanent D-Bus API (RHBZ#1127706)
+- fixed missing update of the connections menu in firewall-config (RHBZ#1120212)
+- better docs for interface bindings in firewalld and NetworkManager (RHBZ#1112742)
+- firewall-config: Show target REJECT (RHBZ#1058794)
+- fixed inconsistent PolicyKit domain usage in main D-Bus interface (RHBZ#1061809)
+
 * Fri Feb 28 2014 Jiri Popelka <jpopelka@redhat.com> - 0.3.9-7
 - firewall-cmd: prevent argparse from parsing iptables options (RHBZ#1070683)
 
