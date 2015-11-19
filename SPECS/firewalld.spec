@@ -1,7 +1,7 @@
 Summary: A firewall daemon with D-BUS interface providing a dynamic firewall
 Name: firewalld
 Version: 0.3.9
-Release: 11%{?dist}
+Release: 14%{?dist}
 URL: http://fedorahosted.org/firewalld
 License: GPLv2+
 Group: System Environment/Base
@@ -52,6 +52,22 @@ Patch40: firewalld-0.3.9-RHBZ#993650_add.patch
 Patch41: firewalld-0.3.9-RHBZ#1127706_add.patch
 Patch42: firewalld-0.3.9-RHBZ#993650_add2.patch
 Patch43: firewalld-0.3.9-RHBZ#1057095_add.patch
+Patch44: firewalld-0.3.9-RHBZ#994479.patch
+Patch45: firewalld-0.3.9-RHBZ#1122739,1128563.patch
+Patch46: firewalld-0.3.9-RHBZ#1142741.patch
+Patch47: firewalld-0.3.9-RHBZ#1150656.patch
+Patch48: firewalld-0.3.9-RHBZ#1150659.patch
+Patch49: firewalld-0.3.9-RHBZ#1161745.patch
+Patch50: firewalld-0.3.9-RHBZ#1164605.patch
+Patch51: firewalld-0.3.9-RHBZ#1176813.patch
+Patch52: firewalld-0.3.9-RHBZ#1182671.patch
+Patch53: firewalld-0.3.9-RHBZ#1183008.patch
+Patch54: firewalld-0.3.9-RHBZ#1183688.patch
+Patch55: firewalld-0.3.9-RHBZ#1194382.patch
+Patch56: firewalld-0.3.9-RHBZ#1206490.patch
+Patch57: firewalld-0.3.9-RHBZ#1217678.patch
+Patch58: firewalld-0.3.9-RHBZ#1261502.patch
+Patch59: firewalld-0.3.9-RHBZ#1254531.patch
 
 BuildArch: noarch
 BuildRequires: desktop-file-utils
@@ -150,6 +166,26 @@ firewalld.
 %patch41 -p1 -b .RHBZ#1127706_add
 %patch42 -p1 -b .RHBZ#993650_add2
 %patch43 -p1 -b .RHBZ#1057095_add
+%patch44 -p1 -b .RHBZ#994479
+chmod 0750 config/xmlschema/check.sh
+%patch45 -p1 -b .RHBZ#1122739,1128563
+%patch46 -p1 -b .RHBZ#1142741
+%patch47 -p1
+%patch48 -p1
+%patch49 -p1 -b .RHBZ#1161745
+%patch50 -p1 -b .RHBZ#1164605
+%patch51 -p1 -b .RHBZ#1176813
+%patch52 -p1 -b .RHBZ#1182671
+%patch53 -p1 -b .RHBZ#1183008
+%patch54 -p1 -b .RHBZ#1183688
+%patch55 -p1
+%patch56 -p1
+%patch57 -p1 -b .RHBZ#1217678
+%patch58 -p1 -b .RHBZ#1261502
+chmod 0755 src/tests/firewall-cmd_test.sh
+#-b .RHBZ#1254531
+%patch59 -p1
+
 
 %build
 %configure --enable-sysconfig
@@ -218,9 +254,12 @@ fi
 %attr(0750,root,root) %dir %{_prefix}/lib/firewalld/icmptypes
 %attr(0750,root,root) %dir %{_prefix}/lib/firewalld/services
 %attr(0750,root,root) %dir %{_prefix}/lib/firewalld/zones
+%attr(0750,root,root) %dir %{_prefix}/lib/firewalld/xmlschema
 %{_prefix}/lib/firewalld/icmptypes/*.xml
 %{_prefix}/lib/firewalld/services/*.xml
 %{_prefix}/lib/firewalld/zones/*.xml
+%attr(0750,root,root) %{_prefix}/lib/firewalld/xmlschema/check.sh
+%{_prefix}/lib/firewalld/xmlschema/*.xsd
 %attr(0750,root,root) %dir %{_sysconfdir}/firewalld
 %config(noreplace) %{_sysconfdir}/firewalld/firewalld.conf
 %config(noreplace) %{_sysconfdir}/firewalld/lockdown-whitelist.xml
@@ -266,6 +305,32 @@ fi
 %{_mandir}/man1/firewall-config*.1*
 
 %changelog
+* Tue Sep 15 2015 Thomas Woerner <twoerner@redhat.com> - 0.3.9-14
+- Fixed file mode of schema configuration file verifier check.sh als in files
+  (RHBZ#994479)
+
+* Fri Sep 11 2015 Thomas Woerner <twoerner@redhat.com> - 0.3.9-13
+- Fixed file mode of schema configuration file verifier check.sh (RHBZ#994479)
+- Include upstream testsuite in SRPM package (RHBZ#1261502)
+- Added missing ports to RH-Satellite-6 mservice (RHBZ#1254531)
+
+* Mon Jul  6 2015 Thomas Woerner <twoerner@redhat.com> - 0.3.9-12
+- New schema configuration file verifier (RHBZ#994479)
+- More information about interface handling with and without NetworkManager
+  (RHBZ#1122739) (RHBZ#1128563)
+- Apply all rich rules for non-default targets (RHBZ#1142741)
+- New iscsi service (RHBZ#1150656)
+- New rsync service (RHBZ#1150659)
+- ipXtables: use -w or -w2 if supported (RHBZ#1161745)
+- Do not use ipv6header for protocol matching. (RHBZ#1164605)
+- Iptables does not like limit of 1/d (RHBZ#1176813)
+- Fix readdition of removed permanent direct settings (RHBZ#1182671)
+- Fix bugs found by upstream test suite (RHBZ#1183008)
+- Fix polkit auth for query and get passthroughs methods (RHBZ#1183688)
+- New vdsm service (RHBZ#1194382)
+- New freeipa services (RHBZ#1206490)
+- Add missing parts to firewall-offline-cmd man page (RHBZ#1217678)
+
 * Tue Jan 13 2015 Thomas Woerner <twoerner@redhat.com> - 0.3.9-11
 - added missing upstream commit 265bfe90 for (RHBZ#993650)
 - also add log message in the firewall-cmd output (RHBZ#1057095)

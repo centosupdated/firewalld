@@ -1,0 +1,11 @@
+diff -up firewalld-0.3.9/config/services/RH-Satellite-6.xml.RHBZ#1254531 firewalld-0.3.9/config/services/RH-Satellite-6.xml
+--- firewalld-0.3.9/config/services/RH-Satellite-6.xml.RHBZ#1254531	2015-09-09 17:20:48.513883419 +0200
++++ firewalld-0.3.9/config/services/RH-Satellite-6.xml	2015-09-10 16:45:47.218281022 +0200
+@@ -4,6 +4,7 @@
+   <description>Red Hat Satellite 6 is a systems management server that can be used to configure new systems, subscribe to updates, and maintain installations in distributed environments.</description>
+   <port protocol="tcp" port="80"/>
+   <port protocol="tcp" port="443"/>
++  <port protocol="tcp" port="5646-5647"/>
+   <port protocol="tcp" port="5671"/>
+   <port protocol="tcp" port="8140"/>
+   <port protocol="tcp" port="8080"/>
