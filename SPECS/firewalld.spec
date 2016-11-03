@@ -1,73 +1,38 @@
-Summary: A firewall daemon with D-BUS interface providing a dynamic firewall
-Name: firewalld
-Version: 0.3.9
-Release: 14%{?dist}
-URL: http://fedorahosted.org/firewalld
-License: GPLv2+
-Group: System Environment/Base
-Source0: https://fedorahosted.org/released/firewalld/%{name}-%{version}.tar.bz2
-%if 0%{?fedora} > 17
-Patch0: firewalld-0.2.6-MDNS-default.patch
+%if (0%{?fedora} >= 13 || 0%{?rhel} > 7)
+%global with_python3 1
+%if (0%{?fedora} >= 23 || 0%{?rhel} >= 8)
+%global use_python3 1
 %endif
-Patch1: firewalld-0.3.9-RHBZ#1054270_36a54c11.patch
-Patch2: firewalld-0.3.9-RHBZ#1054289_80946eb1.patch
-Patch3: firewalld-0.3.9-RHBZ#1054289_48b6c1b7.patch
-Patch4: firewalld-0.3.9-RHBZ#1054289_5043e7d8.patch
-Patch5: firewalld-0.3.9-RHBZ#1054289_0f23c071.patch
-Patch6: firewalld-0.3.9-RHBZ#1054289_91e32f1c.patch
-Patch7: firewalld-0.3.9-RHBZ#1054415_7f1f7e79.patch
-Patch8: firewalld-0.3.9-RHBZ#1057628_c01ec3db.patch
-Patch9: firewalld-0.3.9-RHBZ#1057629_2dc9c4ab_9c56a72b.patch
-Patch10: firewalld-0.3.9-RHBZ#1057684_b77b00ba.patch
-Patch11: firewalld-0.3.9-RHBZ#1058339_b2b5b88c.patch
-Patch12: firewalld-0.3.9-RHBZ#1064386_2f435f7a_b270c289_89e03476.patch
-Patch13: firewalld-0.3.9-RHBZ#1058853_85f0beed.patch
-Patch14: firewalld-0.3.9-RHBZ#1058791_d4779272_ffc70ef5_a9770f96.patch
-Patch15: firewalld-0.3.9-RHBZ#1064401_96bb6f2a.patch
-Patch16: firewalld-0.3.9-RHBZ#993740_3f1b42f3.patch
-Patch17: firewalld-0.3.9-RHBZ#993782_d545084d.patch
-Patch18: firewalld-0.3.9-RHBZ#1030330.patch
-Patch19: firewalld-0.3.9-RHBZ#1067639_d6b16d44.patch
-Patch20: firewalld-0.3.9-RHBZ#1067652_59b0e97a.patch
-Patch21: firewalld-0.3.9-RHBZ#1068148_2afef77d.patch
-Patch22: firewalld-0.3.9-RHBZ#1059800.patch
-Patch23: firewalld-0.3.9-RHBZ#1070683_80d94d0_86539a2.patch
-Patch24: firewalld-0.3.9-RHBZ#993655.patch
-Patch25: firewalld-0.3.9-RHBZ#993650.patch
-Patch26: firewalld-0.3.9-RHBZ#994044.patch
-Patch27: firewalld-0.3.9-RHBZ#1048119.patch
-Patch28: firewalld-0.3.9-RHBZ#1057095.patch
-Patch29: firewalld-0.3.9-RHBZ#1075675.patch
-Patch30: firewalld-0.3.9-RHBZ#1097765.patch
-Patch31: firewalld-0.3.9-RHBZ#1111573.patch
-Patch32: firewalld-0.3.9-RHBZ#1135634.patch
-Patch33: firewalld-0.3.9-RHBZ#1097841.patch
-Patch34: firewalld-0.3.9-RHBZ#1099065.patch
-Patch35: firewalld-0.3.9-RHBZ#1127706.patch
-Patch36: firewalld-0.3.9-RHBZ#1120212.patch
-Patch37: firewalld-0.3.9-RHBZ#1112742.patch
-Patch38: firewalld-0.3.9-RHBZ#1058794.patch
-Patch39: firewalld-0.3.9-RHBZ#1061809.patch
-Patch40: firewalld-0.3.9-RHBZ#993650_add.patch
-Patch41: firewalld-0.3.9-RHBZ#1127706_add.patch
-Patch42: firewalld-0.3.9-RHBZ#993650_add2.patch
-Patch43: firewalld-0.3.9-RHBZ#1057095_add.patch
-Patch44: firewalld-0.3.9-RHBZ#994479.patch
-Patch45: firewalld-0.3.9-RHBZ#1122739,1128563.patch
-Patch46: firewalld-0.3.9-RHBZ#1142741.patch
-Patch47: firewalld-0.3.9-RHBZ#1150656.patch
-Patch48: firewalld-0.3.9-RHBZ#1150659.patch
-Patch49: firewalld-0.3.9-RHBZ#1161745.patch
-Patch50: firewalld-0.3.9-RHBZ#1164605.patch
-Patch51: firewalld-0.3.9-RHBZ#1176813.patch
-Patch52: firewalld-0.3.9-RHBZ#1182671.patch
-Patch53: firewalld-0.3.9-RHBZ#1183008.patch
-Patch54: firewalld-0.3.9-RHBZ#1183688.patch
-Patch55: firewalld-0.3.9-RHBZ#1194382.patch
-Patch56: firewalld-0.3.9-RHBZ#1206490.patch
-Patch57: firewalld-0.3.9-RHBZ#1217678.patch
-Patch58: firewalld-0.3.9-RHBZ#1261502.patch
-Patch59: firewalld-0.3.9-RHBZ#1254531.patch
+%endif
+
+Summary: A firewall daemon with D-Bus interface providing a dynamic firewall
+Name: firewalld
+Version: 0.4.3.2
+Release: 8%{?dist}
+URL:     http://www.firewalld.org
+License: GPLv2+
+Source0: https://fedorahosted.org/released/firewalld/%{name}-%{version}.tar.bz2
+Patch0: firewalld-0.4.3.2-exitcodes_rhbz#1357050.patch
+Patch1: firewalld-0.4.3.2-traceback_no_args_rhbz#1357063.patch
+Patch2: firewalld-0.4.3.2-source_bindings_docs_rhbz#1357888.patch
+Patch3: firewalld-0.4.3.2-use_stderr_rhbz#1360894.patch
+Patch4: firewalld-0.4.3.2-no_query_methods_rhbz#1360871.patch
+Patch5: firewalld-0.4.3.2-gettext_rhbz#1361612.patch
+Patch6: firewalld-0.4.3.2-ifcfg-parser_rhbz#1362171.patch
+Patch7: firewalld-0.4.3.2-ipset-entries-from-file_rhbz#1365198.patch
+Patch8: firewalld-0.4.3.2-settings-auth_rhbz#1357098.patch
+Patch9: firewalld-0.4.3.2-CVE-2016-5410_rhbz#1359296.patch
+Patch10: firewalld-0.4.3.2-use_stderr_addition_rhbz#1360894.patch
+Patch12: firewalld-0.4.3.2-failed_systembus_rhbz#1367038.patch
+Patch13: firewalld-0.4.3.2-ALREADY_ENABLED_rhbz#1366654.patch
+Patch14: firewalld-0.4.3.2-firewall-cmd_help_rhbz#1367171.patch
+Patch15: firewalld-0.4.3.2-not_authorized_rhbz#1368549.patch
+Patch16: firewalld-0.4.3.2-get_set_description_rhbz#1368949.patch
+Patch17: firewalld-0.4.3.2-load_helpers_rhbz#1371116.patch
+Patch18: firewalld-0.4.3.2-tolerate_ipv6_rpfilter_fail_rhbz#1285769.patch
+Patch19: firewalld-0.4.3.2-set_rules_copy_fix_rhbz#1373260.patch
+Patch20: firewalld-0.4.3.2-translation_update_rhbz#1273296.patch
+Patch21: firewalld-0.4.3.2-exclude_firewallctl_rhbz#1374799.patch
 
 BuildArch: noarch
 BuildRequires: desktop-file-utils
@@ -78,27 +43,82 @@ BuildRequires: glib2, glib2-devel
 BuildRequires: systemd-units
 BuildRequires: docbook-style-xsl
 BuildRequires: libxslt
+BuildRequires:  python2-devel
+BuildRequires: iptables, ebtables, ipset
+%if 0%{?with_python3}
+BuildRequires:  python3-devel
+%endif #0%{?with_python3}
+Requires: iptables, ebtables, ipset
+Requires(post): systemd
+Requires(preun): systemd
+Requires(postun): systemd
+Requires: firewalld-filesystem = %{version}-%{release}
+%if 0%{?use_python3}
+Requires: python3-firewall  = %{version}-%{release}
+%else #0%{?use_python3}
+Requires: python-firewall  = %{version}-%{release}
+%endif #0%{?use_python3}
+Conflicts: selinux-policy < 3.13.1-89
+Conflicts: squid < 7:3.5.10-1
+Conflicts: NetworkManager < 1:1.4.0-3.el7
+
+%description
+firewalld is a firewall service daemon that provides a dynamic customizable 
+firewall with a D-Bus interface.
+
+%package -n python-firewall
+Summary: Python2 bindings for firewalld
+Provides: python2-firewall
+Obsoletes: python2-firewall
 Requires: dbus-python
 Requires: python-slip-dbus
 Requires: python-decorator
 Requires: pygobject3-base
-Requires: iptables, ebtables
-Requires(post): systemd
-Requires(preun): systemd
-Requires(postun): systemd
+Conflicts: %{name} < 0.3.14
 
-%description
-firewalld is a firewall service daemon that provides a dynamic customizable 
-firewall with a D-BUS interface.
+%description -n python-firewall
+Python2 bindings for firewalld.
+
+%if 0%{?with_python3}
+%package -n python3-firewall
+Summary: Python3 bindings for firewalld
+Requires: python3-dbus
+Requires: python3-slip-dbus
+Requires: python3-decorator
+%if (0%{?fedora} >= 23 || 0%{?rhel} >= 8)
+Requires: python3-gobject-base
+%else
+Requires: python3-gobject
+%endif
+Conflicts: %{name} < 0.3.14
+
+%description -n python3-firewall
+Python3 bindings for firewalld.
+%endif #0%{?with_python3}
+
+%package -n firewalld-filesystem
+Summary: Firewalld directory layout and rpm macros
+Conflicts: %{name} < 0.3.13
+
+%description -n firewalld-filesystem
+This package provides directories and rpm macros which
+are required by other packages that add firewalld configuration files.
 
 %package -n firewall-applet
 Summary: Firewall panel applet
-Group: System Environment/Base
 Requires: %{name} = %{version}-%{release}
 Requires: firewall-config = %{version}-%{release}
 Requires: hicolor-icon-theme
-Requires: gtk3
+%if 0%{?use_python3}
+Requires: python3-PyQt4
+Requires: python3-gobject
+%else
+Requires: PyQt4
 Requires: pygobject3-base
+%endif
+Requires: libnotify
+Requires: NetworkManager-libnm
+Requires: dbus-x11
 
 %description -n firewall-applet
 The firewall panel applet provides a status information of firewalld and also 
@@ -106,11 +126,16 @@ the firewall settings.
 
 %package -n firewall-config
 Summary: Firewall configuration application
-Group: System Environment/Base
 Requires: %{name} = %{version}-%{release}
 Requires: hicolor-icon-theme
 Requires: gtk3
+%if 0%{?use_python3}
+Requires: python3-gobject
+%else
 Requires: pygobject3-base
+%endif
+Requires: NetworkManager-libnm
+Requires: dbus-x11
 
 %description -n firewall-config
 The firewall configuration application provides an configuration interface for 
@@ -118,81 +143,66 @@ firewalld.
 
 %prep
 %setup -q
-%if 0%{?fedora} > 17
-%patch0 -p1
-%endif
-%patch1 -p1 -b .RHBZ#1054270_36a54c11
-%patch2 -p1 -b .RHBZ#1054289_80946eb1
-%patch3 -p1 -b .RHBZ#1054289_48b6c1b7
-%patch4 -p1 -b .RHBZ#1054289_5043e7d8
-%patch5 -p1 -b .RHBZ#1054289_0f23c071
-%patch6 -p1 -b .RHBZ#1054289_91e32f1c
-%patch7 -p1 -b .RHBZ#1054415_7f1f7e79
-%patch8 -p1 -b .RHBZ#1057628_c01ec3db
-#-b .RHBZ#1057629_2dc9c4ab_9c56a72b
-%patch9 -p1 
-%patch10 -p1 -b .RHBZ#1057684_b77b00ba
-%patch11 -p1 -b .RHBZ#1058339_b2b5b88c
-%patch12 -p1 -b .RHBZ#1064386_2f435f7a_b270c289_89e03476
-%patch13 -p1 -b .RHBZ#1058853_85f0beed
-%patch14 -p1 -b .RHBZ#1058791_d4779272_ffc70ef5_a9770f96
-%patch15 -p1 -b .RHBZ#1064401_96bb6f2a
-%patch16 -p1 -b .RHBZ#993740_3f1b42f3
-%patch17 -p1 -b .RHBZ#993782_d545084d
-%patch18 -p1 -b .RHBZ#1030330
-%patch19 -p1 -b .RHBZ#1067639_d6b16d44
-%patch20 -p1 -b .RHBZ#1067652_59b0e97a
-%patch21 -p1 -b .RHBZ#1068148_2afef77d
-%patch22 -p1 -b .RHBZ#1059800
-%patch23 -p1 -b .RHBZ#1070683
-%patch24 -p1 -b .RHBZ#993655
-%patch25 -p1 -b .RHBZ#993650
-%patch26 -p1 -b .RHBZ#994044
-%patch27 -p1 -b .RHBZ#1048119
-%patch28 -p1 -b .RHBZ#1057095
-%patch29 -p1 -b .RHBZ#1075675
-%patch30 -p1 -b .RHBZ#1097765
-%patch31 -p1 -b .RHBZ#1111573
-#-b .RHBZ#1135634
-%patch32 -p1
-%patch33 -p1 -b .RHBZ#1097841
-%patch34 -p1 -b .RHBZ#1099065
-%patch35 -p1 -b .RHBZ#1127706
-%patch36 -p1 -b .RHBZ#1120212
-%patch37 -p1 -b .RHBZ#1112742
-%patch38 -p1 -b .RHBZ#1058794
-%patch39 -p1 -b .RHBZ#1061809
-%patch40 -p1 -b .RHBZ#993650_add
-%patch41 -p1 -b .RHBZ#1127706_add
-%patch42 -p1 -b .RHBZ#993650_add2
-%patch43 -p1 -b .RHBZ#1057095_add
-%patch44 -p1 -b .RHBZ#994479
-chmod 0750 config/xmlschema/check.sh
-%patch45 -p1 -b .RHBZ#1122739,1128563
-%patch46 -p1 -b .RHBZ#1142741
-%patch47 -p1
-%patch48 -p1
-%patch49 -p1 -b .RHBZ#1161745
-%patch50 -p1 -b .RHBZ#1164605
-%patch51 -p1 -b .RHBZ#1176813
-%patch52 -p1 -b .RHBZ#1182671
-%patch53 -p1 -b .RHBZ#1183008
-%patch54 -p1 -b .RHBZ#1183688
-%patch55 -p1
-%patch56 -p1
-%patch57 -p1 -b .RHBZ#1217678
-%patch58 -p1 -b .RHBZ#1261502
-chmod 0755 src/tests/firewall-cmd_test.sh
-#-b .RHBZ#1254531
-%patch59 -p1
+%patch0 -p1 -b .exitcodes_rhbz#1357050
+%patch1 -p1 -b .traceback_no_args_rhbz#1357063
+%patch2 -p1 -b .source_bindings_docs_rhbz#1357888
+%patch3 -p1 -b .use_stderr_rhbz#1360894
+%patch4 -p1 -b .no_query_methods_rhbz#1360871
+%patch5 -p1 -b .gettext_rhbz#1361612
+%patch6 -p1 -b .ifcfg-parser_rhbz#1362171
+%patch7 -p1 -b .ipset-entries-from-file_rhbz#1365198
+%patch8 -p1 -b .settings-auth_rhbz#1357098
+%patch9 -p1 -b .CVE-2016-5410_rhbz#1359296
+%patch10 -p1 -b .use_stderr_addition_rhbz#1360894
+%patch12 -p1 -b .failed_systembus_rhbz#1367038
+%patch13 -p1 -b .ALREADY_ENABLED_rhbz#1366654
+%patch14 -p1 -b .firewall-cmd_help_rhbz#1367171
+%patch15 -p1 -b .not_authorized_rhbz#1368549
+%patch16 -p1 -b .get_set_description_rhbz#1368949
+%patch17 -p1 -b .load_helpers_rhbz#1371116
+%patch18 -p1 -b .tolerate_ipv6_rpfilter_fail_rhbz#1285769
+%patch19 -p1 -b .set_rules_copy_fix_rhbz#1373260
+%patch20 -p1 -b .translation_update_rhbz#1273296
+%patch21 -p1 -b .exclude_firewallctl_rhbz#1374799
 
+%if 0%{?with_python3}
+rm -rf %{py3dir}
+cp -a . %{py3dir}
+%if 0%{?use_python3}
+sed -i -e 's|/usr/bin/python -Es|%{__python3} -Es|' %{py3dir}/fix_python_shebang.sh
+sed -i 's|/usr/bin/python|%{__python3}|' %{py3dir}/config/lockdown-whitelist.xml
+%endif #0%{?use_python3}
+%endif #0%{?with_python3}
 
 %build
-%configure --enable-sysconfig
+autoreconf --force -v --install --symlink
+%configure --enable-sysconfig --enable-rpmmacros
 make
 
+%if 0%{?with_python3}
+pushd %{py3dir}
+autoreconf --force -v --install --symlink
+%configure --enable-sysconfig --enable-rpmmacros PYTHON=%{__python3}
+make
+popd
+%endif #0%{?with_python3}
+
 %install
-make install DESTDIR=%{buildroot}
+%if 0%{?use_python3}
+make -C src install-nobase_dist_pythonDATA PYTHON=%{__python2} DESTDIR=%{buildroot}
+%else
+make install PYTHON=%{__python2} DESTDIR=%{buildroot}
+%endif #0%{?use_python3}
+
+%if 0%{?with_python3}
+pushd %{py3dir}
+%if 0%{?use_python3}
+make install PYTHON=%{__python3} DESTDIR=%{buildroot}
+%else
+make -C src install-nobase_dist_pythonDATA PYTHON=%{__python3} DESTDIR=%{buildroot}
+%endif #0%{?use_python3}
+popd
+%endif #0%{?with_python3}
 
 desktop-file-install --delete-original \
   --dir %{buildroot}%{_sysconfdir}/xdg/autostart \
@@ -249,16 +259,11 @@ fi
 %{_bindir}/firewall-offline-cmd
 %dir %{_datadir}/bash-completion/completions
 %{_datadir}/bash-completion/completions/firewall-cmd
-%defattr(0640,root,root)
-%attr(0750,root,root) %dir %{_prefix}/lib/firewalld
-%attr(0750,root,root) %dir %{_prefix}/lib/firewalld/icmptypes
-%attr(0750,root,root) %dir %{_prefix}/lib/firewalld/services
-%attr(0750,root,root) %dir %{_prefix}/lib/firewalld/zones
-%attr(0750,root,root) %dir %{_prefix}/lib/firewalld/xmlschema
 %{_prefix}/lib/firewalld/icmptypes/*.xml
+%{_prefix}/lib/firewalld/ipsets/README
 %{_prefix}/lib/firewalld/services/*.xml
 %{_prefix}/lib/firewalld/zones/*.xml
-%attr(0750,root,root) %{_prefix}/lib/firewalld/xmlschema/check.sh
+%{_prefix}/lib/firewalld/xmlschema/check.sh
 %{_prefix}/lib/firewalld/xmlschema/*.xsd
 %attr(0750,root,root) %dir %{_sysconfdir}/firewalld
 %config(noreplace) %{_sysconfdir}/firewalld/firewalld.conf
@@ -266,32 +271,72 @@ fi
 %attr(0750,root,root) %dir %{_sysconfdir}/firewalld/icmptypes
 %attr(0750,root,root) %dir %{_sysconfdir}/firewalld/services
 %attr(0750,root,root) %dir %{_sysconfdir}/firewalld/zones
+%dir %{_datadir}/firewalld
+%dir %{_datadir}/firewalld/tests
+%{_datadir}/firewalld/tests
 %defattr(0644,root,root)
 %config(noreplace) %{_sysconfdir}/sysconfig/firewalld
 #%attr(0755,root,root) %{_initrddir}/firewalld
 %{_unitdir}/firewalld.service
 %config(noreplace) %{_sysconfdir}/dbus-1/system.d/FirewallD.conf
+%{_datadir}/polkit-1/actions/org.fedoraproject.FirewallD1.desktop.policy
+%{_datadir}/polkit-1/actions/org.fedoraproject.FirewallD1.server.policy
 %{_datadir}/polkit-1/actions/org.fedoraproject.FirewallD1.policy
-%attr(0755,root,root) %dir %{python_sitelib}/firewall
-%attr(0755,root,root) %dir %{python_sitelib}/firewall/config
-%attr(0755,root,root) %dir %{python_sitelib}/firewall/core
-%attr(0755,root,root) %dir %{python_sitelib}/firewall/core/io
-%attr(0755,root,root) %dir %{python_sitelib}/firewall/server
-%{python_sitelib}/firewall/*.py*
-%{python_sitelib}/firewall/config/*.py*
-%{python_sitelib}/firewall/core/*.py*
-%{python_sitelib}/firewall/core/io/*.py*
-%{python_sitelib}/firewall/server/*.py*
 %{_mandir}/man1/firewall*cmd*.1*
 %{_mandir}/man1/firewalld*.1*
 %{_mandir}/man5/firewall*.5*
+
+%files -n python-firewall
+%attr(0755,root,root) %dir %{python2_sitelib}/firewall
+%attr(0755,root,root) %dir %{python2_sitelib}/firewall/config
+%attr(0755,root,root) %dir %{python2_sitelib}/firewall/core
+%attr(0755,root,root) %dir %{python2_sitelib}/firewall/core/io
+%attr(0755,root,root) %dir %{python2_sitelib}/firewall/server
+%{python2_sitelib}/firewall/*.py*
+%{python2_sitelib}/firewall/config/*.py*
+%{python2_sitelib}/firewall/core/*.py*
+%{python2_sitelib}/firewall/core/io/*.py*
+%{python2_sitelib}/firewall/server/*.py*
+
+%if 0%{?with_python3}
+%files -n python3-firewall
+%attr(0755,root,root) %dir %{python3_sitelib}/firewall
+%attr(0755,root,root) %dir %{python3_sitelib}/firewall/__pycache__
+%attr(0755,root,root) %dir %{python3_sitelib}/firewall/config
+%attr(0755,root,root) %dir %{python3_sitelib}/firewall/config/__pycache__
+%attr(0755,root,root) %dir %{python3_sitelib}/firewall/core
+%attr(0755,root,root) %dir %{python3_sitelib}/firewall/core/__pycache__
+%attr(0755,root,root) %dir %{python3_sitelib}/firewall/core/io
+%attr(0755,root,root) %dir %{python3_sitelib}/firewall/core/io/__pycache__
+%attr(0755,root,root) %dir %{python3_sitelib}/firewall/server
+%attr(0755,root,root) %dir %{python3_sitelib}/firewall/server/__pycache__
+%{python3_sitelib}/firewall/__pycache__/*.py*
+%{python3_sitelib}/firewall/*.py*
+%{python3_sitelib}/firewall/config/*.py*
+%{python3_sitelib}/firewall/config/__pycache__/*.py*
+%{python3_sitelib}/firewall/core/*.py*
+%{python3_sitelib}/firewall/core/__pycache__/*.py*
+%{python3_sitelib}/firewall/core/io/*.py*
+%{python3_sitelib}/firewall/core/io/__pycache__/*.py*
+%{python3_sitelib}/firewall/server/*.py*
+%{python3_sitelib}/firewall/server/__pycache__/*.py*
+%endif #0%{?with_python3}
+
+%files -n firewalld-filesystem
+%dir %{_prefix}/lib/firewalld
+%dir %{_prefix}/lib/firewalld/icmptypes
+%dir %{_prefix}/lib/firewalld/services
+%dir %{_prefix}/lib/firewalld/zones
+%dir %{_prefix}/lib/firewalld/xmlschema
+%{_rpmconfigdir}/macros.d/macros.firewalld
 
 %files -n firewall-applet
 %{_bindir}/firewall-applet
 %defattr(0644,root,root)
 %{_sysconfdir}/xdg/autostart/firewall-applet.desktop
+%dir %{_sysconfdir}/firewall
+%{_sysconfdir}/firewall/applet.conf
 %{_datadir}/icons/hicolor/*/apps/firewall-applet*.*
-%{_datadir}/glib-2.0/schemas/org.fedoraproject.FirewallApplet.gschema.xml
 %{_mandir}/man1/firewall-applet*.1*
 
 %files -n firewall-config
@@ -299,12 +344,135 @@ fi
 %defattr(0644,root,root)
 %{_datadir}/firewalld/firewall-config.glade
 %{_datadir}/firewalld/gtk3_chooserbutton.py*
+%{_datadir}/firewalld/gtk3_niceexpander.py*
 %{_datadir}/applications/firewall-config.desktop
+%{_datadir}/appdata/firewall-config.appdata.xml
 %{_datadir}/icons/hicolor/*/apps/firewall-config*.*
 %{_datadir}/glib-2.0/schemas/org.fedoraproject.FirewallConfig.gschema.xml
 %{_mandir}/man1/firewall-config*.1*
 
 %changelog
+* Mon Sep 12 2016 Thomas Woerner <twoerner@redhat.com> - 0.4.3.2-8
+- Exclude firewallctl (RHBZ#1374799)
+
+* Tue Sep  6 2016 Thomas Woerner <twoerner@redhat.com> - 0.4.3.2-7
+- Tolerate ipv6_rpfilter fail (RHBZ#1285769)
+- Fix set_rules to copy the rule before extracting the table (RHBZ#1373260)
+- Translation update (RHBZ#1273296)
+- Conflict with NetworkManager < 1:1.4.0-3.el7 (RHBZ#1366288)
+
+* Tue Aug 30 2016 Thomas Woerner <twoerner@redhat.com> - 0.4.3.2-6
+- Do not use exit code 254 for {ALREADY,NOT}_ENABLED sequences (RHBZ#1366654)
+- Fail with NOT_AUTHORIZED if authorization fails (RHBZ#1368549)
+- firewall-cmd: Fix get and set description for permanent zones (RHBZ#1368949)
+- Fix loading of service helpers in active zones (RHBZ#1371116)
+
+* Tue Aug 16 2016 Thomas Woerner <twoerner@redhat.com> - 0.4.3.2-5
+- Print errors and warnings to stderr additional patch (RHBZ#1360894)
+- Fixed trace back in firewallctl (RHBZ#1367155)
+- Fix client crash if systembus can not be aquired (RHBZ#1367038)
+- Make ALREADY_ENABLED a warning (RHBZ#1366654)
+- Added conflict to old squid package providing the squid.service file
+  (RHBZ#1366308)
+- Fixed firewall-cmd help typo (RHBZ#1367171)
+
+* Wed Aug 10 2016 Thomas Woerner <twoerner@redhat.com> - 0.4.3.2-4
+- Fixed firewall-config gettext usage (RHBZ#1361612)
+- Fixed ifcfg file reader and writer (RHBZ#1362171)
+- Fixed loading ipset entries from file in commands (RHBZ#1365198)
+- Added conflicts to old main package to sub packages (RHBZ#1361669)
+- Do not show settings of zones etc. without authentication (RHBZ#1357098)
+- Fixed CVE-2016-5410 (RHBZ#1359296)
+
+* Thu Jul 28 2016 Thomas Woerner <twoerner@redhat.com> - 0.4.3.2-3
+- Fix test suite for command change (RHBZ#1360871)
+- Fix test suite with stderr usage (RHBZ#1360894)
+- Rebuild for wrong docdir without version (RHBZ#1057327#c7)
+
+* Wed Jul 27 2016 Thomas Woerner <twoerner@redhat.com> - 0.4.3.2-2
+- Updated conflict for selinux-policy (RHBZ#1304723)
+- Fixed exit codes in command line clients (RHBZ#1357050)
+- Fixed traceback in firewall-cmd without args (RHBZ#1357063)
+- Fixed source docs in man pages and help output (RHBZ#1357888)
+- Fixed rebuild of changed man pages (RHBZ#1360362)
+- Use stderr for errors and warnings in command line tools (RHBZ#1360894)
+- Fixed lockdown not denying invalid commands (RHBZ#1360871)
+
+* Tue Jul  5 2016 Thomas Woerner <twoerner@redhat.com> - 0.4.3.2-1
+- Rebase to 0.4.3.2
+- Fix regression with unavailable optional commands
+- All missing backend messages should be warnings
+- Individual calls for missing restore commands
+- Only one authenticate call for add and remove options and also sequences
+- RH-Satellite-6 service now upstream
+- Conflict for selinux-policy needed to be updated to newer release
+  (RHBZ#1304723)
+
+* Tue Jun 28 2016 Thomas Woerner <twoerner@redhat.com> - 0.4.3.1-1
+- Rebase to 0.4.3.1
+- firewall.command: Fix python3 DBusException message not interable error
+- src/Makefile.am: Fix path in firewall-[offline-]cmd_test.sh while installing
+- firewallctl: Do not trace back on list command without further arguments
+- firewallctl (man1): Added remaining sections zone, service, ..
+- firewallctl: Added runtime-to-permanent, interface and source parser,
+  IndividualCalls setting
+- firewall.server.config: Allow to set IndividualCalls property in config
+  interface
+- Fix missing icmp rules for some zones
+- runProg: Fix issue with running programs
+- firewall-offline-cmd: Fix issues with missing system-config-firewall
+- firewall.core.ipXtables: Split up source and dest addresses for transaction
+- firewall.server.config: Log error in case of loading malformed files in
+  watcher
+- Install and package the firewallctl man page
+
+* Wed Jun 22 2016 Thomas Woerner <twoerner@redhat.com> - 0.4.3-3
+- Readding RH-Satellite-6 service
+
+* Wed Jun 22 2016 Thomas Woerner <twoerner@redhat.com> - 0.4.3-2
+- Fixed typo in Requires(post)
+
+* Wed Jun 22 2016 Thomas Woerner <twoerner@redhat.com> - 0.4.3-1
+- Rebase to 0.4.3
+- Rebase to the new upstream and new release (RHBZ#1302802)
+- New firewallctl command line utility (RHBZ#1147959)
+- Adds radius TCP ports (RHBZ#1219717)
+- XSD enhancements for conflicting tag specification (RHBZ#1296573)
+- Adds port for corosync-qnetd to high-availability service (RHBZ#1347530)
+
+* Tue May 31 2016 Thomas Woerner <twoerner@redhat.com> - 0.4.2-1
+- Rebase to 0.4.2
+- Allows unspecifying zone binding for interfaces in firewall-config
+  (RHBZ#1066037)
+- Adds improved management of zone binding for interfaces, connections and
+  sources (RHBZ#1083626)
+- Adds commands to showing details of zones, services, .. (RHBZ#1147500)
+- Adds a default logging option (RHBZ#1147951)
+- Adds quiet option for firewall-offline-cmd (RHBZ#1220467)
+- Adds support for zone chain usage in direct rules (RHBZ#1136801,
+  RHBZ#1336881)
+- Adds source port support in zones, services and rich rules (RHBZ#1214770)
+- Adds services imap and smtps (RHBZ#1220196)
+- Fixes runtime to permanent migration(RHBZ#1237242)
+- Fixes removal of destination addresses for services in permanent view in
+  firewall-config (RHBZ#1278281)
+- Fixes firewall-config usage over ssh (RHBZ#1281416)
+- Fixes reload disconnects with existing connections (RHBZ#1287449)
+- Fixes ICMP packet drops while reloading (RHBZ#1288177)
+- Adds option to add a new zone, service, .. from existing file (RHBZ#1292926)
+- Adds improved checks for file readers, fixes error reporting of strings
+  containing illegal characters (RHBZ#1303026)
+- Transforms direct.passthrough errors into warnings (RHBZ#1301573)
+- Reduced getprotobyname and getservbyname calls for NIS use (RHBZ#1305434)
+- Fixes (repeated) firewalld reload by sending SIGHUP signal (RHBZ#1313023)
+- Adds After=dbus.service to service file to fix shutdown (RHBZ#1313845)
+- Adds ICMP block inversion support (RHBZ#1325335)
+- Fixes local traffic issue with masquerading in default zone (RHBZ#1326130)
+- Adds destination rich rules without an element (RHBZ#1326462)
+- Fixes reload after default zone change to newly introduced zone (RHBZ#1273888)
+- Fixes start without ipv6_rpfilter module (RHBZ#1285769)
+- Adds log of denied packets option (RHBZ#1322505)
+
 * Tue Sep 15 2015 Thomas Woerner <twoerner@redhat.com> - 0.3.9-14
 - Fixed file mode of schema configuration file verifier check.sh als in files
   (RHBZ#994479)
