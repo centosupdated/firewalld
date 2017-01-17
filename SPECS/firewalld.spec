@@ -8,7 +8,7 @@
 Summary: A firewall daemon with D-Bus interface providing a dynamic firewall
 Name: firewalld
 Version: 0.4.3.2
-Release: 8%{?dist}
+Release: 8.1%{?dist}
 URL:     http://www.firewalld.org
 License: GPLv2+
 Source0: https://fedorahosted.org/released/firewalld/%{name}-%{version}.tar.bz2
@@ -33,6 +33,7 @@ Patch18: firewalld-0.4.3.2-tolerate_ipv6_rpfilter_fail_rhbz#1285769.patch
 Patch19: firewalld-0.4.3.2-set_rules_copy_fix_rhbz#1373260.patch
 Patch20: firewalld-0.4.3.2-translation_update_rhbz#1273296.patch
 Patch21: firewalld-0.4.3.2-exclude_firewallctl_rhbz#1374799.patch
+Patch22: firewalld-0.4.3.2-no_blanked_zone_rhbz#1381314.patch
 
 BuildArch: noarch
 BuildRequires: desktop-file-utils
@@ -164,6 +165,7 @@ firewalld.
 %patch19 -p1 -b .set_rules_copy_fix_rhbz#1373260
 %patch20 -p1 -b .translation_update_rhbz#1273296
 %patch21 -p1 -b .exclude_firewallctl_rhbz#1374799
+%patch22 -p1 -b .no_blanked_zone_rhbz#1381314
 
 %if 0%{?with_python3}
 rm -rf %{py3dir}
@@ -352,6 +354,9 @@ fi
 %{_mandir}/man1/firewall-config*.1*
 
 %changelog
+* Mon Jan  9 2017 Thomas Woerner <twoerner@redhat.com> - 0.4.3.2-8.1
+- Fix ZONE being blanked in ifcfg on reboot (RHBZ#1410860, RHBZ#1381314)
+
 * Mon Sep 12 2016 Thomas Woerner <twoerner@redhat.com> - 0.4.3.2-8
 - Exclude firewallctl (RHBZ#1374799)
 
