@@ -8,7 +8,7 @@
 Summary: A firewall daemon with D-Bus interface providing a dynamic firewall
 Name: firewalld
 Version: 0.4.3.2
-Release: 8.1%{?dist}.2
+Release: 8.1%{?dist}.3
 URL:     http://www.firewalld.org
 License: GPLv2+
 Source0: https://fedorahosted.org/released/firewalld/%{name}-%{version}.tar.bz2
@@ -35,6 +35,7 @@ Patch20: firewalld-0.4.3.2-translation_update_rhbz#1273296.patch
 Patch21: firewalld-0.4.3.2-exclude_firewallctl_rhbz#1374799.patch
 Patch22: firewalld-0.4.3.2-no_blanked_zone_rhbz#1381314.patch
 Patch23: firewalld-0.4.3.2-fix_log_denied_rhbz#1402932.patch
+Patch24: firewalld-0.4.3.2-support_sctp_and_dccp_rhbz#1429808.patch
 
 BuildArch: noarch
 BuildRequires: desktop-file-utils
@@ -168,6 +169,7 @@ firewalld.
 %patch21 -p1 -b .exclude_firewallctl_rhbz#1374799
 %patch22 -p1 -b .no_blanked_zone_rhbz#1381314
 %patch23 -p1 -b .fix_log_denied_rhbz#1402932
+%patch24 -p1 -b .support_sctp_and_dccp_rhbz#1429808
 
 %if 0%{?with_python3}
 rm -rf %{py3dir}
@@ -356,6 +358,10 @@ fi
 %{_mandir}/man1/firewall-config*.1*
 
 %changelog
+* Thu Apr 13 2017 Thomas Woerner <twoerner@redhat.com> - 0.4.3.2-8.1.el7_3.3
+- Add support for sctp and dccp in ports, source-ports and forward-ports
+  (RHBZ#1429808) (RHBZ#1442977)
+
 * Wed Feb  8 2017 Thomas Woerner <twoerner@redhat.com> - 0.4.3.2-8.1.el7_3.2
 - Fix LOG rule placement for LogDenied (RHBZ#1402932, RHBZ#1421205)
 
