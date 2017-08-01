@@ -7,35 +7,22 @@
 
 Summary: A firewall daemon with D-Bus interface providing a dynamic firewall
 Name: firewalld
-Version: 0.4.3.2
-Release: 8.1%{?dist}.3
+Version: 0.4.4.4
+Release: 6%{?dist}
 URL:     http://www.firewalld.org
 License: GPLv2+
-Source0: https://fedorahosted.org/released/firewalld/%{name}-%{version}.tar.bz2
-Patch0: firewalld-0.4.3.2-exitcodes_rhbz#1357050.patch
-Patch1: firewalld-0.4.3.2-traceback_no_args_rhbz#1357063.patch
-Patch2: firewalld-0.4.3.2-source_bindings_docs_rhbz#1357888.patch
-Patch3: firewalld-0.4.3.2-use_stderr_rhbz#1360894.patch
-Patch4: firewalld-0.4.3.2-no_query_methods_rhbz#1360871.patch
-Patch5: firewalld-0.4.3.2-gettext_rhbz#1361612.patch
-Patch6: firewalld-0.4.3.2-ifcfg-parser_rhbz#1362171.patch
-Patch7: firewalld-0.4.3.2-ipset-entries-from-file_rhbz#1365198.patch
-Patch8: firewalld-0.4.3.2-settings-auth_rhbz#1357098.patch
-Patch9: firewalld-0.4.3.2-CVE-2016-5410_rhbz#1359296.patch
-Patch10: firewalld-0.4.3.2-use_stderr_addition_rhbz#1360894.patch
-Patch12: firewalld-0.4.3.2-failed_systembus_rhbz#1367038.patch
-Patch13: firewalld-0.4.3.2-ALREADY_ENABLED_rhbz#1366654.patch
-Patch14: firewalld-0.4.3.2-firewall-cmd_help_rhbz#1367171.patch
-Patch15: firewalld-0.4.3.2-not_authorized_rhbz#1368549.patch
-Patch16: firewalld-0.4.3.2-get_set_description_rhbz#1368949.patch
-Patch17: firewalld-0.4.3.2-load_helpers_rhbz#1371116.patch
-Patch18: firewalld-0.4.3.2-tolerate_ipv6_rpfilter_fail_rhbz#1285769.patch
-Patch19: firewalld-0.4.3.2-set_rules_copy_fix_rhbz#1373260.patch
-Patch20: firewalld-0.4.3.2-translation_update_rhbz#1273296.patch
-Patch21: firewalld-0.4.3.2-exclude_firewallctl_rhbz#1374799.patch
-Patch22: firewalld-0.4.3.2-no_blanked_zone_rhbz#1381314.patch
-Patch23: firewalld-0.4.3.2-fix_log_denied_rhbz#1402932.patch
-Patch24: firewalld-0.4.3.2-support_sctp_and_dccp_rhbz#1429808.patch
+Source0: https://github.com/t-woerner/firewalld/archive/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
+Patch1: firewalld-0.4.4.3-qt4_applet.patch
+Patch2: firewalld-0.4.4.3-exclude_firewallctl_rhbz#1374799.patch
+Patch3: firewalld-0.4.4.4-support_sctp_and_dccp_rhbz#1429808.patch
+Patch4: firewalld-0.4.4.4-fix_offline_remove_service_from_zone_rhbz#1438127.patch
+Patch5: firewalld-0.4.4.4-fix_get_set_short_description_in_zone_rhbz#1416325.patch
+Patch6: firewalld-0.4.4.4-man_pages_add_sctp_and_dccp_rhbz#1429808.patch
+Patch7: firewalld-0.4.4.4-restore_wait_rhbz#1446162.patch
+Patch8: firewalld-0.4.4.4-ovirt-services_rhbz#1449158.patch
+Patch9: firewalld-0.4.4.4-policy-choice_rhbz#1449754.patch
+Patch10: firewalld-0.4.4.4-translation-update-ja_rhbz#1382652.patch
+Patch11: firewalld-0.4.4.5-ipv6_icmptype_only_rich_rule_fix_rhbz#1459921.patch
 
 BuildArch: noarch
 BuildRequires: desktop-file-utils
@@ -61,7 +48,7 @@ Requires: python3-firewall  = %{version}-%{release}
 %else #0%{?use_python3}
 Requires: python-firewall  = %{version}-%{release}
 %endif #0%{?use_python3}
-Conflicts: selinux-policy < 3.13.1-89
+Conflicts: selinux-policy < 3.13.1-118.el7
 Conflicts: squid < 7:3.5.10-1
 Conflicts: NetworkManager < 1:1.4.0-3.el7
 
@@ -146,30 +133,19 @@ firewalld.
 
 %prep
 %setup -q
-%patch0 -p1 -b .exitcodes_rhbz#1357050
-%patch1 -p1 -b .traceback_no_args_rhbz#1357063
-%patch2 -p1 -b .source_bindings_docs_rhbz#1357888
-%patch3 -p1 -b .use_stderr_rhbz#1360894
-%patch4 -p1 -b .no_query_methods_rhbz#1360871
-%patch5 -p1 -b .gettext_rhbz#1361612
-%patch6 -p1 -b .ifcfg-parser_rhbz#1362171
-%patch7 -p1 -b .ipset-entries-from-file_rhbz#1365198
-%patch8 -p1 -b .settings-auth_rhbz#1357098
-%patch9 -p1 -b .CVE-2016-5410_rhbz#1359296
-%patch10 -p1 -b .use_stderr_addition_rhbz#1360894
-%patch12 -p1 -b .failed_systembus_rhbz#1367038
-%patch13 -p1 -b .ALREADY_ENABLED_rhbz#1366654
-%patch14 -p1 -b .firewall-cmd_help_rhbz#1367171
-%patch15 -p1 -b .not_authorized_rhbz#1368549
-%patch16 -p1 -b .get_set_description_rhbz#1368949
-%patch17 -p1 -b .load_helpers_rhbz#1371116
-%patch18 -p1 -b .tolerate_ipv6_rpfilter_fail_rhbz#1285769
-%patch19 -p1 -b .set_rules_copy_fix_rhbz#1373260
-%patch20 -p1 -b .translation_update_rhbz#1273296
-%patch21 -p1 -b .exclude_firewallctl_rhbz#1374799
-%patch22 -p1 -b .no_blanked_zone_rhbz#1381314
-%patch23 -p1 -b .fix_log_denied_rhbz#1402932
-%patch24 -p1 -b .support_sctp_and_dccp_rhbz#1429808
+%patch1 -p1 -b .qt4_applet
+%patch2 -p1 -b .exclude_firewallctl_rhbz#1374799
+%patch3 -p1 -b .support_sctp_and_dccp_rhbz#1429808
+%patch4 -p1 -b .fix_offline_remove_service_from_zone_rhbz#1438127
+%patch5 -p1 -b .fix_get_set_short_description_in_zone_rhbz#1416325
+%patch6 -p1 -b .man_pages_add_sctp_and_dccp_rhbz#1429808
+%patch7 -p1 -b .restore_wait_rhbz#1446162
+# Do not create backup files with -b .ovirt-services_rhbz#1449158 for patch8
+%patch8 -p1
+%patch9 -p1 -b .policy-choice_rhbz#1449754
+%patch10 -p1 -b .translation-update-ja_rhbz#1382652
+%patch11 -p1 -b .ipv6_icmptype_only_rich_rule_fix_rhbz#1459921
+./autogen.sh
 
 %if 0%{?with_python3}
 rm -rf %{py3dir}
@@ -183,13 +159,13 @@ sed -i 's|/usr/bin/python|%{__python3}|' %{py3dir}/config/lockdown-whitelist.xml
 %build
 autoreconf --force -v --install --symlink
 %configure --enable-sysconfig --enable-rpmmacros
-make
+make %{?_smp_mflags}
 
 %if 0%{?with_python3}
 pushd %{py3dir}
 autoreconf --force -v --install --symlink
 %configure --enable-sysconfig --enable-rpmmacros PYTHON=%{__python3}
-make
+make %{?_smp_mflags}
 popd
 %endif #0%{?with_python3}
 
@@ -269,12 +245,15 @@ fi
 %{_prefix}/lib/firewalld/ipsets/README
 %{_prefix}/lib/firewalld/services/*.xml
 %{_prefix}/lib/firewalld/zones/*.xml
+%{_prefix}/lib/firewalld/helpers/*.xml
 %{_prefix}/lib/firewalld/xmlschema/check.sh
 %{_prefix}/lib/firewalld/xmlschema/*.xsd
 %attr(0750,root,root) %dir %{_sysconfdir}/firewalld
 %config(noreplace) %{_sysconfdir}/firewalld/firewalld.conf
 %config(noreplace) %{_sysconfdir}/firewalld/lockdown-whitelist.xml
+%attr(0750,root,root) %dir %{_sysconfdir}/firewalld/helpers
 %attr(0750,root,root) %dir %{_sysconfdir}/firewalld/icmptypes
+%attr(0750,root,root) %dir %{_sysconfdir}/firewalld/ipsets
 %attr(0750,root,root) %dir %{_sysconfdir}/firewalld/services
 %attr(0750,root,root) %dir %{_sysconfdir}/firewalld/zones
 %dir %{_datadir}/firewalld
@@ -285,8 +264,8 @@ fi
 #%attr(0755,root,root) %{_initrddir}/firewalld
 %{_unitdir}/firewalld.service
 %config(noreplace) %{_sysconfdir}/dbus-1/system.d/FirewallD.conf
-%{_datadir}/polkit-1/actions/org.fedoraproject.FirewallD1.desktop.policy
-%{_datadir}/polkit-1/actions/org.fedoraproject.FirewallD1.server.policy
+%{_datadir}/polkit-1/actions/org.fedoraproject.FirewallD1.desktop.policy.choice
+%{_datadir}/polkit-1/actions/org.fedoraproject.FirewallD1.server.policy.choice
 %{_datadir}/polkit-1/actions/org.fedoraproject.FirewallD1.policy
 %{_mandir}/man1/firewall*cmd*.1*
 %{_mandir}/man1/firewalld*.1*
@@ -330,7 +309,9 @@ fi
 
 %files -n firewalld-filesystem
 %dir %{_prefix}/lib/firewalld
+%dir %{_prefix}/lib/firewalld/helpers
 %dir %{_prefix}/lib/firewalld/icmptypes
+%dir %{_prefix}/lib/firewalld/ipsets
 %dir %{_prefix}/lib/firewalld/services
 %dir %{_prefix}/lib/firewalld/zones
 %dir %{_prefix}/lib/firewalld/xmlschema
@@ -358,15 +339,67 @@ fi
 %{_mandir}/man1/firewall-config*.1*
 
 %changelog
-* Thu Apr 13 2017 Thomas Woerner <twoerner@redhat.com> - 0.4.3.2-8.1.el7_3.3
+* Mon Jun 12 2017 Thomas Woerner <twoerner@redhat.com> - 0.4.4.4-6
+- IPv6 ICMP type only rich-rule fix (cf50bd0) (RHBZ#1459921)
+
+* Wed May 31 2017 Thomas Woerner <twoerner@redhat.com> - 0.4.4.4-5
+- Translation update for japanese (RHBZ#1382652)
+
+* Wed May 17 2017 Thomas Woerner <twoerner@redhat.com> - 0.4.4.4-4
+- Add services for oVirt: ovirt-imageio, ovirt-vmconsole, ovirt-storageconsole,
+  ctbc and nrpe (RHBZ#1449158)
+- Fix policy issue with the choice policies by using the .policy.choice
+  extension (RHBZ#1449754)
+
+* Wed May  3 2017 Thomas Woerner <twoerner@redhat.com> - 0.4.4.4-3
+- Fix --{set,get}-{short,description} for zones (RHBZ#1416325)
+- Man pages: Add sctp and dccp for ports, ... (RHBZ#1429808)
+- Add support for new wait option in restore commands (RHBZ#1446162)
+
+* Wed Apr  5 2017 Thomas Woerner <twoerner@redhat.com> - 0.4.4.4-2
 - Add support for sctp and dccp in ports, source-ports and forward-ports
-  (RHBZ#1429808) (RHBZ#1442977)
+  (RHBZ#1429808)
+- Fix firewall-offline-cmd --remove-service-from-zone= option (RHBZ#1438127)
 
-* Wed Feb  8 2017 Thomas Woerner <twoerner@redhat.com> - 0.4.3.2-8.1.el7_3.2
-- Fix LOG rule placement for LogDenied (RHBZ#1402932, RHBZ#1421205)
+* Mon Mar 27 2017 Thomas Woerner <twoerner@redhat.com> - 0.4.4.4-1
+- Rebase to firewalld-0.4.4.4
+  http://www.firewalld.org/2017/03/firewalld-0-4-4-4-release
+- Drop references to fedorahosted.org from spec file and Makefile.am, use
+  archive from github
+- Fix inconsistent ordering of rules in INPUT_ZONE_SOURCE (issue#166)
+  (RHBZ#1421222)
+- Fix ipset overloading from /etc/firewalld/ipsets (RHBZ#1423941)
+- Fix permanent rich rules using icmp-type elements (RHBZ#1434763)
+- firewall-config: Deactivate edit, remove, .. buttons if there are no items
+- Check if ICMP types are supported by kernel before trying to use them
+  (RHBZ#1401978)
+- firewall-config: Show invalid ipset type in the ipset configuration dialog
+  in a special label (RHBZ#1419058)
 
-* Mon Jan  9 2017 Thomas Woerner <twoerner@redhat.com> - 0.4.3.2-8.1
-- Fix ZONE being blanked in ifcfg on reboot (RHBZ#1410860, RHBZ#1381314)
+* Fri Feb 10 2017 Thomas Woerner <twoerner@redhat.com> - 0.4.4.3-2
+- Drop ghost flag on policy file again
+
+* Wed Feb  8 2017 Thomas Woerner <twoerner@redhat.com> - 0.4.4.3-1
+- Rebase to firewalld-0.4.4.3 (RHBZ#1414584)
+- Support disabled automatic helper assignment in firewalld (RHBZ#1006225)
+- Fix masquerade rules to be created always the same (RHBZ#1374001)
+- Properly handle quoted ifcfg file values (RHBZ#1395348)
+- Fix extension of ifcfg backup files (RHBZ#1400478)
+- Complete icmp types list (RHBZ#1401978)
+- Fix LOG rule placement for LogDenied (RHBZ#1402932)
+- Show error messages from NM and do not trace back (RHBZ#1405562)
+- Support icmp-type usage in rich rules (RHBZ#1409544)
+- New service file for freeipa-trust (RHBZ#1411650)
+- Fix --{set,get}-{short,description} for ipset in commands (RHBZ#1416325)
+- Speed up large ipset file loading and import (RHBZ#1416817)
+- Improve support for ipsets in firewalld (RHBZ#1419058)
+- ALREADY_ errors should result in warnings and zero exit code (RHBZ#1420457)
+
+* Wed Feb  8 2017 Thomas Woerner <twoerner@redhat.com> - 0.4.3.2-10
+- Fix LOG rule placement for LogDenied (RHBZ#1402932)
+
+* Thu Jan  5 2017 Thomas Woerner <twoerner@redhat.com> - 0.4.3.2-9
+- Fix ZONE being blanked in ifcfg on reboot (RHBZ#1381314)
 
 * Mon Sep 12 2016 Thomas Woerner <twoerner@redhat.com> - 0.4.3.2-8
 - Exclude firewallctl (RHBZ#1374799)
