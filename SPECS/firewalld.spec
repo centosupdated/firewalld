@@ -8,7 +8,7 @@
 Summary: A firewall daemon with D-Bus interface providing a dynamic firewall
 Name: firewalld
 Version: 0.4.4.4
-Release: 6%{?dist}
+Release: 14%{?dist}
 URL:     http://www.firewalld.org
 License: GPLv2+
 Source0: https://github.com/t-woerner/firewalld/archive/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
@@ -23,6 +23,23 @@ Patch8: firewalld-0.4.4.4-ovirt-services_rhbz#1449158.patch
 Patch9: firewalld-0.4.4.4-policy-choice_rhbz#1449754.patch
 Patch10: firewalld-0.4.4.4-translation-update-ja_rhbz#1382652.patch
 Patch11: firewalld-0.4.4.5-ipv6_icmptype_only_rich_rule_fix_rhbz#1459921.patch
+Patch12: firewalld-0.4.4.5-firewall.functions-New-function-get_nf_nat_helpers-rhbz#1452681.patch
+Patch13: firewalld-0.4.4.5-firewall.core.fw-Get-NAT-helpers-and-store-them-inte-rhbz#1452681.patch
+Patch14: firewalld-0.4.4.5-firewall.core.fw_zone-Load-NAT-helpers-with-conntrac-rhbz#1452681.patch
+Patch15: firewalld-0.4.4.5-firewalld.dbus-Add-missing-properties-nf_conntrach_h-rhbz#1452681.patch
+Patch16: firewalld-0.4.4.5-D-Bus-interfaces-Fix-GetAll-for-interfaces-without-p-rhbz#1452017.patch
+Patch17: firewalld-0.4.4.5-firewall.server.firewalld-New-property-for-NAT-helpe-rhbz#1452681.patch
+Patch18: firewalld-0.4.4.6-Add-NFSv3-service.patch
+Patch19: firewalld-0.4.4.6-Reload-nf_conntrack-sysctls-after-the-module-is-load-rhbz#1462977.patch
+Patch20: firewalld-0.4.4.6-Add-missing-ports-to-RH-Satellite-6-service.patch
+Patch21: firewalld-0.4.4.6-core-Log-unsupported-ICMP-types-as-informational-onl.patch
+Patch22: firewalld-0.4.4.6-doc-firewall-cmd-Document-query-options-return-codes.patch
+Patch23: firewalld-0.4.4.6-doc-firewall-cmd-Document-quirk-in-reload-option.patch
+Patch24: firewalld-0.4.4.6-firewall-cmd-Use-colors-only-if-output-is-a-TTY.patch
+Patch25: firewalld-0.4.4.6-firewall-offline-cmd-Don-t-require-root-for-help-out.patch
+Patch26: firewalld-0.4.4.7-Fix-and-improve-firewalld-sysctls.conf.patch
+Patch27: firewalld-0.4.4.7-firewalld-also-reload-dbus-config-interface-for-glob.patch
+Patch28: firewalld-0.4.4.7-services-high-availability-Add-port-9929.patch
 
 BuildArch: noarch
 BuildRequires: desktop-file-utils
@@ -145,6 +162,25 @@ firewalld.
 %patch9 -p1 -b .policy-choice_rhbz#1449754
 %patch10 -p1 -b .translation-update-ja_rhbz#1382652
 %patch11 -p1 -b .ipv6_icmptype_only_rich_rule_fix_rhbz#1459921
+%patch12 -p1 -b .functions-New-function-get_nf_nat_helpers-rhbz#1452681
+%patch13 -p1 -b .core.fw-Get-NAT-helpers-and-store-them-inte-rhbz#1452681
+%patch14 -p1 -b .core.fw_zone-Load-NAT-helpers-with-conntrac-rhbz#1452681
+%patch15 -p1 -b .dbus-Add-missing-properties-nf_conntrach_h-rhbz#1452681
+%patch16 -p1 -b .D-Bus-interfaces-Fix-GetAll-for-interfaces-without-p-rhbz#1452017
+%patch17 -p1 -b .server.firewalld-New-property-for-NAT-helpe-rhbz#1452681
+# Do not create backup files with -b .Add-NFSv3-service_rhbz#1462088 for patch18
+%patch18 -p1
+%patch19 -p1 -b .Reload-nf_conntrack-sysctls-after-the-module-rhbz#1462977
+# Do not create backup files with -b .Add-missing-ports-to-RH-Satellite-6-service for patch20
+%patch20 -p1
+%patch21 -p1
+%patch22 -p1
+%patch23 -p1
+%patch24 -p1
+%patch25 -p1
+%patch26 -p1 -b .Fix-and-improve-firewalld-sysctls.conf
+%patch27 -p1 -b .firewalld-also-reload-dbus-config-interface-for-glob
+%patch28 -p1
 ./autogen.sh
 
 %if 0%{?with_python3}
@@ -270,6 +306,7 @@ fi
 %{_mandir}/man1/firewall*cmd*.1*
 %{_mandir}/man1/firewalld*.1*
 %{_mandir}/man5/firewall*.5*
+%{_sysconfdir}/modprobe.d/firewalld-sysctls.conf
 
 %files -n python-firewall
 %attr(0755,root,root) %dir %{python2_sitelib}/firewall
@@ -339,6 +376,42 @@ fi
 %{_mandir}/man1/firewall-config*.1*
 
 %changelog
+* Tue Dec 12 2017 Eric Garver <egarver@redhat.com> - 0.4.4.4-14
+- services/high-availability: Add port 9929 (RHBZ#1486143)
+
+* Wed Dec 06 2017 Eric Garver <egarver@redhat.com> - 0.4.4.4-13
+- firewalld: also reload dbus config interface for global options
+  (RHBZ#1514043)
+
+* Wed Dec 06 2017 Eric Garver <egarver@redhat.com> - 0.4.4.4-12
+- Fix and improve firewalld-sysctls.conf (RHBZ#1516881)
+
+* Mon Sep 18 2017 Phil Sutter - 0.4.4.4-11
+- core: Log unsupported ICMP types as informational only (RHBZ#1479951)
+- doc: firewall-cmd: Document --query-* options return codes (RHBZ#1372716)
+- doc: firewall-cmd: Document quirk in --reload option (RHBZ#1452137)
+- firewall-cmd: Use colors only if output is a TTY (RHBZ#1368544)
+- firewall-offline-cmd: Don't require root for help output (RHBZ#1445214)
+
+* Wed Sep 06 2017 Eric Garver <egarver@redhat.com> - 0.4.4.4-10
+- Add missing ports to RH-Satellite-6 service (RHBZ#1422149)
+
+* Fri Aug 18 2017 Eric Garver <egarver@redhat.com> - 0.4.4.4-9
+- Reload nf_conntrack sysctls after the module is loaded (RHBZ#1462977)
+
+* Sun Aug 13 2017 Eric Garver <egarver@redhat.com> - 0.4.4.4-8
+- Add NFSv3 service (a127d697177b) (RHBZ#1462088)
+
+* Thu Aug 10 2017 Eric Garver <egarver@redhat.com> - 0.4.4.4-7
+- firewall.functions: New function get_nf_nat_helpers (RHBZ#1452681)
+- firewall.core.fw: Get NAT helpers and store them internally. (RHBZ#1452681)
+- firewall.core.fw_zone: Load NAT helpers with conntrack helpers (RHBZ#1452681)
+- firewalld.dbus: Add missing properties nf_conntrach_helper_setting and
+  nf_conntrack_helpers (RHBZ#1452681)
+- D-Bus interfaces: Fix GetAll for interfaces without properties (RHBZ#1452017)
+- firewall.server.firewalld: New property for NAT helpers supported by the
+  kernel (RHBZ#1452681)
+
 * Mon Jun 12 2017 Thomas Woerner <twoerner@redhat.com> - 0.4.4.4-6
 - IPv6 ICMP type only rich-rule fix (cf50bd0) (RHBZ#1459921)
 
