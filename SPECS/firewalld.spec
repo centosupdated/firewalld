@@ -8,7 +8,7 @@
 Summary: A firewall daemon with D-Bus interface providing a dynamic firewall
 Name: firewalld
 Version: 0.4.4.4
-Release: 14%{?dist}
+Release: 15%{?dist}
 URL:     http://www.firewalld.org
 License: GPLv2+
 Source0: https://github.com/t-woerner/firewalld/archive/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
@@ -40,6 +40,9 @@ Patch25: firewalld-0.4.4.6-firewall-offline-cmd-Don-t-require-root-for-help-out.
 Patch26: firewalld-0.4.4.7-Fix-and-improve-firewalld-sysctls.conf.patch
 Patch27: firewalld-0.4.4.7-firewalld-also-reload-dbus-config-interface-for-glob.patch
 Patch28: firewalld-0.4.4.7-services-high-availability-Add-port-9929.patch
+Patch29: firewalld-0.6.1-firewall.core.fw_nm-avoid-iterating-NM-devices-conne.patch
+Patch30: firewalld-0.6.1-firewall.core.fw_nm-identify-the-connections-by-uuid.patch
+Patch31: firewalld-0.6.1-firewall.core.fw_nm-ignore-generated-connections.patch
 
 BuildArch: noarch
 BuildRequires: desktop-file-utils
@@ -181,6 +184,9 @@ firewalld.
 %patch26 -p1 -b .Fix-and-improve-firewalld-sysctls.conf
 %patch27 -p1 -b .firewalld-also-reload-dbus-config-interface-for-glob
 %patch28 -p1
+%patch29 -p1
+%patch30 -p1
+%patch31 -p1
 ./autogen.sh
 
 %if 0%{?with_python3}
@@ -376,6 +382,9 @@ fi
 %{_mandir}/man1/firewall-config*.1*
 
 %changelog
+* Fri Aug 10 2018 Eric Garver <egarver@redhat.com> - 0.4.4.4-15
+- backport patches to avoid NM for generated connections
+
 * Tue Dec 12 2017 Eric Garver <egarver@redhat.com> - 0.4.4.4-14
 - services/high-availability: Add port 9929 (RHBZ#1486143)
 
