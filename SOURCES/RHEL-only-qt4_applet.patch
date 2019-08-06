@@ -1,6 +1,16 @@
-diff -up firewalld-0.4.4.3/src/firewall-applet.qt4_applet firewalld-0.4.4.3/src/firewall-applet
---- firewalld-0.4.4.3/src/firewall-applet.qt4_applet	2017-01-26 13:07:25.000000000 +0100
-+++ firewalld-0.4.4.3/src/firewall-applet	2017-02-08 19:13:03.196185899 +0100
+From 96937b7fdecb34597b06138d800f9a18100abbec Mon Sep 17 00:00:00 2001
+From: Eric Garver <e@erig.me>
+Date: Wed, 14 Nov 2018 12:59:57 -0500
+Subject: [PATCH] fix qt4_applet patch
+
+---
+ src/firewall-applet.in | 157 ++++++++++++++++++++---------------------
+ 1 file changed, 78 insertions(+), 79 deletions(-)
+
+diff --git a/src/firewall-applet.in b/src/firewall-applet.in
+index 1d2cf7672174..05966ce1c80c 100755
+--- a/src/firewall-applet.in
++++ b/src/firewall-applet.in
 @@ -21,14 +21,14 @@
  #
  
@@ -17,8 +27,8 @@ diff -up firewalld-0.4.4.3/src/firewall-applet.qt4_applet firewalld-0.4.4.3/src/
 +from dbus.mainloop.qt import DBusQtMainLoop
  import functools
  
- from firewall.config import *
-@@ -74,20 +74,21 @@ def escape(text):
+ from firewall import config
+@@ -78,20 +78,21 @@ def escape(text):
      return text
  
  def fromUTF8(text):
@@ -44,7 +54,7 @@ diff -up firewalld-0.4.4.3/src/firewall-applet.qt4_applet firewalld-0.4.4.3/src/
          self.create_ui(zone)
  
      def create_ui(self, zone):
-@@ -96,19 +97,19 @@ class ZoneInterfaceEditor(QtWidgets.QDia
+@@ -100,19 +101,19 @@ class ZoneInterfaceEditor(QtWidgets.QDialog):
  
          self.resize(100, 50)
  
@@ -70,25 +80,25 @@ diff -up firewalld-0.4.4.3/src/firewall-applet.qt4_applet firewalld-0.4.4.3/src/
          buttonBox.accepted.connect(self.ok)
          buttonBox.rejected.connect(self.hide)
          vbox.addWidget(buttonBox)
-@@ -160,7 +161,7 @@ class ZoneConnectionEditor(ZoneInterface
+@@ -165,7 +166,7 @@ class ZoneConnectionEditor(ZoneInterfaceEditor):
          self.zone = None
-         self.title = _("Select zone for connection '%s'") % self.connection
+         self.title = _("Select zone for connection '%s'") % self.connection_name
  
 -        QtWidgets.QDialog.__init__(self)
 +        QtGui.QDialog.__init__(self)
          self.create_ui(zone)
  
      def ok(self):
-@@ -169,7 +170,7 @@ class ZoneConnectionEditor(ZoneInterface
+@@ -174,7 +175,7 @@ class ZoneConnectionEditor(ZoneInterfaceEditor):
              nm_set_zone_of_connection(self.get_zone(), self.connection)
-         except Exception as msg:
-             text = _("Failed to set zone {zone} for connection {connection}")
+         except Exception:
+             text = _("Failed to set zone {zone} for connection {connection_name}")
 -            QtWidgets.QMessageBox.warning(None, fromUTF8(escape(self.title)),
 +            QtGui.QMessageBox.warning(None, fromUTF8(escape(self.title)),
                                        escape(text.format(
                                            zone=self.get_zone(),
-                                           connection=self.connection)))
-@@ -184,7 +185,7 @@ class ZoneSourceEditor(ZoneInterfaceEdit
+                                           connection_name=self.connection_name)))
+@@ -189,7 +190,7 @@ class ZoneSourceEditor(ZoneInterfaceEditor):
          self.zone = None
          self.title = _("Select zone for source '%s'") % self.source
  
@@ -97,7 +107,7 @@ diff -up firewalld-0.4.4.3/src/firewall-applet.qt4_applet firewalld-0.4.4.3/src/
          self.create_ui(zone)
  
      def ok(self):
-@@ -193,7 +194,7 @@ class ZoneSourceEditor(ZoneInterfaceEdit
+@@ -198,7 +199,7 @@ class ZoneSourceEditor(ZoneInterfaceEditor):
  
  # ShieldsEditor #########################################################
  
@@ -106,7 +116,7 @@ diff -up firewalld-0.4.4.3/src/firewall-applet.qt4_applet firewalld-0.4.4.3/src/
      def __init__(self, fw, settings, shields_up, shields_down):
          self.fw = fw
          self.settings = settings
-@@ -201,63 +202,63 @@ class ShieldsEditor(QtWidgets.QDialog):
+@@ -206,63 +207,63 @@ class ShieldsEditor(QtWidgets.QDialog):
          self.shields_down = shields_down
          self.title = _("Configure Shields Up/Down Zones")
  
@@ -184,7 +194,7 @@ diff -up firewalld-0.4.4.3/src/firewall-applet.qt4_applet firewalld-0.4.4.3/src/
          buttonBox.accepted.connect(self.ok)
          buttonBox.rejected.connect(self.hide)
          vbox.addWidget(buttonBox)
-@@ -328,56 +329,56 @@ class ShieldsEditor(QtWidgets.QDialog):
+@@ -333,56 +334,56 @@ class ShieldsEditor(QtWidgets.QDialog):
  
  # AboutDialog #################################################################
  
@@ -255,7 +265,7 @@ diff -up firewalld-0.4.4.3/src/firewall-applet.qt4_applet firewalld-0.4.4.3/src/
          #textedit.setStyleSheet("QPlainTextEdit { border: 0; padding: 0; }")
          textedit.setReadOnly(True)
          textedit.setPlainText(fromUTF8("\n".join(authors)))
-@@ -385,9 +386,9 @@ class AboutDialog(QtWidgets.QDialog):
+@@ -390,9 +391,9 @@ class AboutDialog(QtWidgets.QDialog):
          tab.setLayout(vbox3)
          tabs.addTab(tab, fromUTF8(escape(_("Authors"))))
  
@@ -268,7 +278,7 @@ diff -up firewalld-0.4.4.3/src/firewall-applet.qt4_applet firewalld-0.4.4.3/src/
          #textedit.setStyleSheet("QPlainTextEdit { border: 0; padding: 0; }")
          textedit.setReadOnly(True)
          textedit.setPlainText(license)
-@@ -397,7 +398,7 @@ class AboutDialog(QtWidgets.QDialog):
+@@ -402,7 +403,7 @@ class AboutDialog(QtWidgets.QDialog):
  
          vbox.addWidget(tabs)
  
@@ -277,7 +287,7 @@ diff -up firewalld-0.4.4.3/src/firewall-applet.qt4_applet firewalld-0.4.4.3/src/
          buttonBox.rejected.connect(self.hide)
          vbox.addWidget(buttonBox)
  
-@@ -405,7 +406,7 @@ class AboutDialog(QtWidgets.QDialog):
+@@ -410,7 +411,7 @@ class AboutDialog(QtWidgets.QDialog):
  
  # TrayApplet ##################################################################
  
@@ -286,7 +296,7 @@ diff -up firewalld-0.4.4.3/src/firewall-applet.qt4_applet firewalld-0.4.4.3/src/
      def __init__(self):
          super(TrayApplet, self).__init__()
          self.name = _("Firewall Applet")
-@@ -452,67 +453,67 @@ class TrayApplet(QtWidgets.QSystemTrayIc
+@@ -458,67 +459,67 @@ class TrayApplet(QtWidgets.QSystemTrayIcon):
  
          # urgencies
  
@@ -374,7 +384,7 @@ diff -up firewalld-0.4.4.3/src/firewall-applet.qt4_applet firewalld-0.4.4.3/src/
          self.right_menu.addAction(self.shieldsupAction)
          self.right_menu.addAction(self.notificationsAction)
          self.right_menu.addSeparator()
-@@ -631,7 +632,7 @@ class TrayApplet(QtWidgets.QSystemTrayIc
+@@ -637,7 +638,7 @@ class TrayApplet(QtWidgets.QSystemTrayIcon):
              self.setVisible(True)
  
      def activated_cb(self, reason):
@@ -383,22 +393,22 @@ diff -up firewalld-0.4.4.3/src/firewall-applet.qt4_applet firewalld-0.4.4.3/src/
              self.left_menu.popup(QtGui.QCursor.pos())
  
      def update_active_zones(self):
-@@ -679,12 +680,12 @@ class TrayApplet(QtWidgets.QSystemTrayIc
-             zone = connections[connection][0]
+@@ -686,12 +687,12 @@ class TrayApplet(QtWidgets.QSystemTrayIcon):
+             connection_name = connections[connection][1]
              if zone == "":
                  _binding = _("{entry} (Default Zone: {default_zone})")
 -                action = QtWidgets.QAction(
 +                action = QtGui.QAction(
                      fromUTF8(escape(
                          _binding.format(default_zone=self.default_zone,
-                                         entry=connection))), self)
+                                         entry=connection_name))), self)
              else:
 -                action = QtWidgets.QAction(
 +                action = QtGui.QAction(
                      fromUTF8(escape(binding.format(zone=zone,
-                                                    entry=connection))), self)
+                                                    entry=connection_name))), self)
              action.triggered.connect(functools.partial(
-@@ -697,7 +698,7 @@ class TrayApplet(QtWidgets.QSystemTrayIc
+@@ -704,7 +705,7 @@ class TrayApplet(QtWidgets.QSystemTrayIcon):
          # add other interfaces
          for interface in sorted(interfaces):
              zone = interfaces[interface]
@@ -407,7 +417,7 @@ diff -up firewalld-0.4.4.3/src/firewall-applet.qt4_applet firewalld-0.4.4.3/src/
                  fromUTF8(escape(binding.format(zone=zone, entry=interface))),
                  self)
              action.triggered.connect(functools.partial(
-@@ -709,7 +710,7 @@ class TrayApplet(QtWidgets.QSystemTrayIc
+@@ -716,7 +717,7 @@ class TrayApplet(QtWidgets.QSystemTrayIcon):
  
          for source in sorted(sources):
              zone = sources[source]
@@ -416,7 +426,7 @@ diff -up firewalld-0.4.4.3/src/firewall-applet.qt4_applet firewalld-0.4.4.3/src/
                  fromUTF8(escape(binding.format(zone=zone, entry=source))),
                  self)
              action.triggered.connect(functools.partial(
-@@ -931,10 +932,10 @@ class TrayApplet(QtWidgets.QSystemTrayIc
+@@ -938,10 +939,10 @@ class TrayApplet(QtWidgets.QSystemTrayIcon):
              os.system("%s &" % NM_CONNECTION_EDITOR)
  
      def warning(self, text):
@@ -429,7 +439,7 @@ diff -up firewalld-0.4.4.3/src/firewall-applet.qt4_applet firewalld-0.4.4.3/src/
  
      def configure_cb(self, widget):
          os.system("firewall-config &")
-@@ -970,8 +971,6 @@ class TrayApplet(QtWidgets.QSystemTrayIc
+@@ -977,8 +978,6 @@ class TrayApplet(QtWidgets.QSystemTrayIcon):
      def reloaded(self):
          if self.notificationsAction.isChecked():
              self.notify(escape(_("FirewallD has been reloaded.")))
@@ -438,7 +448,7 @@ diff -up firewalld-0.4.4.3/src/firewall-applet.qt4_applet firewalld-0.4.4.3/src/
  
      def default_zone_changed(self, zone):
          self.default_zone = zone
-@@ -1118,7 +1117,7 @@ Options:
+@@ -1124,7 +1123,7 @@ Options:
  # reset SIGINT signal to default
  signal.signal(signal.SIGINT, signal.SIG_DFL)
  
@@ -447,3 +457,6 @@ diff -up firewalld-0.4.4.3/src/firewall-applet.qt4_applet firewalld-0.4.4.3/src/
  app.setQuitOnLastWindowClosed(False)
  
  applet = TrayApplet()
+-- 
+2.18.0
+
