@@ -8,7 +8,7 @@
 Summary: A firewall daemon with D-Bus interface providing a dynamic firewall
 Name: firewalld
 Version: 0.6.3
-Release: 2%{?dist}.2
+Release: 2%{?dist}.2.0.1
 URL:     http://www.firewalld.org
 License: GPLv2+
 Source0: https://github.com/firewalld/firewalld/archive/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
@@ -53,6 +53,8 @@ Patch38: 0038-fix-tests-update-package.m4-if-makefile-changed.patch
 Patch39: 0039-fix-tests-functions-define-HOST_SUPPORTS_IP6TABLES-v.patch
 Patch40: 0040-fix-Revert-ebtables-drop-support-for-broute-table.patch
 Patch41: 0041-fix-ebtables-don-t-use-tables-that-aren-t-available.patch
+
+Patch9999: 9999-9cd642933d41a983c4cbdef6aa936151e89a05ef.patch
 
 BuildArch: noarch
 BuildRequires: desktop-file-utils
@@ -353,6 +355,9 @@ fi
 %{_mandir}/man1/firewall-config*.1*
 
 %changelog
+* Fri Oct 18 2019 Pablo Greco <pgreco@centosproject.org> - 0.6.3-2.el7_7.2.0.1
+- Fix for https://bugs.centos.org/view.php?id=16425
+
 * Mon Sep 30 2019 Eric Garver <egarver@redhat.com> - 0.6.3-2.el7_7.2
 - fix: Revert "ebtables: drop support for broute table"
 
