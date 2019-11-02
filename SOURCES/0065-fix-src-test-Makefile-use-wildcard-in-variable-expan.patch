@@ -1,0 +1,30 @@
+From 39d202e8aec4584ce4971219cbdafcae759c3594 Mon Sep 17 00:00:00 2001
+From: Eric Garver <eric@garver.life>
+Date: Thu, 13 Jun 2019 10:48:38 -0400
+Subject: [PATCH 65/73] fix: src/test/Makefile: use wildcard in variable
+ expansion
+
+It's more correct to use the wildcard function when setting a variable.
+
+(cherry picked from commit 40fc3b5fd327ec4a8bcbd3f6a2b34047ef16b732)
+(cherry picked from commit 80f33dbd74c10f53032206cbb647386e718b8651)
+---
+ src/tests/Makefile.am | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/tests/Makefile.am b/src/tests/Makefile.am
+index 571e743a1d02..2fb3b6b9980d 100644
+--- a/src/tests/Makefile.am
++++ b/src/tests/Makefile.am
+@@ -7,7 +7,7 @@ TESTSUITE_FILES = \
+ EXTRA_DIST = \
+ 	$(TESTSUITE) \
+ 	$(TESTSUITE_FILES) \
+-	$(srcdir)/python/*.py \
++	$(wildcard $(srcdir)/python/*.py) \
+ 	$(srcdir)/package.m4
+ 
+ $(srcdir)/package.m4: $(top_srcdir)/configure.ac $(top_srcdir)/firewalld.spec $(srcdir)/Makefile
+-- 
+2.20.1
+

@@ -1,0 +1,25 @@
+From 3c5db12c27c95732f9d683c2a87f2b312241b7a0 Mon Sep 17 00:00:00 2001
+From: Eric Garver <eric@garver.life>
+Date: Thu, 19 Sep 2019 15:14:11 -0400
+Subject: [PATCH 104/109] fix: test: title of customer helpers test was wrong
+
+Fixes: 3adabc19a9ac ("test: helper: coverage for custom helper")
+(cherry picked from commit e7c0c7e4397934efec302fbe634b0f2b416e3b61)
+(cherry picked from commit d4eb2c1170b0ebacf55302073945e751294a2155)
+---
+ src/tests/features/helpers_custom.at | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/tests/features/helpers_custom.at b/src/tests/features/helpers_custom.at
+index b5f745761407..2c17b004bf91 100644
+--- a/src/tests/features/helpers_custom.at
++++ b/src/tests/features/helpers_custom.at
+@@ -1,4 +1,4 @@
+-FWD_START_TEST([service include])
++FWD_START_TEST([customer helpers])
+ AT_KEYWORDS(helpers rhbz1733066)
+ 
+ FWD_CHECK([-q --permanent --new-helper="ftptest" --module="nf_conntrack_ftp"])
+-- 
+2.20.1
+

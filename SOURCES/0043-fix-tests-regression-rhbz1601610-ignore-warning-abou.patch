@@ -1,0 +1,26 @@
+From a62eb434c84712691f49ad51a359bfa6b7ef2b8c Mon Sep 17 00:00:00 2001
+From: Eric Garver <eric@garver.life>
+Date: Wed, 8 May 2019 14:18:01 -0400
+Subject: [PATCH 43/73] fix: tests/regression/rhbz1601610: ignore warning about
+ version mismatch
+
+(cherry picked from commit 4f6d9fe950a5a465b55f28c9af906392fd60296c)
+(cherry picked from commit 1bae323645e498d1cbf87c25932b2e7720811fab)
+---
+ src/tests/regression/rhbz1601610.at | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/src/tests/regression/rhbz1601610.at b/src/tests/regression/rhbz1601610.at
+index 17129a541041..afe8422f5ee7 100644
+--- a/src/tests/regression/rhbz1601610.at
++++ b/src/tests/regression/rhbz1601610.at
+@@ -101,4 +101,5 @@ Members:
+ ])])
+ 
+ FWD_END_TEST([-e '/ERROR: COMMAND_FAILED:.*already added.*/d'dnl
+-              -e '/ERROR: COMMAND_FAILED:.*element.*exists/d'])
++              -e '/ERROR: COMMAND_FAILED:.*element.*exists/d'dnl
++              -e '/Kernel support protocol versions/d'])
+-- 
+2.20.1
+

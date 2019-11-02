@@ -1,0 +1,29 @@
+From 8b474e4c1afd56547d8bc7a52ac95c3938994555 Mon Sep 17 00:00:00 2001
+From: Eric Garver <eric@garver.life>
+Date: Thu, 13 Jun 2019 09:57:35 -0400
+Subject: [PATCH 64/73] fix: src/test/Makefile: dist python tests as well
+
+Python based tests were mistakenly left out of the tarball on "make
+dist".
+
+(cherry picked from commit 937d2551da1053248bb35c55743e4b2fdad57e5c)
+(cherry picked from commit 31b21d555e6fa44b4602ba1daee49d1c89977dee)
+---
+ src/tests/Makefile.am | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/src/tests/Makefile.am b/src/tests/Makefile.am
+index 7a644ca915c1..571e743a1d02 100644
+--- a/src/tests/Makefile.am
++++ b/src/tests/Makefile.am
+@@ -7,6 +7,7 @@ TESTSUITE_FILES = \
+ EXTRA_DIST = \
+ 	$(TESTSUITE) \
+ 	$(TESTSUITE_FILES) \
++	$(srcdir)/python/*.py \
+ 	$(srcdir)/package.m4
+ 
+ $(srcdir)/package.m4: $(top_srcdir)/configure.ac $(top_srcdir)/firewalld.spec $(srcdir)/Makefile
+-- 
+2.20.1
+

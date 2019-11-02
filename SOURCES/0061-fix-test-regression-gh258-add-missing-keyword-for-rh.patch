@@ -1,0 +1,27 @@
+From d9d654c9ade21ce186da75239cc4dd75a4bccd4f Mon Sep 17 00:00:00 2001
+From: Eric Garver <eric@garver.life>
+Date: Fri, 31 May 2019 10:28:08 -0400
+Subject: [PATCH 61/73] fix: test/regression/gh258: add missing keyword for
+ rhbz 1713823
+
+Fixes: 0c49548a4954 ("test: add coverage for #258 and #441")
+(cherry picked from commit 3903776a4f77698c42b629616b6b8db3d8906281)
+(cherry picked from commit 32cea061aa8246f002c89fe45fb8546b57ef6339)
+---
+ src/tests/regression/gh258.at | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/tests/regression/gh258.at b/src/tests/regression/gh258.at
+index d0c4f2fa7432..3e5e961f6599 100644
+--- a/src/tests/regression/gh258.at
++++ b/src/tests/regression/gh258.at
+@@ -1,5 +1,5 @@
+ FWD_START_TEST([zone dispatch layout])
+-AT_KEYWORDS(zone gh258 gh441)
++AT_KEYWORDS(zone gh258 gh441 rhbz1713823)
+ 
+ FWD_CHECK([--zone=work --add-source="1.2.3.0/24"], 0, ignore)
+ IF_IPV6_SUPPORTED([
+-- 
+2.20.1
+

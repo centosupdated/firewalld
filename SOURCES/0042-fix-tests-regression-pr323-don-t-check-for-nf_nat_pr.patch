@@ -1,0 +1,30 @@
+From 85b0be0e6dd77d7cf45e733a91b8e6b85b4a3de5 Mon Sep 17 00:00:00 2001
+From: Eric Garver <eric@garver.life>
+Date: Wed, 8 May 2019 14:12:38 -0400
+Subject: [PATCH 42/73] fix: tests/regression/pr323: don't check for
+ nf_nat_proto_gre
+
+It has been removed from newer kernels. See kernel commit 5cbabeec1eb7
+("netfilter: nat: remove nf_nat_l4proto struct").
+
+Fixes: #476
+(cherry picked from commit c681790741e6b4eb010b4a2f8f1dbef33f309334)
+(cherry picked from commit e2327529572e9ffab99828f153cda3a97ff58e98)
+---
+ src/tests/regression/pr323.at | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/src/tests/regression/pr323.at b/src/tests/regression/pr323.at
+index f2186070c951..e229a3f81178 100644
+--- a/src/tests/regression/pr323.at
++++ b/src/tests/regression/pr323.at
+@@ -5,6 +5,5 @@ FWD_CHECK([-q --remove-protocol=gre])
+ 
+ FWD_CHECK([-q --add-service=gre])
+ AT_CHECK([lsmod | grep nf_conntrack_proto_gre], 0, ignore)
+-AT_CHECK([lsmod | grep nf_nat_proto_gre], 0, ignore)
+ 
+ FWD_END_TEST
+-- 
+2.20.1
+

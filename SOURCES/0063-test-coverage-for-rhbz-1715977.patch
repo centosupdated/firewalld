@@ -1,0 +1,44 @@
+From 18ca39a4e89297e61819aeab83b6e77c05d97f44 Mon Sep 17 00:00:00 2001
+From: Eric Garver <eric@garver.life>
+Date: Thu, 6 Jun 2019 11:51:11 -0400
+Subject: [PATCH 63/73] test: coverage for rhbz 1715977
+
+(cherry picked from commit 3fb02f8d6648906bdf089a4734c939c809f85583)
+(cherry picked from commit 819e7196c1aa79998b3b094805c51e4caf49a572)
+---
+ src/tests/regression.at             |  1 +
+ src/tests/regression/rhbz1715977.at | 13 +++++++++++++
+ 2 files changed, 14 insertions(+)
+ create mode 100644 src/tests/regression/rhbz1715977.at
+
+diff --git a/src/tests/regression.at b/src/tests/regression.at
+index 00690fc6459e..3438c97f4633 100644
+--- a/src/tests/regression.at
++++ b/src/tests/regression.at
+@@ -20,3 +20,4 @@ m4_include([regression/gh482.at])
+ m4_include([regression/gh478.at])
+ m4_include([regression/gh453.at])
+ m4_include([regression/gh258.at])
++m4_include([regression/rhbz1715977.at])
+diff --git a/src/tests/regression/rhbz1715977.at b/src/tests/regression/rhbz1715977.at
+new file mode 100644
+index 000000000000..0a05b14f9e3e
+--- /dev/null
++++ b/src/tests/regression/rhbz1715977.at
+@@ -0,0 +1,13 @@
++FWD_START_TEST([rich rule destination with service destination])
++AT_KEYWORDS(rich service rhbz1715977)
++
++FWD_CHECK([-q --permanent --zone=internal --add-interface=foobar0])
++FWD_CHECK([-q --permanent --zone=internal --add-rich-rule='rule family=ipv4 destination address="192.168.122.235/32" service name="ssh" accept'])
++FWD_RELOAD
++
++FWD_CHECK([-q --zone=internal --add-rich-rule='rule family=ipv4 destination address="192.168.122.235/32" service name="mdns" accept'], 122, [ignore], [ignore])
++FWD_CHECK([-q --permanent --zone=internal --add-rich-rule='rule family=ipv4 destination address="192.168.122.235/32" service name="mdns" accept'])
++FWD_RELOAD
++FWD_GREP_LOG([WARNING: internal: INVALID_RULE: Destination conflict with service.])
++
++FWD_END_TEST([-e '/INVALID_RULE: Destination conflict with service/d'])
+-- 
+2.20.1
+
