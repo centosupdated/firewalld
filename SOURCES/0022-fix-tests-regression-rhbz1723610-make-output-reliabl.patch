@@ -1,0 +1,32 @@
+From 395720e73e84b9b92bd92c5297faf7caa5d10242 Mon Sep 17 00:00:00 2001
+From: Eric Garver <eric@garver.life>
+Date: Fri, 26 Jul 2019 13:56:54 -0400
+Subject: [PATCH 22/26] fix: tests/regression/rhbz1723610: make output reliable
+
+The rule listing is unordered, so lets make it reliable.
+
+Fixes: 75fc4876dbfb ("test: coverage for rhbz 1723610 and gh #385")
+(cherry picked from commit 645fc816c09d2d5f767fcecf4bea3d61219780e9)
+---
+ src/tests/regression/rhbz1723610.at | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/src/tests/regression/rhbz1723610.at b/src/tests/regression/rhbz1723610.at
+index f020141e1808..3eccc0436ed7 100644
+--- a/src/tests/regression/rhbz1723610.at
++++ b/src/tests/regression/rhbz1723610.at
+@@ -19,11 +19,9 @@ FWD_RELOAD
+ FWD_CHECK([--direct --get-all-rules], 0, [dnl
+ ipv4 filter OUTPUT 0 -d 127.0.0.1 -p tcp --dport 22 -j ACCEPT
+ ])
+-FWD_CHECK([-q --direct --add-rule ipv4 filter INPUT 0 -p tcp --dport 22 -j ACCEPT])
+ FWD_CHECK([-q --direct --add-rule ipv6 filter INPUT 0 -p tcp --dport 22 -j ACCEPT])
+ FWD_CHECK([-q --direct --remove-rules ipv4 filter OUTPUT])
+ FWD_CHECK([--direct --get-all-rules], 0, [dnl
+-ipv4 filter INPUT 0 -p tcp --dport 22 -j ACCEPT
+ ipv6 filter INPUT 0 -p tcp --dport 22 -j ACCEPT
+ ])
+ 
+-- 
+2.20.1
+

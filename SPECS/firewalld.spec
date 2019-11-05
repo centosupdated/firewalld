@@ -1,61 +1,39 @@
 Summary: A firewall daemon with D-Bus interface providing a dynamic firewall
 Name: firewalld
-Version: 0.6.3
-Release: 7%{?dist}
+Version: 0.7.0
+Release: 5%{?dist}
 URL:     http://www.firewalld.org
 License: GPLv2+
-Source0: https://github.com/firewalld/firewalld/archive/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
+Source0: https://github.com/firewalld/firewalld/releases/download/v%{version}/firewalld-%{version}.tar.gz
 Patch1: RHEL-only-0001-Add-cockpit-by-default-to-some-zones.patch
-Patch2: 0001-config-lockdown-whitelist-Don-t-auto-add-Es-to-inter.patch
-Patch3: 0003-ipXtables-nftables-Fix-object-has-no-attribute-_log_.patch
-Patch4: 0004-tests-regression-rhbz1571957-exercise-log-denied-bro.patch
-Patch5: 0005-rich-rules-fix-mark-action.patch
-Patch6: 0006-update-translations.patch
-Patch7: 0007-services-steam-streaming-update-udp-ports.patch
-Patch8: 0008-nftables-fix-panic-mode-not-filtering-output-packets.patch
-Patch9: 0009-fw_zone-fix-rich-rule-masquerading.patch
-Patch10: 0010-fw_zone-fix-IPv6-rich-rule-forward-port-without-toad.patch
-Patch11: 0011-nftables-fix-rich-rule-masquerade.patch
-Patch12: 0012-nftables-fix-ipv6-rich-rule-forward-ports.patch
-Patch13: 0013-ipset-fix-set-apply-if-IndividualCalls-yes.patch
-Patch14: 0014-tests-regression-rhbz1601610-modify-test-to-satisfy-.patch
-Patch15: firewalld-0.7-0001-Add-FlushAllOnReload-config-option.patch
-Patch16: firewalld-0.7-0002-fw-on-reload-retain-interfaces-from-NetworkManager.patch
-Patch17: firewalld-0.7-0017-nftables-build-rule_key-properly-for-delete-verb.patch
-Patch18: firewalld-0.7-0018-nftables-Use-index-for-ICMP-block-inversion-rules.patch
-Patch19: firewalld-0.7-0019-rich-add-support-for-rule-priorities.patch
-Patch20: firewalld-0.7-0020-firewalld.richlanguage-document-priority-value.patch
-Patch21: firewalld-0.7-0021-rich-rules-allow-catch-all-rules.patch
-Patch22: firewalld-0.7-0022-rich-rules-allow-catch-all-log-rules.patch
-Patch23: firewalld-0.7-0023-firewall-config-support-rich-rule-priorities.patch
-Patch24: firewalld-0.7-0024-nftables-support-rich-rule-priorities.patch
-Patch25: firewalld-0.7-0025-ipXtables-support-rich-rule-priorities.patch
-Patch26: firewalld-0.7-0026-command-sort-rich-rule-output-by-priority.patch
-Patch27: firewalld-0.7-0027-tests-functions-increase-firewalld-debug-level.patch
-Patch28: firewalld-0.7-0028-tests-functions-implement-a-better-m4_strip.patch
-Patch29: firewalld-0.7-0029-tests-functions-m4_strip-expected-output.patch
-Patch30: firewalld-0.7-0030-tests-functions-for-list-macros-skip-if-testing-fire.patch
-Patch31: firewalld-0.7-0031-tests-firewall-cmd-remove-redundant-checks-for-TESTI.patch
-Patch32: firewalld-0.7-0032-tests-firewall-cmd-add-test-coverage-for-rich-rules-.patch
-Patch33: firewalld-0.7-0033-treewide-shorten-rich-rule-chain-suffix.patch
-Patch34: firewalld-0.7-0034-tests-functions-normalize-nft-list-rule-output.patch
-Patch35: RHEL-only-0001-tests-firewall-cmd-fix-rich-rule-priority-test.patch
-Patch36: firewalld-0.7-0001-fw-On-reload-when-restoring-NM-interfaces-also-consi.patch
-Patch37: 0001-nftables-Allow-interfaces-with-wildcards.patch
-Patch38: 0002-tests-firewall-cmd-Coverage-for-interface-wildcardin.patch
-Patch39: 0003-tests-functions-normalize-ebtables-inversion-output.patch
-Patch40: 0004-ipXtables-simplify-rpfilter-rule-generation.patch
-Patch41: firewalld-0.7-0001-nftables-rpfilter-collapse-log-and-drop-into-same-ru.patch
-Patch42: firewalld-0.7-0002-Add-RFC3964_IPv4-config-option.patch
-Patch43: firewalld-0.7-0003-nftables-support-RFC3964_IPv4-filtering.patch
-Patch44: firewalld-0.7-0004-ipXtables-support-RFC3964_IPv4-filtering.patch
-Patch45: firewalld-0.7-0005-fw-enable-RFC3964_IPv4-support.patch
-Patch46: firewalld-0.7-0006-test-functions-Strip-nft-hook-and-policy-from-output.patch
-Patch47: firewalld-0.7-0007-tests-add-new-group-features.patch
-Patch48: firewalld-0.7-0008-tests-features-add-coverage-for-RFC3964_IPv4.patch
-Patch49: firewalld-0.7-0001-nftables-move-OUR_CHAINS-inside-the-class.patch
-Patch50: firewalld-0.7-0002-ipXtables-Avoid-inserting-rules-with-index.patch
-Patch51: firewalld-0.7-0003-RFC3964_IPv4-Use-filter-table-instead-of-raw.patch
+Patch2: 0001-fix-src-test-Makefile-use-wildcard-in-variable-expan.patch
+Patch3: 0002-fix-CLI-show-service-includes-with-info-service.patch
+Patch4: 0003-fix-tests-always-list-rules-using-macros.patch
+Patch5: 0004-test-new-macro-PIPESTATUS0.patch
+Patch6: 0005-test-use-PIPESTATUS0-in-LIST-macros.patch
+Patch7: 0006-fix-test-features-rfc3964_ipv4-use-return-code-not-o.patch
+Patch8: 0007-test-new-macro-CHECK_MODULE_PROTO_GRE.patch
+Patch9: 0008-fix-test-regression-pr323-skip-if-GRE-module-doesn-t.patch
+Patch10: 0009-test-service-coverage-for-import-from-file.patch
+Patch11: 0010-fix-dbus-fix-service-API-break.patch
+Patch12: 0011-fix-dbus-add-missing-APIs-for-service-includes.patch
+Patch13: 0012-fix-tests-functions-use-gdbus-instead-of-dbus-send.patch
+Patch14: 0013-test-functions-add-CHOMP-macro-for-shell-output.patch
+Patch15: 0014-test-functions-add-macro-DBUS_INTROSPECT.patch
+Patch16: 0015-test-dbus-service-API-coverage.patch
+Patch17: 0016-fix-dbus-new-dict-based-APIs-for-services.patch
+Patch18: 0017-test-dbus-coverage-for-new-service-APIs.patch
+Patch19: 0018-fix-client-service-use-dict-based-dbus-APIs.patch
+Patch20: 0019-fix-firewall-offline-cmd-service-use-dict-based-APIs.patch
+Patch21: 0020-fix-direct-removeRules-was-mistakenly-removing-all-r.patch
+Patch22: 0021-test-coverage-for-rhbz-1723610-and-gh-385.patch
+Patch23: 0022-fix-tests-regression-rhbz1723610-make-output-reliabl.patch
+Patch24: 0023-fix-tests-regression-rhbz1723610-avoid-calling-IPv6-.patch
+Patch25: 0024-fix-guarantee-zone-source-dispatch-is-sorted-by-zone.patch
+Patch26: 0025-test-verify-source-based-zone-dispatch-ordered-by-zo.patch
+Patch27: 0026-fix-test-regression-rhbz1734765-guard-IPv6-usage.patch
+Patch28: 0027-fix-nftables-fix-zone-dispatch-using-ipset-sources-i.patch
+Patch29: 0028-test-regression-rhbz1734765-add-coverage-for-rhbz-17.patch
 
 BuildArch: noarch
 BuildRequires: autoconf
@@ -70,9 +48,9 @@ BuildRequires: docbook-style-xsl
 BuildRequires: libxslt
 BuildRequires: iptables, ebtables, ipset
 BuildRequires: python3-devel
-BuildRequires: nftables
+BuildRequires: nftables >= 0.9.0-13
 Requires: iptables, ebtables, ipset
-Requires: nftables
+Requires: nftables >= 0.9.0-13
 Requires(post): systemd
 Requires(preun): systemd
 Requires(postun): systemd
@@ -140,12 +118,11 @@ firewalld.
 
 %prep
 %autosetup -p1
+# must autogen since a patch above touched a Makefile.am
 ./autogen.sh
 
 %build
 %configure --enable-sysconfig --enable-rpmmacros PYTHON="%{__python3} %{py3_shbang_opts}"
-# Enable the make line if there are patches affecting man pages to
-# regenerate them
 make %{?_smp_mflags}
 
 %install
@@ -175,6 +152,8 @@ desktop-file-install --delete-original \
 %{_bindir}/firewall-offline-cmd
 %dir %{_datadir}/bash-completion/completions
 %{_datadir}/bash-completion/completions/firewall-cmd
+%dir %{_datadir}/zsh/site-functions
+%{_datadir}/zsh/site-functions/_firewalld
 %{_prefix}/lib/firewalld/icmptypes/*.xml
 %{_prefix}/lib/firewalld/ipsets/README
 %{_prefix}/lib/firewalld/services/*.xml
@@ -191,7 +170,7 @@ desktop-file-install --delete-original \
 %defattr(0644,root,root)
 %config(noreplace) %{_sysconfdir}/sysconfig/firewalld
 %{_unitdir}/firewalld.service
-%config(noreplace) %{_sysconfdir}/dbus-1/system.d/FirewallD.conf
+%config(noreplace) %{_datadir}/dbus-1/system.d/FirewallD.conf
 %{_datadir}/polkit-1/actions/org.fedoraproject.FirewallD1.desktop.policy.choice
 %{_datadir}/polkit-1/actions/org.fedoraproject.FirewallD1.server.policy.choice
 %{_datadir}/polkit-1/actions/org.fedoraproject.FirewallD1.policy
@@ -232,10 +211,10 @@ desktop-file-install --delete-original \
 %{_rpmconfigdir}/macros.d/macros.firewalld
 
 %files -n firewall-applet
+%attr(0755,root,root) %dir %{_sysconfdir}/firewall
 %{_bindir}/firewall-applet
 %defattr(0644,root,root)
 %{_sysconfdir}/xdg/autostart/firewall-applet.desktop
-%dir %{_sysconfdir}/firewall
 %{_sysconfdir}/firewall/applet.conf
 %{_datadir}/icons/hicolor/*/apps/firewall-applet*.*
 %{_mandir}/man1/firewall-applet*.1*
@@ -253,6 +232,22 @@ desktop-file-install --delete-original \
 %{_mandir}/man1/firewall-config*.1*
 
 %changelog
+* Tue Aug 13 2019 Eric Garver <egarver@redhat.com> - 0.7.0-5
+- bump nftables version requirements
+
+* Tue Aug 06 2019 Eric Garver <egarver@redhat.com> - 0.7.0-4
+- backport patches to sort source-based zone dispatch by zone name
+
+* Tue Jul 23 2019 Eric Garver <egarver@redhat.com> - 0.7.0-3
+- backport patch to show service includes in service output
+- backport patches to fix dbus API break
+
+* Thu Jun 13 2019 Eric Garver <egarver@redhat.com> - 0.7.0-2
+- package rebuild
+
+* Wed Jun 12 2019 Eric Garver <egarver@redhat.com> - 0.7.0-1
+- rebase to v0.7.0
+
 * Sun Jan 13 2019 Eric Garver <egarver@redhat.com> - 0.6.3-7
 - backport additional patches for RFC3964_IPv4 filter feature
 
