@@ -1,11 +1,12 @@
 Summary: A firewall daemon with D-Bus interface providing a dynamic firewall
 Name: firewalld
-Version: 0.7.0
+Version: 0.8.0
 Release: 2%{?dist}
 URL:     http://www.firewalld.org
 License: GPLv2+
 Source0: https://github.com/firewalld/firewalld/releases/download/v%{version}/firewalld-%{version}.tar.gz
 Patch1: RHEL-only-0001-Add-cockpit-by-default-to-some-zones.patch
+Patch2: 0002-fix-CLI-service-also-output-helpers-for-service-info.patch
 
 BuildArch: noarch
 BuildRequires: autoconf
@@ -20,9 +21,7 @@ BuildRequires: docbook-style-xsl
 BuildRequires: libxslt
 BuildRequires: iptables, ebtables, ipset
 BuildRequires: python3-devel
-BuildRequires: nftables >= 0.9.0
 Requires: iptables, ebtables, ipset
-Requires: nftables >= 0.9.0
 Requires(post): systemd
 Requires(preun): systemd
 Requires(postun): systemd
@@ -49,6 +48,7 @@ Requires: python3-dbus
 Requires: python3-slip-dbus
 Requires: python3-decorator
 Requires: python3-gobject-base
+Requires: python3-nftables
 
 %description -n python3-firewall
 Python3 bindings for firewalld.
@@ -90,6 +90,8 @@ firewalld.
 
 %prep
 %autosetup -p1
+# must autogen since a patch above touched a Makefile.am
+./autogen.sh
 
 %build
 %configure --enable-sysconfig --enable-rpmmacros PYTHON="%{__python3} %{py3_shbang_opts}"
@@ -202,7 +204,23 @@ desktop-file-install --delete-original \
 %{_mandir}/man1/firewall-config*.1*
 
 %changelog
-* Wed Jun 13 2019 Eric Garver <egarver@redhat.com> - 0.7.0-2
+* Tue Nov 12 2019 Eric Garver <egarver@redhat.com> - 0.8.0-2
+- fix: CLI: service: also output helpers for service info
+
+* Tue Nov 05 2019 Eric Garver <egarver@redhat.com> - 0.8.0-1
+- rebase to v0.8.0
+
+* Tue Aug 13 2019 Eric Garver <egarver@redhat.com> - 0.7.0-5
+- bump nftables version requirements
+
+* Tue Aug 06 2019 Eric Garver <egarver@redhat.com> - 0.7.0-4
+- backport patches to sort source-based zone dispatch by zone name
+
+* Tue Jul 23 2019 Eric Garver <egarver@redhat.com> - 0.7.0-3
+- backport patch to show service includes in service output
+- backport patches to fix dbus API break
+
+* Thu Jun 13 2019 Eric Garver <egarver@redhat.com> - 0.7.0-2
 - package rebuild
 
 * Wed Jun 12 2019 Eric Garver <egarver@redhat.com> - 0.7.0-1
