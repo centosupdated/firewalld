@@ -8,7 +8,7 @@
 Summary: A firewall daemon with D-Bus interface providing a dynamic firewall
 Name: firewalld
 Version: 0.6.3
-Release: 2%{?dist}.2
+Release: 2%{?dist}.3
 URL:     http://www.firewalld.org
 License: GPLv2+
 Source0: https://github.com/firewalld/firewalld/archive/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
@@ -53,6 +53,8 @@ Patch38: 0038-fix-tests-update-package.m4-if-makefile-changed.patch
 Patch39: 0039-fix-tests-functions-define-HOST_SUPPORTS_IP6TABLES-v.patch
 Patch40: 0040-fix-Revert-ebtables-drop-support-for-broute-table.patch
 Patch41: 0041-fix-ebtables-don-t-use-tables-that-aren-t-available.patch
+Patch42: 0042-fix-rich-rule-destination-with-services.patch
+Patch43: 0043-test-coverage-for-rhbz-1715977.patch
 
 BuildArch: noarch
 BuildRequires: desktop-file-utils
@@ -353,6 +355,9 @@ fi
 %{_mandir}/man1/firewall-config*.1*
 
 %changelog
+* Thu Jan 16 2020 Eric Garver <egarver@redhat.com> - 0.6.3-2.el7_7.3
+- fix: rich rule destination with services
+
 * Mon Sep 30 2019 Eric Garver <egarver@redhat.com> - 0.6.3-2.el7_7.2
 - fix: Revert "ebtables: drop support for broute table"
 
