@@ -8,7 +8,7 @@
 Summary: A firewall daemon with D-Bus interface providing a dynamic firewall
 Name: firewalld
 Version: 0.6.3
-Release: 2%{?dist}.3
+Release: 2%{?dist}.4
 URL:     http://www.firewalld.org
 License: GPLv2+
 Source0: https://github.com/firewalld/firewalld/archive/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
@@ -55,6 +55,13 @@ Patch40: 0040-fix-Revert-ebtables-drop-support-for-broute-table.patch
 Patch41: 0041-fix-ebtables-don-t-use-tables-that-aren-t-available.patch
 Patch42: 0042-fix-rich-rule-destination-with-services.patch
 Patch43: 0043-test-coverage-for-rhbz-1715977.patch
+Patch44: 0044-fix-direct-removeRules-was-mistakenly-removing-all-r.patch
+Patch45: 0045-test-coverage-for-rhbz-1723610-and-gh-385.patch
+Patch46: 0046-fix-tests-regression-rhbz1723610-make-output-reliabl.patch
+Patch47: 0047-fix-tests-regression-rhbz1723610-avoid-calling-IPv6-.patch
+Patch48: 0048-fix-direct-removeRules-not-removing-all-rules-in-cha.patch
+Patch49: 0049-fix-tests-regression-rhbz1723610-better-coverage.patch
+Patch50: 0050-fix-tests-regression-rhbz1723610-make-deterministic.patch
 
 BuildArch: noarch
 BuildRequires: desktop-file-utils
@@ -355,6 +362,9 @@ fi
 %{_mandir}/man1/firewall-config*.1*
 
 %changelog
+* Tue Jan 28 2020 Eric Garver <egarver@redhat.com> - 0.6.3-2.el7_7.4
+- fix: direct: removeRules() was mistakenly removing all rules
+
 * Thu Jan 16 2020 Eric Garver <egarver@redhat.com> - 0.6.3-2.el7_7.3
 - fix: rich rule destination with services
 

@@ -1,0 +1,43 @@
+From 2c7f33521ce980647978e46e490cb776befc27c3 Mon Sep 17 00:00:00 2001
+From: Eric Garver <eric@garver.life>
+Date: Fri, 30 Aug 2019 13:58:54 -0400
+Subject: [PATCH 49/50] fix: tests/regression/rhbz1723610: better coverage
+
+Add more coverage to make sure all rules in the given chain are deleted.
+
+(cherry picked from commit 0220c8584512328104bfc816c2daaee2059f6a21)
+(cherry picked from commit a40aa5094387e457cfd4a789ef805dac46132b6e)
+---
+ src/tests/regression/rhbz1723610.at | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/src/tests/regression/rhbz1723610.at b/src/tests/regression/rhbz1723610.at
+index 35feed2bda9f..70eb226cb6df 100644
+--- a/src/tests/regression/rhbz1723610.at
++++ b/src/tests/regression/rhbz1723610.at
+@@ -2,15 +2,21 @@ FWD_START_TEST([direct remove-rules per family])
+ AT_KEYWORDS(direct rhbz1723610 gh385)
+ 
+ FWD_CHECK([-q --permanent --direct --add-rule ipv4 filter OUTPUT 0 -d 127.0.0.1 -p tcp --dport 22 -j ACCEPT])
++FWD_CHECK([-q --permanent --direct --add-rule ipv4 filter INPUT 0 -d 127.0.0.1 -p tcp --dport 22 -j ACCEPT])
++FWD_CHECK([-q --permanent --direct --add-rule ipv4 filter INPUT 0 -d 127.0.0.2 -p tcp --dport 22 -j ACCEPT])
+ FWD_CHECK([--permanent --direct --get-all-rules], 0, [dnl
+ ipv4 filter OUTPUT 0 -d 127.0.0.1 -p tcp --dport 22 -j ACCEPT
++ipv4 filter INPUT 0 -d 127.0.0.1 -p tcp --dport 22 -j ACCEPT
++ipv4 filter INPUT 0 -d 127.0.0.2 -p tcp --dport 22 -j ACCEPT
+ ])
+ FWD_RELOAD
+ FWD_CHECK([--direct --get-all-rules], 0, [dnl
+ ipv4 filter OUTPUT 0 -d 127.0.0.1 -p tcp --dport 22 -j ACCEPT
++ipv4 filter INPUT 0 -d 127.0.0.1 -p tcp --dport 22 -j ACCEPT
++ipv4 filter INPUT 0 -d 127.0.0.2 -p tcp --dport 22 -j ACCEPT
+ ])
+ 
+-FWD_CHECK([-q --permanent --direct --remove-rules ipv6 filter input])
++FWD_CHECK([-q --permanent --direct --remove-rules ipv6 filter INPUT])
+ FWD_CHECK([-q --permanent --direct --remove-rules ipv4 filter INPUT])
+ FWD_CHECK([--permanent --direct --get-all-rules], 0, [dnl
+ ipv4 filter OUTPUT 0 -d 127.0.0.1 -p tcp --dport 22 -j ACCEPT
+-- 
+2.23.0
+
