@@ -8,7 +8,7 @@
 Summary: A firewall daemon with D-Bus interface providing a dynamic firewall
 Name: firewalld
 Version: 0.6.3
-Release: 8%{?dist}
+Release: 8%{?dist}.1
 URL:     http://www.firewalld.org
 License: GPLv2+
 Source0: https://github.com/firewalld/firewalld/archive/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
@@ -133,6 +133,11 @@ Patch119: 0119-fix-tests-convert-probe-of-nft-numeric-args-to-runti.patch
 Patch120: 0120-fix-tests-convert-ip6tables-checks-to-runtime.patch
 Patch121: 0121-fix-tests-convert-host-ipv6-checks-to-runtime.patch
 Patch122: 0122-chore-tests-rename-IF_IPV6_SUPPORTED-to-IF_HOST_SUPP.patch
+Patch123: 0123-feat-AllowZoneDrifting-config-option.patch
+Patch124: 0124-feat-nftables-support-AllowZoneDrifting-yes.patch
+Patch125: 0125-feat-ipXtables-support-AllowZoneDrifting-yes.patch
+Patch126: 0126-test-verify-AllowZoneDrifting-yes.patch
+Patch127: 0127-RHEL-only-default-to-AllowZoneDrifting-yes.patch
 
 BuildArch: noarch
 BuildRequires: desktop-file-utils
@@ -433,6 +438,9 @@ fi
 %{_mandir}/man1/firewall-config*.1*
 
 %changelog
+* Thu Feb 13 2020 Eric Garver <egarver@redhat.com> - 0.6.3-8.el7_8.1
+- fix: firewalld not falling back to interface zone
+
 * Fri Nov 08 2019 Eric Garver <egarver@redhat.com> - 0.6.3-8
 - fix: failure to load modules no longer fatal
 
