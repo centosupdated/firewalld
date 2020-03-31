@@ -1,0 +1,29 @@
+From cae5c660f746108ce6d791c8d9715ac1b52a9e25 Mon Sep 17 00:00:00 2001
+From: Eric Garver <eric@garver.life>
+Date: Tue, 8 Oct 2019 16:43:59 -0400
+Subject: [PATCH 111/122] fix: src/tests/Makefile: distclean should clean
+ atconfig
+
+Fixes: #523
+(cherry picked from commit e54f83201572ccaf1b44e5e5c9dcaabff391b23a)
+(cherry picked from commit a51e7fbb99919a97af21e8b1975aa56f83b74e51)
+---
+ src/tests/Makefile.am | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/src/tests/Makefile.am b/src/tests/Makefile.am
+index 2fb3b6b9980d..9a0352bcab05 100644
+--- a/src/tests/Makefile.am
++++ b/src/tests/Makefile.am
+@@ -10,6 +10,8 @@ EXTRA_DIST = \
+ 	$(wildcard $(srcdir)/python/*.py) \
+ 	$(srcdir)/package.m4
+ 
++DISTCLEANFILES = atconfig
++
+ $(srcdir)/package.m4: $(top_srcdir)/configure.ac $(top_srcdir)/firewalld.spec $(srcdir)/Makefile
+ 	:;{ \
+ 	echo 'm4_define([AT_PACKAGE_NAME],[$(PACKAGE_NAME)])' && \
+-- 
+2.23.0
+

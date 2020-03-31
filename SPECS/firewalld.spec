@@ -8,13 +8,12 @@
 Summary: A firewall daemon with D-Bus interface providing a dynamic firewall
 Name: firewalld
 Version: 0.6.3
-Release: 2%{?dist}.4
+Release: 8%{?dist}
 URL:     http://www.firewalld.org
 License: GPLv2+
 Source0: https://github.com/firewalld/firewalld/archive/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
 Patch1: RHEL-only-qt4_applet.patch
 Patch2: RHEL-only-remove-cockpit-service-definition.patch
-Patch3: RHEL-only-tests-functions-Do-not-force-LC_ALL-C.UTF-8.patch
 Patch4: RHEL-only-remove-ability-to-use-nftables-backend.patch
 Patch5: 0001-config-lockdown-whitelist-Don-t-auto-add-Es-to-inter.patch
 Patch6: 0002-ipXtables-nftables-Fix-object-has-no-attribute-_log_.patch
@@ -43,25 +42,97 @@ Patch28: 0020-doc-note-that-forward-port-may-enable-IP-forwarding.patch
 Patch29: 0021-doc-note-that-masquerade-will-enable-IP-forwarding.patch
 Patch30: 0022-fw_zone-forward-ports-only-enable-IP-forwarding-if-t.patch
 Patch31: 0023-tests-regression-coverage-for-enabling-IP-forwarding.patch
-Patch32: 0032-fix-avoid-calling-backends-that-aren-t-available.patch
-Patch33: 0033-test-pass-IPTABLES-make-variables-down-to-autotest.patch
-Patch34: 0034-test-add-macro-HOST_SUPPORTS_IP6TABLES.patch
-Patch35: 0035-test-add-macro-IF_IPV6_SUPPORTED.patch
-Patch36: 0036-fix-tests-functions-ignore-warnings-about-missing-ip.patch
-Patch37: 0037-fix-tests-guard-occurrences-of-IPv6.patch
-Patch38: 0038-fix-tests-update-package.m4-if-makefile-changed.patch
-Patch39: 0039-fix-tests-functions-define-HOST_SUPPORTS_IP6TABLES-v.patch
-Patch40: 0040-fix-Revert-ebtables-drop-support-for-broute-table.patch
-Patch41: 0041-fix-ebtables-don-t-use-tables-that-aren-t-available.patch
-Patch42: 0042-fix-rich-rule-destination-with-services.patch
-Patch43: 0043-test-coverage-for-rhbz-1715977.patch
-Patch44: 0044-fix-direct-removeRules-was-mistakenly-removing-all-r.patch
-Patch45: 0045-test-coverage-for-rhbz-1723610-and-gh-385.patch
-Patch46: 0046-fix-tests-regression-rhbz1723610-make-output-reliabl.patch
-Patch47: 0047-fix-tests-regression-rhbz1723610-avoid-calling-IPv6-.patch
-Patch48: 0048-fix-direct-removeRules-not-removing-all-rules-in-cha.patch
-Patch49: 0049-fix-tests-regression-rhbz1723610-better-coverage.patch
-Patch50: 0050-fix-tests-regression-rhbz1723610-make-deterministic.patch
+Patch32: 0024-fix-rich-rule-forward-port-deletion-after-reload.patch
+Patch33: 0025-test-add-coverage-for-gh-482.patch
+Patch34: 0026-rich-rules-fix-Rich_Mark-logic.patch
+Patch35: 0027-fix-nftables-rich-rule-mark-not-marking-every-packet.patch
+Patch36: 0028-test-add-tests-for-rich-rule-mark-action.patch
+Patch37: 0029-fix-ipXtables-don-t-use-tables-that-aren-t-available.patch
+Patch38: 0030-fix-nftables-make-helpers-work-by-creating-ct-helper.patch
+Patch39: 0031-test-add-test-to-check-for-nftables-helper-objects.patch
+Patch40: 0032-test-add-macro-CHECK_NFT_CT_HELPER.patch
+Patch41: 0033-fix-tests-regression-gh453-guarantee-automatic-helpe.patch
+Patch42: 0034-fix-on-reload-set-policy-before-cleanup.patch
+Patch43: 0035-tests-functions-normalize-nft-list-rule-output.patch
+Patch44: 0036-test-functions-Strip-nft-hook-and-policy-from-output.patch
+Patch45: 0037-fix-tests-nftables-compatibility-with-numeric-output.patch
+Patch46: 0038-fix-document-check-config-option.patch
+Patch47: 0039-fix-tests-nftables-constant-set-compat-between-relea.patch
+Patch48: 0040-fix-propagate-exception-if-backend-fails-with-Indivi.patch
+Patch49: 0041-fix-do-not-flush-entire-ruleset-in-CHECK_NAT_COEXIST.patch
+Patch50: 0042-fix-tests-regression-pr323-don-t-check-for-nf_nat_pr.patch
+Patch51: 0043-fix-tests-regression-rhbz1601610-ignore-warning-abou.patch
+Patch52: 0044-fix-avoid-calling-backends-that-aren-t-available.patch
+Patch53: 0045-test-pass-IPTABLES-make-variables-down-to-autotest.patch
+Patch54: 0046-test-add-macro-HOST_SUPPORTS_IP6TABLES.patch
+Patch55: 0047-test-add-macro-IF_IPV6_SUPPORTED.patch
+Patch56: 0048-fix-tests-functions-ignore-warnings-about-missing-ip.patch
+Patch57: 0049-fix-tests-guard-occurrences-of-IPv6.patch
+Patch58: 0050-improvement-tests-Use-AT_KEYWORDS-for-backends.patch
+Patch59: 0051-chore-tests-add-AT_KEYWORDS-for-firewall-offline-cmd.patch
+Patch60: 0052-chore-travis-split-test-matrix-by-keywords.patch
+Patch61: 0053-test-travis-add-another-test-matrix-for-omitting-ip6.patch
+Patch62: 0054-treewide-fix-over-indentation-flake8-E117.patch
+Patch63: 0055-chore-update-translations.patch
+Patch64: 0056-Change-interface-can-accept-permanent-option.patch
+Patch65: 0057-fix-tests-update-package.m4-if-makefile-changed.patch
+Patch66: 0058-fix-tests-functions-define-HOST_SUPPORTS_IP6TABLES-v.patch
+Patch67: 0059-fix-do-not-allow-zone-drifting.patch
+Patch68: 0060-test-add-coverage-for-258-and-441.patch
+Patch69: 0061-fix-test-regression-gh258-add-missing-keyword-for-rh.patch
+Patch70: 0062-fix-rich-rule-destination-with-services.patch
+Patch71: 0063-test-coverage-for-rhbz-1715977.patch
+Patch72: 0064-fix-src-test-Makefile-dist-python-tests-as-well.patch
+Patch73: 0065-fix-src-test-Makefile-use-wildcard-in-variable-expan.patch
+Patch74: 0066-fix-tests-always-list-rules-using-macros.patch
+Patch75: 0067-test-new-macro-CHECK_MODULE_PROTO_GRE.patch
+Patch76: 0068-fix-test-regression-pr323-skip-if-GRE-module-doesn-t.patch
+Patch77: 0069-test-service-coverage-for-import-from-file.patch
+Patch78: 0070-fix-direct-removeRules-was-mistakenly-removing-all-r.patch
+Patch79: 0071-test-coverage-for-rhbz-1723610-and-gh-385.patch
+Patch80: 0072-fix-tests-regression-rhbz1723610-make-output-reliabl.patch
+Patch81: 0073-fix-tests-regression-rhbz1723610-avoid-calling-IPv6-.patch
+Patch82: 0074-fix-guarantee-zone-source-dispatch-is-sorted-by-zone.patch
+Patch83: 0075-test-verify-source-based-zone-dispatch-ordered-by-zo.patch
+Patch84: 0076-fix-test-regression-rhbz1734765-guard-IPv6-usage.patch
+Patch85: 0077-fix-nftables-fix-zone-dispatch-using-ipset-sources-i.patch
+Patch86: 0078-test-regression-rhbz1734765-add-coverage-for-rhbz-17.patch
+Patch87: 0079-chore-tests-functions-change-list-macros-to-only-exp.patch
+Patch88: 0088-doc-add-default-config-and-system-config.patch
+Patch89: 0089-test-missing-firewalld.conf.patch
+Patch90: 0090-fix-tests-regression-gh509-skip-if-host-doesn-t-supp.patch
+Patch91: 0091-fix-add-masquerade-should-only-affect-ipv4.patch
+Patch92: 0092-fix-nftables-forward-ports-should-only-affect-IPv4.patch
+Patch93: 0093-test-coverage-to-make-sure-masquerade-forward-port-o.patch
+Patch94: 0094-fix-tests-functions-add-macro-HOST_SUPPORTS_IPV6.patch
+Patch95: 0095-fix-tests-regression-gh335-don-t-set-ipv6-sysctls-if.patch
+Patch96: 0096-fix-tests-ignore-errors-about-setting-ipv6-forwardin.patch
+Patch97: 0097-fix-direct-removeRules-not-removing-all-rules-in-cha.patch
+Patch98: 0098-fix-tests-regression-rhbz1723610-better-coverage.patch
+Patch99: 0099-fix-tests-regression-rhbz1723610-make-deterministic.patch
+Patch100: 0100-fix-tests-functions-improve-CHECK_IPSET-for-nftables.patch
+Patch101: 0101-fix-tests-regression-rhbz1601610-add-missing-CHECK_I.patch
+Patch102: 0102-fix-allow-custom-helpers-using-standard-helper-modul.patch
+Patch103: 0103-test-helper-coverage-for-custom-helper.patch
+Patch104: 0104-fix-test-title-of-customer-helpers-test-was-wrong.patch
+Patch105: 0105-fix-service-usage-of-helpers-with-in-name.patch
+Patch106: 0106-fix-Revert-ebtables-drop-support-for-broute-table.patch
+Patch107: 0107-fix-ebtables-don-t-use-tables-that-aren-t-available.patch
+Patch108: 0108-fix-test-features-helpers_custom-skip-test-if-automa.patch
+Patch109: 0109-fix-test-only-set-locale-if-C.utf8-is-available.patch
+Patch110: 0110-chore-update-translations.patch
+Patch111: 0111-fix-src-tests-Makefile-distclean-should-clean-atconf.patch
+Patch112: 0112-tests-functions-increase-firewalld-debug-level.patch
+Patch113: 0113-fix-test-use-debug-output-based-on-autotest-variable.patch
+Patch114: 0114-chore-doc-update-authors.patch
+Patch115: 0115-fix-failure-to-load-modules-no-longer-fatal.patch
+Patch116: 0116-fix-don-t-probe-for-available-kernel-modules.patch
+Patch117: 0117-fix-build-distribute-testsuite.patch
+Patch118: 0118-fix-tests-convert-nftables-fib-checks-to-runtime.patch
+Patch119: 0119-fix-tests-convert-probe-of-nft-numeric-args-to-runti.patch
+Patch120: 0120-fix-tests-convert-ip6tables-checks-to-runtime.patch
+Patch121: 0121-fix-tests-convert-host-ipv6-checks-to-runtime.patch
+Patch122: 0122-chore-tests-rename-IF_IPV6_SUPPORTED-to-IF_HOST_SUPP.patch
 
 BuildArch: noarch
 BuildRequires: desktop-file-utils
@@ -362,17 +433,27 @@ fi
 %{_mandir}/man1/firewall-config*.1*
 
 %changelog
-* Tue Jan 28 2020 Eric Garver <egarver@redhat.com> - 0.6.3-2.el7_7.4
-- fix: direct: removeRules() was mistakenly removing all rules
+* Fri Nov 08 2019 Eric Garver <egarver@redhat.com> - 0.6.3-8
+- fix: failure to load modules no longer fatal
 
-* Thu Jan 16 2020 Eric Garver <egarver@redhat.com> - 0.6.3-2.el7_7.3
-- fix: rich rule destination with services
-
-* Mon Sep 30 2019 Eric Garver <egarver@redhat.com> - 0.6.3-2.el7_7.2
+* Fri Sep 27 2019 Eric Garver <egarver@redhat.com> - 0.6.3-7
 - fix: Revert "ebtables: drop support for broute table"
 
-* Wed Aug 21 2019 Eric Garver <egarver@redhat.com> - 0.6.3-2.el7_7.1
-- backport fix to allow disabling IPv6
+* Tue Sep 03 2019 Eric Garver <egarver@redhat.com> - 0.6.3-6
+- fix: direct: removeRules() not removing all rules in chain
+
+* Mon Aug 12 2019 Eric Garver <egarver@redhat.com> - 0.6.3-5
+- doc: add --default-config and --system-config
+
+* Mon Aug 12 2019 Eric Garver <egarver@redhat.com> - 0.6.3-4
+- fix: guarantee zone source dispatch is sorted by zone name 
+
+* Mon Jul 29 2019 Eric Garver <egarver@redhat.com> - 0.6.3-3
+- backport recent upstream stable fixes
+- backport fix --remove-rules deleting all direct rules
+- backport fix unable to delete rich rule forward-port
+- backport fix forward-port for external zone hijacking internal zone
+- backport fix testsuite iptables locking
 
 * Tue Mar 19 2019 Eric Garver <egarver@redhat.com> - 0.6.3-2
 - backport recent upstream stable fixes

@@ -1,0 +1,30 @@
+From fe7d0355cf54a1718157f1b5141f86771ee5e414 Mon Sep 17 00:00:00 2001
+From: Eric Garver <eric@garver.life>
+Date: Mon, 17 Jun 2019 14:31:15 -0400
+Subject: [PATCH 68/73] fix: test/regression/pr323: skip if GRE module doesn't
+ exist
+
+Newer kernels use a built-in so the module nf_conntrack_proto_gre
+doesn't exist.
+
+(cherry picked from commit 6cda87d3a532c5ca6e8ef74c03f2e7a6bb45627a)
+(cherry picked from commit 8565abe623c3f057d551ea2f2f36d9ec62592076)
+---
+ src/tests/regression/pr323.at | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/src/tests/regression/pr323.at b/src/tests/regression/pr323.at
+index e229a3f81178..e1a030b822d4 100644
+--- a/src/tests/regression/pr323.at
++++ b/src/tests/regression/pr323.at
+@@ -1,5 +1,7 @@
+ FWD_START_TEST([GRE proto helper])
+ 
++CHECK_MODULE_PROTO_GRE
++
+ FWD_CHECK([-q --add-protocol=gre])
+ FWD_CHECK([-q --remove-protocol=gre])
+ 
+-- 
+2.20.1
+

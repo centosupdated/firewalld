@@ -1,0 +1,29 @@
+From 0fb627bd56419dc38cde90bf6d23312e59b8627e Mon Sep 17 00:00:00 2001
+From: Eric Garver <eric@garver.life>
+Date: Mon, 17 Jun 2019 14:30:34 -0400
+Subject: [PATCH 67/73] test: new macro CHECK_MODULE_PROTO_GRE
+
+(cherry picked from commit af89dacab41d6dc6a42e992aa74a2d6f4a420abc)
+(cherry picked from commit d855fc018a76385992fc7a71f6f460963de92cd9)
+---
+ src/tests/functions.at | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/src/tests/functions.at b/src/tests/functions.at
+index 542b6b4bfc25..b6831f61d806 100644
+--- a/src/tests/functions.at
++++ b/src/tests/functions.at
+@@ -383,6 +383,10 @@ m4_ifnblank(
+     [m4_define([HOST_SUPPORTS_NFT_FIB], [no])]
+ )
+ 
++m4_define([CHECK_MODULE_PROTO_GRE], [
++    AT_SKIP_IF([! NS_CMD([modinfo nf_conntrack_proto_gre])])
++])
++
+ m4_define([NFT_NUMERIC_ARGS], m4_esyscmd([nft -h |grep "numeric-protocol" >/dev/null && echo -n "" || { echo -n "-" && echo -n "nn"; } ]))
+ 
+ m4_define([HOST_SUPPORTS_IP6TABLES], m4_esyscmd(
+-- 
+2.20.1
+

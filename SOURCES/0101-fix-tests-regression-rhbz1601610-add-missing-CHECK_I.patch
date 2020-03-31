@@ -1,0 +1,31 @@
+From 09703706bfa5b18698b91f09f4b57d2acdfa8878 Mon Sep 17 00:00:00 2001
+From: Eric Garver <eric@garver.life>
+Date: Thu, 9 May 2019 10:41:18 -0400
+Subject: [PATCH 101/109] fix: tests/regression/rhbz1601610: add missing
+ CHECK_IPSET
+
+Older kernel nftables implementations have a broken set flush. This
+includes current travis-ci images.
+
+Fixes: a13ed324b8bb ("tests/firewall-cmd: coverage for rhbz 1601610 and 1563259")
+(cherry picked from commit 719e239fbff169a7dc3d4dcbe21c59370b01757f)
+(cherry picked from commit 2d6fd7230690003ba9a0350a4fc77e9068240bdc)
+---
+ src/tests/regression/rhbz1601610.at | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/src/tests/regression/rhbz1601610.at b/src/tests/regression/rhbz1601610.at
+index afe8422f5ee7..f75607ef9f09 100644
+--- a/src/tests/regression/rhbz1601610.at
++++ b/src/tests/regression/rhbz1601610.at
+@@ -1,5 +1,7 @@
+ FWD_START_TEST([ipset duplicate entries])
+ 
++CHECK_IPSET
++
+ FWD_CHECK([-q --new-ipset=foobar --permanent --type=hash:net])
+ FWD_RELOAD
+ 
+-- 
+2.20.1
+

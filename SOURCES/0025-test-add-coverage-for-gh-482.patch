@@ -1,0 +1,48 @@
+From 835074b5a7a111b3a463f8072edc87b2a8476115 Mon Sep 17 00:00:00 2001
+From: Eric Garver <eric@garver.life>
+Date: Thu, 11 Apr 2019 10:26:00 -0400
+Subject: [PATCH 25/73] test: add coverage for gh #482
+
+(cherry picked from commit 4116829da43082470fc8a5e204a0de71920cfc06)
+(cherry picked from commit b5a652ff602e5643fed57cc562ba711af26803a2)
+---
+ src/tests/regression.at       |  1 +
+ src/tests/regression/gh482.at | 17 +++++++++++++++++
+ 2 files changed, 18 insertions(+)
+ create mode 100644 src/tests/regression/gh482.at
+
+diff --git a/src/tests/regression.at b/src/tests/regression.at
+index 36e10eeb52d5..b6954f2c0fce 100644
+--- a/src/tests/regression.at
++++ b/src/tests/regression.at
+@@ -16,3 +16,4 @@ m4_include([regression/gh366.at])
+ m4_include([regression/rhbz1601610.at])
+ m4_include([regression/gh303.at])
+ m4_include([regression/gh335.at])
++m4_include([regression/gh482.at])
+diff --git a/src/tests/regression/gh482.at b/src/tests/regression/gh482.at
+new file mode 100644
+index 000000000000..b75fa4f8df06
+--- /dev/null
++++ b/src/tests/regression/gh482.at
+@@ -0,0 +1,17 @@
++FWD_START_TEST([remove forward-port after reload])
++AT_KEYWORDS(gh482 rhbz1637675)
++
++FWD_CHECK([-q             --add-rich-rule='rule family="ipv4" forward-port port="49152" protocol="tcp" to-port="49153"'])
++FWD_CHECK([-q             --remove-rich-rule='rule family="ipv4" forward-port port="49152" protocol="tcp" to-port="49153"'])
++
++FWD_CHECK([-q --permanent --add-rich-rule='rule family="ipv4" forward-port port="49152" protocol="tcp" to-port="49153"'])
++FWD_RELOAD
++FWD_CHECK([-q             --remove-rich-rule='rule family="ipv4" forward-port port="49152" protocol="tcp" to-port="49153"'])
++FWD_CHECK([-q --permanent --remove-rich-rule='rule family="ipv4" forward-port port="49152" protocol="tcp" to-port="49153"'])
++
++FWD_CHECK([-q --permanent --add-forward-port=port=1234:proto=tcp:toport=4321])
++FWD_RELOAD
++FWD_CHECK([-q             --remove-forward-port=port=1234:proto=tcp:toport=4321])
++FWD_CHECK([-q --permanent --remove-forward-port=port=1234:proto=tcp:toport=4321])
++
++FWD_END_TEST
+-- 
+2.20.1
+
