@@ -1,7 +1,7 @@
 Summary: A firewall daemon with D-Bus interface providing a dynamic firewall
 Name: firewalld
 Version: 0.7.0
-Release: 5%{?dist}
+Release: 5%{?dist}.1
 URL:     http://www.firewalld.org
 License: GPLv2+
 Source0: https://github.com/firewalld/firewalld/releases/download/v%{version}/firewalld-%{version}.tar.gz
@@ -34,6 +34,12 @@ Patch26: 0025-test-verify-source-based-zone-dispatch-ordered-by-zo.patch
 Patch27: 0026-fix-test-regression-rhbz1734765-guard-IPv6-usage.patch
 Patch28: 0027-fix-nftables-fix-zone-dispatch-using-ipset-sources-i.patch
 Patch29: 0028-test-regression-rhbz1734765-add-coverage-for-rhbz-17.patch
+Patch30: 0030-feat-AllowZoneDrifting-config-option.patch
+Patch31: 0031-feat-nftables-support-AllowZoneDrifting-yes.patch
+Patch32: 0032-feat-ipXtables-support-AllowZoneDrifting-yes.patch
+Patch33: 0033-test-verify-AllowZoneDrifting-yes.patch
+Patch34: 0034-fix-firewall-offline-cmd-Don-t-print-warning-about-A.patch
+Patch35: 0035-RHEL-only-default-to-AllowZoneDrifting-yes.patch
 
 BuildArch: noarch
 BuildRequires: autoconf
@@ -232,6 +238,9 @@ desktop-file-install --delete-original \
 %{_mandir}/man1/firewall-config*.1*
 
 %changelog
+* Wed Feb 05 2020 Eric Garver <egarver@redhat.com> - 0.7.0-5.el8_1_0.1
+- restore zone drifting as a feature
+
 * Tue Aug 13 2019 Eric Garver <egarver@redhat.com> - 0.7.0-5
 - bump nftables version requirements
 
