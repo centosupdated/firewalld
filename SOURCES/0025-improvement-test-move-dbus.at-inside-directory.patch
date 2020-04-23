@@ -1,0 +1,33 @@
+From f57c3b19cf5c1ef0b68eab2819f4dafdcbd53b91 Mon Sep 17 00:00:00 2001
+From: Eric Garver <eric@garver.life>
+Date: Wed, 15 Jan 2020 13:44:22 -0500
+Subject: [PATCH 25/37] improvement: test: move dbus.at inside directory
+
+(cherry picked from commit 0dfdf43524fc56d396c47198a7d2a4853373ac4c)
+(cherry picked from commit 015229ef5c0f97d1664fb5670b4caef6d8242a68)
+---
+ src/tests/{ => dbus}/dbus.at | 0
+ src/tests/testsuite.at       | 2 +-
+ 2 files changed, 1 insertion(+), 1 deletion(-)
+ rename src/tests/{ => dbus}/dbus.at (100%)
+
+diff --git a/src/tests/dbus.at b/src/tests/dbus/dbus.at
+similarity index 100%
+rename from src/tests/dbus.at
+rename to src/tests/dbus/dbus.at
+diff --git a/src/tests/testsuite.at b/src/tests/testsuite.at
+index 2a925fd77dd6..546b301f1cb2 100644
+--- a/src/tests/testsuite.at
++++ b/src/tests/testsuite.at
+@@ -8,7 +8,7 @@ m4_define([m4_include], [m4_builtin([include], [$1])])
+ m4_include([functions.at])
+ 
+ m4_include([firewall-offline-cmd.at])
+-m4_include([dbus.at])
++m4_include([dbus/dbus.at])
+ 
+ m4_foreach([FIREWALL_BACKEND], [[nftables], [iptables]], [
+     m4_include([firewall-cmd.at])
+-- 
+2.23.0
+
