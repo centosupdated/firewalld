@@ -1,0 +1,45 @@
+From 469c9a24f6fb1ae7073a412755201d5a093a46d0 Mon Sep 17 00:00:00 2001
+From: Eric Garver <eric@garver.life>
+Date: Wed, 15 Jan 2020 13:42:31 -0500
+Subject: [PATCH 23/37] improvement: test: move features.at inside directory
+
+(cherry picked from commit 87ebf867d4c1f81ecba44346126fcb6a5b4e4e3e)
+(cherry picked from commit 04891ae837b317b293f14aaa28c683375afee4a5)
+---
+ src/tests/{ => features}/features.at | 0
+ src/tests/firewall-offline-cmd.at    | 2 +-
+ src/tests/testsuite.at               | 2 +-
+ 3 files changed, 2 insertions(+), 2 deletions(-)
+ rename src/tests/{ => features}/features.at (100%)
+
+diff --git a/src/tests/features.at b/src/tests/features/features.at
+similarity index 100%
+rename from src/tests/features.at
+rename to src/tests/features/features.at
+diff --git a/src/tests/firewall-offline-cmd.at b/src/tests/firewall-offline-cmd.at
+index 0b05ee70ea9f..8cd6b6c5550f 100644
+--- a/src/tests/firewall-offline-cmd.at
++++ b/src/tests/firewall-offline-cmd.at
+@@ -9,7 +9,7 @@ dnl !!! DO NOT ADD TESTS HERE !!!
+ 
+ m4_define([TESTING_FIREWALL_OFFLINE_CMD])
+ m4_include([firewall-cmd.at])
+-m4_include([features.at])
++m4_include([features/features.at])
+ 
+ dnl Now begin the tests explicitly for firewall-offline-cmd
+ dnl
+diff --git a/src/tests/testsuite.at b/src/tests/testsuite.at
+index be43c3bd4756..364b0ca30e04 100644
+--- a/src/tests/testsuite.at
++++ b/src/tests/testsuite.at
+@@ -14,5 +14,5 @@ m4_foreach([FIREWALL_BACKEND], [[nftables], [iptables]], [
+     m4_include([firewall-cmd.at])
+     m4_include([regression/regression.at])
+     m4_include([python.at])
+-    m4_include([features.at])
++    m4_include([features/features.at])
+ ])
+-- 
+2.23.0
+

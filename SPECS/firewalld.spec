@@ -1,45 +1,50 @@
 Summary: A firewall daemon with D-Bus interface providing a dynamic firewall
 Name: firewalld
-Version: 0.7.0
-Release: 5%{?dist}.1
+Version: 0.8.0
+Release: 4%{?dist}
 URL:     http://www.firewalld.org
 License: GPLv2+
 Source0: https://github.com/firewalld/firewalld/releases/download/v%{version}/firewalld-%{version}.tar.gz
 Patch1: RHEL-only-0001-Add-cockpit-by-default-to-some-zones.patch
-Patch2: 0001-fix-src-test-Makefile-use-wildcard-in-variable-expan.patch
-Patch3: 0002-fix-CLI-show-service-includes-with-info-service.patch
-Patch4: 0003-fix-tests-always-list-rules-using-macros.patch
-Patch5: 0004-test-new-macro-PIPESTATUS0.patch
-Patch6: 0005-test-use-PIPESTATUS0-in-LIST-macros.patch
-Patch7: 0006-fix-test-features-rfc3964_ipv4-use-return-code-not-o.patch
-Patch8: 0007-test-new-macro-CHECK_MODULE_PROTO_GRE.patch
-Patch9: 0008-fix-test-regression-pr323-skip-if-GRE-module-doesn-t.patch
-Patch10: 0009-test-service-coverage-for-import-from-file.patch
-Patch11: 0010-fix-dbus-fix-service-API-break.patch
-Patch12: 0011-fix-dbus-add-missing-APIs-for-service-includes.patch
-Patch13: 0012-fix-tests-functions-use-gdbus-instead-of-dbus-send.patch
-Patch14: 0013-test-functions-add-CHOMP-macro-for-shell-output.patch
-Patch15: 0014-test-functions-add-macro-DBUS_INTROSPECT.patch
-Patch16: 0015-test-dbus-service-API-coverage.patch
-Patch17: 0016-fix-dbus-new-dict-based-APIs-for-services.patch
-Patch18: 0017-test-dbus-coverage-for-new-service-APIs.patch
-Patch19: 0018-fix-client-service-use-dict-based-dbus-APIs.patch
-Patch20: 0019-fix-firewall-offline-cmd-service-use-dict-based-APIs.patch
-Patch21: 0020-fix-direct-removeRules-was-mistakenly-removing-all-r.patch
-Patch22: 0021-test-coverage-for-rhbz-1723610-and-gh-385.patch
-Patch23: 0022-fix-tests-regression-rhbz1723610-make-output-reliabl.patch
-Patch24: 0023-fix-tests-regression-rhbz1723610-avoid-calling-IPv6-.patch
-Patch25: 0024-fix-guarantee-zone-source-dispatch-is-sorted-by-zone.patch
-Patch26: 0025-test-verify-source-based-zone-dispatch-ordered-by-zo.patch
-Patch27: 0026-fix-test-regression-rhbz1734765-guard-IPv6-usage.patch
-Patch28: 0027-fix-nftables-fix-zone-dispatch-using-ipset-sources-i.patch
-Patch29: 0028-test-regression-rhbz1734765-add-coverage-for-rhbz-17.patch
+Patch2: 0002-fix-CLI-service-also-output-helpers-for-service-info.patch
+Patch3: 0003-fix-reload-let-NM-interface-assignments-override-per.patch
+Patch4: 0004-fix-dbus-firewall.conf-fix-check-for-AutomaticHelper.patch
+Patch5: 0005-fix-test-CHECK_NAT_COEXISTENCE-only-check-for-kernel.patch
+Patch6: 0006-fix-test-direct-passthrough-no-need-to-check-for-dum.patch
+Patch7: 0007-fix-test-functions-FWD_END_TEST-improve-grep-for-err.patch
+Patch8: 0008-test-build-add-support-for-running-in-containers.patch
+Patch9: 0009-test-check-container-add-support-for-debian-sid.patch
+Patch10: 0010-test-check-container-add-support-for-fedora-rawhide.patch
+Patch11: 0011-fix-test-leave-cleanup-for-tests-cases.patch
+Patch12: 0012-test-functions-new-macros-for-starting-stopping-Netw.patch
+Patch13: 0013-test-functions-add-macro-NMCLI_CHECK.patch
+Patch14: 0014-test-build-support-integration-tests.patch
+Patch15: 0015-test-integration-NM-zone-overrides-interface-on-relo.patch
+Patch16: 0016-test-check-container-also-run-check-integration.patch
+Patch17: 0017-doc-README-add-note-about-integration-tests.patch
+Patch18: 0018-chore-update-translations.patch
+Patch19: 0019-doc-README-add-note-about-language-translations.patch
+Patch20: 0020-fix-rich-source-dest-only-matching-with-mark-action.patch
+Patch21: 0021-test-coverage-for-gh-567.patch
+Patch22: 0022-improvement-test-move-regression.at-inside-directory.patch
+Patch23: 0023-improvement-test-move-features.at-inside-directory.patch
+Patch24: 0024-improvement-test-move-python.at-inside-directory.patch
+Patch25: 0025-improvement-test-move-dbus.at-inside-directory.patch
+Patch26: 0026-improvement-test-move-firewall-cmd.at-and-firewall-o.patch
+Patch27: 0027-test-enhance-test-for-rhbz1729097.patch
+Patch28: 0028-fix-test-functions-FWD_END_TEST-grep-for-errors-warn.patch
+Patch29: 0029-improvement-tests-regression-rhbz1715977-shorten-tes.patch
 Patch30: 0030-feat-AllowZoneDrifting-config-option.patch
 Patch31: 0031-feat-nftables-support-AllowZoneDrifting-yes.patch
 Patch32: 0032-feat-ipXtables-support-AllowZoneDrifting-yes.patch
 Patch33: 0033-test-verify-AllowZoneDrifting-yes.patch
-Patch34: 0034-fix-firewall-offline-cmd-Don-t-print-warning-about-A.patch
-Patch35: 0035-RHEL-only-default-to-AllowZoneDrifting-yes.patch
+Patch34: 0034-chore-test-retab-some-test-cases.patch
+Patch35: 0035-improvement-translations-build-target-to-merge-from-.patch
+Patch36: 0036-chore-translation-merge-from-master.patch
+Patch37: 0037-improvement-check-container-use-docker-build.patch
+Patch38: 0038-fix-firewall-offline-cmd-Don-t-print-warning-about-A.patch
+Patch39: 0039-RHEL-only-default-to-AllowZoneDrifting-yes.patch
+Patch40: 0040-doc-direct-add-CAVEATS-section.patch
 
 BuildArch: noarch
 BuildRequires: autoconf
@@ -54,9 +59,7 @@ BuildRequires: docbook-style-xsl
 BuildRequires: libxslt
 BuildRequires: iptables, ebtables, ipset
 BuildRequires: python3-devel
-BuildRequires: nftables >= 0.9.0-13
 Requires: iptables, ebtables, ipset
-Requires: nftables >= 0.9.0-13
 Requires(post): systemd
 Requires(preun): systemd
 Requires(postun): systemd
@@ -83,6 +86,7 @@ Requires: python3-dbus
 Requires: python3-slip-dbus
 Requires: python3-decorator
 Requires: python3-gobject-base
+Requires: python3-nftables
 
 %description -n python3-firewall
 Python3 bindings for firewalld.
@@ -238,8 +242,17 @@ desktop-file-install --delete-original \
 %{_mandir}/man1/firewall-config*.1*
 
 %changelog
-* Wed Feb 05 2020 Eric Garver <egarver@redhat.com> - 0.7.0-5.el8_1_0.1
+* Thu Feb 27 2020 Eric Garver <egarver@redhat.com> - 0.8.0-4
+- doc: direct: add CAVEATS section
+
+* Mon Feb 03 2020 Eric Garver <egarver@redhat.com> - 0.8.0-3
 - restore zone drifting as a feature
+
+* Tue Nov 12 2019 Eric Garver <egarver@redhat.com> - 0.8.0-2
+- fix: CLI: service: also output helpers for service info
+
+* Tue Nov 05 2019 Eric Garver <egarver@redhat.com> - 0.8.0-1
+- rebase to v0.8.0
 
 * Tue Aug 13 2019 Eric Garver <egarver@redhat.com> - 0.7.0-5
 - bump nftables version requirements

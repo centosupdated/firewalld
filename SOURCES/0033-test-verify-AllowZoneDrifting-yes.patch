@@ -1,19 +1,19 @@
-From d5fb90bf13f46432292eeeb1fe48727f52333348 Mon Sep 17 00:00:00 2001
+From 3e3369ef14f4eba22a5c37113ba6d5e19c7ebc24 Mon Sep 17 00:00:00 2001
 From: Eric Garver <eric@garver.life>
 Date: Sun, 19 Jan 2020 16:49:14 -0500
-Subject: [PATCH 33/35] test: verify AllowZoneDrifting=yes
+Subject: [PATCH 33/37] test: verify AllowZoneDrifting=yes
 
 Verify the zone dispatch layout.
 
 (cherry picked from commit bca4e6af91fc4c6a55f7c2bce9e4fe7bcee526a1)
-(cherry picked from commit f60b13d837d2726175d1dae213777dde8025e7ec)
+(cherry picked from commit 8f9ba9bc80f039408992e1b780bca0beab8bd92c)
 ---
  src/tests/regression/gh258.at       | 536 +++++++++++++++++++++++++---
  src/tests/regression/rhbz1734765.at | 180 +++++++++-
  2 files changed, 671 insertions(+), 45 deletions(-)
 
 diff --git a/src/tests/regression/gh258.at b/src/tests/regression/gh258.at
-index 1896a9bfc61c..01b717483d77 100644
+index 4bbea4c25442..d414c611fa26 100644
 --- a/src/tests/regression/gh258.at
 +++ b/src/tests/regression/gh258.at
 @@ -1,12 +1,15 @@
@@ -23,7 +23,7 @@ index 1896a9bfc61c..01b717483d77 100644
  
 -FWD_CHECK([--zone=work --add-source="1.2.3.0/24"], 0, ignore)
 +FWD_CHECK([--permanent --zone=trusted --add-source="1.2.3.0/24"], 0, ignore)
- IF_IPV6_SUPPORTED([
+ IF_HOST_SUPPORTS_IPV6_RULES([
 -FWD_CHECK([--zone=public --add-source="dead:beef::/54"], 0, ignore)
 +FWD_CHECK([--permanent --zone=public --add-source="dead:beef::/54"], 0, ignore)
  ])
@@ -73,7 +73,7 @@ index 1896a9bfc61c..01b717483d77 100644
              goto filter_FWDO_public
          }
      }
-@@ -83,9 +86,9 @@ NFT_LIST_RULES([inet], [raw_PREROUTING_ZONES], 0, [dnl
+@@ -91,9 +94,9 @@ NFT_LIST_RULES([inet], [raw_PREROUTING_ZONES], 0, [dnl
      table inet firewalld {
          chain raw_PREROUTING_ZONES {
              ip6 saddr dead:beef::/54 goto raw_PRE_public
@@ -85,7 +85,7 @@ index 1896a9bfc61c..01b717483d77 100644
              goto raw_PRE_public
          }
      }
-@@ -101,9 +104,9 @@ NFT_LIST_RULES([inet], [mangle_PREROUTING_ZONES], 0, [dnl
+@@ -109,9 +112,9 @@ NFT_LIST_RULES([inet], [mangle_PREROUTING_ZONES], 0, [dnl
      table inet firewalld {
          chain mangle_PREROUTING_ZONES {
              ip6 saddr dead:beef::/54 goto mangle_PRE_public
@@ -97,7 +97,7 @@ index 1896a9bfc61c..01b717483d77 100644
              goto mangle_PRE_public
          }
      }
-@@ -118,9 +121,9 @@ NFT_LIST_RULES([ip], [nat_PREROUTING], 0, [dnl
+@@ -126,9 +129,9 @@ NFT_LIST_RULES([ip], [nat_PREROUTING], 0, [dnl
  NFT_LIST_RULES([ip], [nat_PREROUTING_ZONES], 0, [dnl
      table ip firewalld {
          chain nat_PREROUTING_ZONES {
@@ -109,7 +109,7 @@ index 1896a9bfc61c..01b717483d77 100644
              goto nat_PRE_public
          }
      }
-@@ -135,9 +138,9 @@ NFT_LIST_RULES([ip], [nat_POSTROUTING], 0, [dnl
+@@ -143,9 +146,9 @@ NFT_LIST_RULES([ip], [nat_POSTROUTING], 0, [dnl
  NFT_LIST_RULES([ip], [nat_POSTROUTING_ZONES], 0, [dnl
      table ip firewalld {
          chain nat_POSTROUTING_ZONES {
@@ -121,7 +121,7 @@ index 1896a9bfc61c..01b717483d77 100644
              goto nat_POST_public
          }
      }
-@@ -153,8 +156,8 @@ NFT_LIST_RULES([ip6], [nat_PREROUTING_ZONES], 0, [dnl
+@@ -161,8 +164,8 @@ NFT_LIST_RULES([ip6], [nat_PREROUTING_ZONES], 0, [dnl
      table ip6 firewalld {
          chain nat_PREROUTING_ZONES {
              ip6 saddr dead:beef::/54 goto nat_PRE_public
@@ -131,7 +131,7 @@ index 1896a9bfc61c..01b717483d77 100644
              goto nat_PRE_public
          }
      }
-@@ -170,8 +173,8 @@ NFT_LIST_RULES([ip6], [nat_POSTROUTING_ZONES], 0, [dnl
+@@ -178,8 +181,8 @@ NFT_LIST_RULES([ip6], [nat_POSTROUTING_ZONES], 0, [dnl
      table ip6 firewalld {
          chain nat_POSTROUTING_ZONES {
              ip6 daddr dead:beef::/54 goto nat_POST_public
@@ -141,7 +141,7 @@ index 1896a9bfc61c..01b717483d77 100644
              goto nat_POST_public
          }
      }
-@@ -186,9 +189,9 @@ IPTABLES_LIST_RULES([filter], [INPUT], 0, [dnl
+@@ -194,9 +197,9 @@ IPTABLES_LIST_RULES([filter], [INPUT], 0, [dnl
      REJECT all -- 0.0.0.0/0 0.0.0.0/0 reject-with icmp-host-prohibited
  ])
  IPTABLES_LIST_RULES([filter], [INPUT_ZONES], 0,
@@ -153,7 +153,7 @@ index 1896a9bfc61c..01b717483d77 100644
      IN_public all -- 0.0.0.0/0 0.0.0.0/0 [goto]
  ]])
  IPTABLES_LIST_RULES([filter], [FORWARD], 0, [dnl
-@@ -201,15 +204,15 @@ IPTABLES_LIST_RULES([filter], [FORWARD], 0, [dnl
+@@ -209,15 +212,15 @@ IPTABLES_LIST_RULES([filter], [FORWARD], 0, [dnl
      REJECT all -- 0.0.0.0/0 0.0.0.0/0 reject-with icmp-host-prohibited
  ])
  IPTABLES_LIST_RULES([filter], [FORWARD_IN_ZONES], 0,
@@ -173,7 +173,7 @@ index 1896a9bfc61c..01b717483d77 100644
      FWDO_public all -- 0.0.0.0/0 0.0.0.0/0 [goto]
  ]])
  IPTABLES_LIST_RULES([raw], [PREROUTING], 0, [dnl
-@@ -217,9 +220,9 @@ IPTABLES_LIST_RULES([raw], [PREROUTING], 0, [dnl
+@@ -225,9 +228,9 @@ IPTABLES_LIST_RULES([raw], [PREROUTING], 0, [dnl
      PREROUTING_ZONES all -- 0.0.0.0/0 0.0.0.0/0
  ])
  IPTABLES_LIST_RULES([raw], [PREROUTING_ZONES], 0,
@@ -185,7 +185,7 @@ index 1896a9bfc61c..01b717483d77 100644
      PRE_public all -- 0.0.0.0/0 0.0.0.0/0 [goto]
  ]])
  IPTABLES_LIST_RULES([mangle], [PREROUTING], 0, [dnl
-@@ -227,9 +230,9 @@ IPTABLES_LIST_RULES([mangle], [PREROUTING], 0, [dnl
+@@ -235,9 +238,9 @@ IPTABLES_LIST_RULES([mangle], [PREROUTING], 0, [dnl
      PREROUTING_ZONES all -- 0.0.0.0/0 0.0.0.0/0
  ])
  IPTABLES_LIST_RULES([mangle], [PREROUTING_ZONES], 0,
@@ -197,7 +197,7 @@ index 1896a9bfc61c..01b717483d77 100644
      PRE_public all -- 0.0.0.0/0 0.0.0.0/0 [goto]
  ]])
  IPTABLES_LIST_RULES([nat], [PREROUTING], 0, [dnl
-@@ -237,9 +240,9 @@ IPTABLES_LIST_RULES([nat], [PREROUTING], 0, [dnl
+@@ -245,9 +248,9 @@ IPTABLES_LIST_RULES([nat], [PREROUTING], 0, [dnl
      PREROUTING_ZONES all -- 0.0.0.0/0 0.0.0.0/0
  ])
  IPTABLES_LIST_RULES([nat], [PREROUTING_ZONES], 0,
@@ -209,7 +209,7 @@ index 1896a9bfc61c..01b717483d77 100644
      PRE_public all -- 0.0.0.0/0 0.0.0.0/0 [goto]
  ]])
  IPTABLES_LIST_RULES([nat], [POSTROUTING], 0, [dnl
-@@ -247,9 +250,9 @@ IPTABLES_LIST_RULES([nat], [POSTROUTING], 0, [dnl
+@@ -255,9 +258,9 @@ IPTABLES_LIST_RULES([nat], [POSTROUTING], 0, [dnl
      POSTROUTING_ZONES all -- 0.0.0.0/0 0.0.0.0/0
  ])
  IPTABLES_LIST_RULES([nat], [POSTROUTING_ZONES], 0,
@@ -221,7 +221,7 @@ index 1896a9bfc61c..01b717483d77 100644
      POST_public all -- 0.0.0.0/0 0.0.0.0/0 [goto]
  ]])
  
-@@ -263,8 +266,8 @@ IP6TABLES_LIST_RULES([filter], [INPUT], 0, [dnl
+@@ -271,8 +274,8 @@ IP6TABLES_LIST_RULES([filter], [INPUT], 0, [dnl
  ])
  IP6TABLES_LIST_RULES([filter], [INPUT_ZONES], 0,
    [[IN_public all dead:beef::/54 ::/0 [goto]
@@ -231,7 +231,7 @@ index 1896a9bfc61c..01b717483d77 100644
      IN_public all ::/0 ::/0 [goto]
  ]])
  IP6TABLES_LIST_RULES([filter], [FORWARD], 0, [dnl
-@@ -279,14 +282,14 @@ IP6TABLES_LIST_RULES([filter], [FORWARD], 0, [dnl
+@@ -287,14 +290,14 @@ IP6TABLES_LIST_RULES([filter], [FORWARD], 0, [dnl
  ])
  IP6TABLES_LIST_RULES([filter], [FORWARD_IN_ZONES], 0,
    [[FWDI_public all dead:beef::/54 ::/0 [goto]
@@ -248,7 +248,7 @@ index 1896a9bfc61c..01b717483d77 100644
      FWDO_public all ::/0 ::/0 [goto]
  ]])
  IP6TABLES_LIST_RULES([raw], [PREROUTING], 0, [dnl
-@@ -298,8 +301,8 @@ IP6TABLES_LIST_RULES([raw], [PREROUTING], 0, [dnl
+@@ -306,8 +309,8 @@ IP6TABLES_LIST_RULES([raw], [PREROUTING], 0, [dnl
  ])
  IP6TABLES_LIST_RULES([raw], [PREROUTING_ZONES], 0,
    [[PRE_public all dead:beef::/54 ::/0 [goto]
@@ -258,7 +258,7 @@ index 1896a9bfc61c..01b717483d77 100644
      PRE_public all ::/0 ::/0 [goto]
  ]])
  IP6TABLES_LIST_RULES([mangle], [PREROUTING], 0, [dnl
-@@ -308,8 +311,8 @@ IP6TABLES_LIST_RULES([mangle], [PREROUTING], 0, [dnl
+@@ -316,8 +319,8 @@ IP6TABLES_LIST_RULES([mangle], [PREROUTING], 0, [dnl
  ])
  IP6TABLES_LIST_RULES([mangle], [PREROUTING_ZONES], 0,
    [[PRE_public all dead:beef::/54 ::/0 [goto]
@@ -268,7 +268,7 @@ index 1896a9bfc61c..01b717483d77 100644
      PRE_public all ::/0 ::/0 [goto]
  ]])
  IP6TABLES_LIST_RULES([nat], [PREROUTING], 0, [dnl
-@@ -318,8 +321,8 @@ IP6TABLES_LIST_RULES([nat], [PREROUTING], 0, [dnl
+@@ -326,8 +329,8 @@ IP6TABLES_LIST_RULES([nat], [PREROUTING], 0, [dnl
  ])
  IP6TABLES_LIST_RULES([nat], [PREROUTING_ZONES], 0,
    [[PRE_public all dead:beef::/54 ::/0 [goto]
@@ -278,7 +278,7 @@ index 1896a9bfc61c..01b717483d77 100644
      PRE_public all ::/0 ::/0 [goto]
  ]])
  IP6TABLES_LIST_RULES([nat], [POSTROUTING], 0, [dnl
-@@ -328,9 +331,456 @@ IP6TABLES_LIST_RULES([nat], [POSTROUTING], 0, [dnl
+@@ -336,9 +339,456 @@ IP6TABLES_LIST_RULES([nat], [POSTROUTING], 0, [dnl
  ])
  IP6TABLES_LIST_RULES([nat], [POSTROUTING_ZONES], 0,
    [[POST_public all ::/0 dead:beef::/54 [goto]
@@ -376,7 +376,7 @@ index 1896a9bfc61c..01b717483d77 100644
 +        }
 +    }
 +])
-+m4_if(yes, HOST_SUPPORTS_NFT_FIB, [dnl
++IF_HOST_SUPPORTS_NFT_FIB([
 +    NFT_LIST_RULES([inet], [raw_PREROUTING], 0, [dnl
 +        table inet firewalld {
 +            chain raw_PREROUTING {
@@ -738,7 +738,7 @@ index 1896a9bfc61c..01b717483d77 100644
 -FWD_END_TEST
 +FWD_END_TEST([-e '/WARNING: AllowZoneDrifting is enabled. This is considered an insecure configuration option. It will be removed in a future release. Please consider disabling it now./d'])
 diff --git a/src/tests/regression/rhbz1734765.at b/src/tests/regression/rhbz1734765.at
-index 168be70a2900..3751e60204e4 100644
+index 972457e3126e..bb054bdb0361 100644
 --- a/src/tests/regression/rhbz1734765.at
 +++ b/src/tests/regression/rhbz1734765.at
 @@ -1,9 +1,12 @@
@@ -772,7 +772,7 @@ index 168be70a2900..3751e60204e4 100644
 +
 +FWD_CHECK([-q --zone=foobar_010 --add-source="10.10.10.10"])
 +FWD_CHECK([-q --zone=public --add-source="20.20.20.20"])
-+IF_IPV6_SUPPORTED([
++IF_HOST_SUPPORTS_IPV6_RULES([
 +FWD_CHECK([-q --zone=foobar_010 --add-source="1234:5678::10:10:10"])
 +FWD_CHECK([-q --zone=public --add-source="1234:5678::20:20:20"])
 +FWD_CHECK([-q --zone=foobar_012 --add-source ipset:ipsetv6])

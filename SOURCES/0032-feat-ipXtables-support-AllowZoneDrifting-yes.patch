@@ -1,16 +1,16 @@
-From 8342a2b3fdea4f78e5c8f842550e87857ccaa277 Mon Sep 17 00:00:00 2001
+From e6a56f32e2eced533a8edbc97652de6b436df63a Mon Sep 17 00:00:00 2001
 From: Eric Garver <eric@garver.life>
 Date: Sun, 19 Jan 2020 16:16:59 -0500
-Subject: [PATCH 32/35] feat: ipXtables: support AllowZoneDrifting=yes
+Subject: [PATCH 32/37] feat: ipXtables: support AllowZoneDrifting=yes
 
 (cherry picked from commit 1f7b5ffcd40daf2a7f2ef1ec0cccb95080e74fb6)
-(cherry picked from commit 0435bc024cf9ecf5aad7d3c37f7ef55396de73a4)
+(cherry picked from commit c6b6ab1c0625bfd906a7783e3924b676b514cf6b)
 ---
  src/firewall/core/ipXtables.py | 93 +++++++++++++++++++---------------
  1 file changed, 51 insertions(+), 42 deletions(-)
 
 diff --git a/src/firewall/core/ipXtables.py b/src/firewall/core/ipXtables.py
-index 2f4ec46d8339..c9c1acc44a4c 100644
+index 973bf5bbae04..61c307d0e05a 100644
 --- a/src/firewall/core/ipXtables.py
 +++ b/src/firewall/core/ipXtables.py
 @@ -323,8 +323,11 @@ class ip4tables(object):
@@ -27,7 +27,7 @@ index 2f4ec46d8339..c9c1acc44a4c 100644
              rule[0] = "-I"
              rule.insert(2, "%d" % (index + 1))
  
-@@ -667,9 +670,10 @@ class ip4tables(object):
+@@ -666,9 +669,10 @@ class ip4tables(object):
                  self.our_chains["raw"].add("%s_direct" % chain)
  
                  if chain == "PREROUTING":
@@ -41,7 +41,7 @@ index 2f4ec46d8339..c9c1acc44a4c 100644
  
          if self.get_available_tables("mangle"):
              default_rules["mangle"] = [ ]
-@@ -680,9 +684,10 @@ class ip4tables(object):
+@@ -679,9 +683,10 @@ class ip4tables(object):
                  self.our_chains["mangle"].add("%s_direct" % chain)
  
                  if chain == "PREROUTING":
@@ -55,7 +55,7 @@ index 2f4ec46d8339..c9c1acc44a4c 100644
  
          if self.get_available_tables("nat"):
              default_rules["nat"] = [ ]
-@@ -693,19 +698,22 @@ class ip4tables(object):
+@@ -692,19 +697,22 @@ class ip4tables(object):
                  self.our_chains["nat"].add("%s_direct" % chain)
  
                  if chain in [ "PREROUTING", "POSTROUTING" ]:
@@ -91,7 +91,7 @@ index 2f4ec46d8339..c9c1acc44a4c 100644
          if log_denied != "off":
              default_rules["filter"].append("-A INPUT -m conntrack --ctstate INVALID %%LOGTYPE%% -j LOG --log-prefix 'STATE_INVALID_DROP: '")
          default_rules["filter"].append("-A INPUT -m conntrack --ctstate INVALID -j DROP")
-@@ -713,17 +721,16 @@ class ip4tables(object):
+@@ -712,17 +720,16 @@ class ip4tables(object):
              default_rules["filter"].append("-A INPUT %%LOGTYPE%% -j LOG --log-prefix 'FINAL_REJECT: '")
          default_rules["filter"].append("-A INPUT -j %%REJECT%%")
  
@@ -119,7 +119,7 @@ index 2f4ec46d8339..c9c1acc44a4c 100644
          if log_denied != "off":
              default_rules["filter"].append("-A FORWARD -m conntrack --ctstate INVALID %%LOGTYPE%% -j LOG --log-prefix 'STATE_INVALID_DROP: '")
          default_rules["filter"].append("-A FORWARD -m conntrack --ctstate INVALID -j DROP")
-@@ -737,10 +744,7 @@ class ip4tables(object):
+@@ -736,10 +743,7 @@ class ip4tables(object):
              "-A OUTPUT -o lo -j ACCEPT",
              "-A OUTPUT -j OUTPUT_direct",
          ]
@@ -131,7 +131,7 @@ index 2f4ec46d8339..c9c1acc44a4c 100644
  
          final_default_rules = []
          for table in default_rules:
-@@ -806,6 +810,11 @@ class ip4tables(object):
+@@ -805,6 +809,11 @@ class ip4tables(object):
              "OUTPUT": "-d",
          }[chain]
  
@@ -143,7 +143,7 @@ index 2f4ec46d8339..c9c1acc44a4c 100644
          target = DEFAULT_ZONE_TARGET.format(chain=SHORTCUTS[chain], zone=zone)
          action = "-g"
  
-@@ -816,8 +825,8 @@ class ip4tables(object):
+@@ -815,8 +824,8 @@ class ip4tables(object):
              else:
                  opt = "src"
              flags = ",".join([opt] * self._fw.ipset.get_dimension(name))
@@ -154,7 +154,7 @@ index 2f4ec46d8339..c9c1acc44a4c 100644
                       "-t", table,
                       "-m", "set", "--match-set", name,
                       flags, action, target ]
-@@ -826,14 +835,14 @@ class ip4tables(object):
+@@ -825,14 +834,14 @@ class ip4tables(object):
                  # outgoing can not be set
                  if opt == "-d":
                      return ""

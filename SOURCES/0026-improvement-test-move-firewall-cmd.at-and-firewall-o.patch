@@ -1,0 +1,57 @@
+From 529c233fca75fc302a86b01251b7c7bf31e188ad Mon Sep 17 00:00:00 2001
+From: Eric Garver <eric@garver.life>
+Date: Wed, 15 Jan 2020 13:46:42 -0500
+Subject: [PATCH 26/37] improvement: test: move firewall-cmd.at and
+ firewall-offline-cmd.at inside directory
+
+(cherry picked from commit 60197b143b1abf1cae618649fcb4ca595c6fb46d)
+(cherry picked from commit 8f6dd39747b00b6cf5b0dfb526b75b4dd7ef9077)
+---
+ src/tests/{ => cli}/firewall-cmd.at         | 0
+ src/tests/{ => cli}/firewall-offline-cmd.at | 2 +-
+ src/tests/testsuite.at                      | 4 ++--
+ 3 files changed, 3 insertions(+), 3 deletions(-)
+ rename src/tests/{ => cli}/firewall-cmd.at (100%)
+ rename src/tests/{ => cli}/firewall-offline-cmd.at (98%)
+
+diff --git a/src/tests/firewall-cmd.at b/src/tests/cli/firewall-cmd.at
+similarity index 100%
+rename from src/tests/firewall-cmd.at
+rename to src/tests/cli/firewall-cmd.at
+diff --git a/src/tests/firewall-offline-cmd.at b/src/tests/cli/firewall-offline-cmd.at
+similarity index 98%
+rename from src/tests/firewall-offline-cmd.at
+rename to src/tests/cli/firewall-offline-cmd.at
+index 8cd6b6c5550f..e763eeb95839 100644
+--- a/src/tests/firewall-offline-cmd.at
++++ b/src/tests/cli/firewall-offline-cmd.at
+@@ -8,7 +8,7 @@ dnl
+ dnl !!! DO NOT ADD TESTS HERE !!!
+ 
+ m4_define([TESTING_FIREWALL_OFFLINE_CMD])
+-m4_include([firewall-cmd.at])
++m4_include([cli/firewall-cmd.at])
+ m4_include([features/features.at])
+ 
+ dnl Now begin the tests explicitly for firewall-offline-cmd
+diff --git a/src/tests/testsuite.at b/src/tests/testsuite.at
+index 546b301f1cb2..c48123cea910 100644
+--- a/src/tests/testsuite.at
++++ b/src/tests/testsuite.at
+@@ -7,11 +7,11 @@ m4_define([m4_include], [m4_builtin([include], [$1])])
+ 
+ m4_include([functions.at])
+ 
+-m4_include([firewall-offline-cmd.at])
++m4_include([cli/firewall-offline-cmd.at])
+ m4_include([dbus/dbus.at])
+ 
+ m4_foreach([FIREWALL_BACKEND], [[nftables], [iptables]], [
+-    m4_include([firewall-cmd.at])
++    m4_include([cli/firewall-cmd.at])
+     m4_include([regression/regression.at])
+     m4_include([python/python.at])
+     m4_include([features/features.at])
+-- 
+2.23.0
+

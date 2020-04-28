@@ -1,7 +1,7 @@
-From 3fbf366505d866c042e9dbc29a3fb6f30aff5459 Mon Sep 17 00:00:00 2001
+From 982024e6775c9a9c78713be82519c729107ca4e2 Mon Sep 17 00:00:00 2001
 From: Eric Garver <eric@garver.life>
 Date: Sun, 19 Jan 2020 14:13:36 -0500
-Subject: [PATCH 30/35] feat: AllowZoneDrifting config option
+Subject: [PATCH 30/37] feat: AllowZoneDrifting config option
 
 Older versions of firewalld had undocumented behavior known as "zone
 drifting". This allowed packets to ingress multiple zones - this is a
@@ -16,7 +16,7 @@ from interface based zones to other interfaces based zones (including
 the default zone).
 
 (cherry picked from commit afadd377b09dc62b340d24bcf891d31f040d1a18)
-(cherry picked from commit cb71601436854404b59e53fbdf3eaea1dec9bd80)
+(cherry picked from commit afbd6c0e82b77ca9b687169d69bf6c2dc17a9317)
 ---
  config/firewalld.conf                  | 12 ++++++++++++
  doc/xml/firewalld.conf.xml             | 19 +++++++++++++++++++
@@ -25,14 +25,14 @@ the default zone).
  src/firewall/core/fw.py                | 14 ++++++++++++++
  src/firewall/core/io/firewalld_conf.py | 13 +++++++++++--
  src/firewall/server/config.py          | 20 +++++++++++++++++---
- src/tests/dbus/firewalld.conf.at       |  2 ++
- 8 files changed, 92 insertions(+), 5 deletions(-)
+ src/tests/dbus/firewalld.conf.at       |  3 +++
+ 8 files changed, 93 insertions(+), 5 deletions(-)
 
 diff --git a/config/firewalld.conf b/config/firewalld.conf
-index 423b7ea0733a..ebf8021226b7 100644
+index 82ad062b8a66..532f0452212e 100644
 --- a/config/firewalld.conf
 +++ b/config/firewalld.conf
-@@ -71,3 +71,15 @@ FlushAllOnReload=yes
+@@ -61,3 +61,15 @@ FlushAllOnReload=yes
  # internet.
  # Defaults to "yes".
  RFC3964_IPv4=yes
@@ -49,7 +49,7 @@ index 423b7ea0733a..ebf8021226b7 100644
 +# Possible values; "yes", "no". Defaults to "no".
 +AllowZoneDrifting=no
 diff --git a/doc/xml/firewalld.conf.xml b/doc/xml/firewalld.conf.xml
-index 1e229ed1d8b6..8108066e88bf 100644
+index 6003a6fae855..fcfbfd2b68c1 100644
 --- a/doc/xml/firewalld.conf.xml
 +++ b/doc/xml/firewalld.conf.xml
 @@ -183,6 +183,25 @@
@@ -79,10 +79,10 @@ index 1e229ed1d8b6..8108066e88bf 100644
  
    </refsect1>
 diff --git a/doc/xml/firewalld.dbus.xml b/doc/xml/firewalld.dbus.xml
-index 4a81e8e61858..f72bad526d65 100644
+index 66b0475ec0c8..5d77af976443 100644
 --- a/doc/xml/firewalld.dbus.xml
 +++ b/doc/xml/firewalld.dbus.xml
-@@ -2577,6 +2577,22 @@
+@@ -2578,6 +2578,22 @@
        <refsect3 id="FirewallD1.config.Properties">
          <title>Properties</title>
          <variablelist>
@@ -106,27 +106,27 @@ index 4a81e8e61858..f72bad526d65 100644
              <term>AutomaticHelpers - s - (rw)</term>
              <listitem>
 diff --git a/src/firewall/config/__init__.py.in b/src/firewall/config/__init__.py.in
-index 5bb318c5b269..c009d93e4164 100644
+index 3274dd430e4e..481eb8de758d 100644
 --- a/src/firewall/config/__init__.py.in
 +++ b/src/firewall/config/__init__.py.in
-@@ -132,3 +132,4 @@ FALLBACK_AUTOMATIC_HELPERS = "system"
+@@ -130,3 +130,4 @@ FALLBACK_AUTOMATIC_HELPERS = "no"
  FALLBACK_FIREWALL_BACKEND = "nftables"
  FALLBACK_FLUSH_ALL_ON_RELOAD = True
  FALLBACK_RFC3964_IPV4 = True
 +FALLBACK_ALLOW_ZONE_DRIFTING = False
 diff --git a/src/firewall/core/fw.py b/src/firewall/core/fw.py
-index a09c022a2baf..07bc9f375771 100644
+index 050fb9cd976d..6206ed586988 100644
 --- a/src/firewall/core/fw.py
 +++ b/src/firewall/core/fw.py
-@@ -127,6 +127,7 @@ class Firewall(object):
-         self.nf_conntrack_helper_setting = 0
-         self.nf_conntrack_helpers = { }
-         self.nf_nat_helpers = { }
+@@ -123,6 +123,7 @@ class Firewall(object):
+         self._firewall_backend = config.FALLBACK_FIREWALL_BACKEND
+         self._flush_all_on_reload = config.FALLBACK_FLUSH_ALL_ON_RELOAD
+         self._rfc3964_ipv4 = config.FALLBACK_RFC3964_IPV4
 +        self._allow_zone_drifting = config.FALLBACK_ALLOW_ZONE_DRIFTING
  
      def individual_calls(self):
          return self._individual_calls
-@@ -324,6 +325,19 @@ class Firewall(object):
+@@ -286,6 +287,19 @@ class Firewall(object):
                  log.debug1("RFC3964_IPv4 is set to '%s'",
                             self._rfc3964_ipv4)
  
@@ -147,7 +147,7 @@ index a09c022a2baf..07bc9f375771 100644
  
          self._select_firewall_backend(self._firewall_backend)
 diff --git a/src/firewall/core/io/firewalld_conf.py b/src/firewall/core/io/firewalld_conf.py
-index c7a7ba283e0e..aec62e3a753c 100644
+index 9e2205f93d63..7c7092120676 100644
 --- a/src/firewall/core/io/firewalld_conf.py
 +++ b/src/firewall/core/io/firewalld_conf.py
 @@ -28,10 +28,10 @@ from firewall import config
@@ -187,7 +187,7 @@ index c7a7ba283e0e..aec62e3a753c 100644
      def write(self):
          if len(self._config) < 1:
 diff --git a/src/firewall/server/config.py b/src/firewall/server/config.py
-index b1b839da82ea..4315c6ac1589 100644
+index 1c35f5663d29..b3e193d7e468 100644
 --- a/src/firewall/server/config.py
 +++ b/src/firewall/server/config.py
 @@ -107,6 +107,7 @@ class FirewallDConfig(slip.dbus.service.Object):
@@ -260,18 +260,26 @@ index b1b839da82ea..4315c6ac1589 100644
                  self.config.get_firewalld_conf().set(property_name, new_value)
                  self.config.get_firewalld_conf().write()
 diff --git a/src/tests/dbus/firewalld.conf.at b/src/tests/dbus/firewalld.conf.at
-index 45559311eabb..65ac702f4713 100644
+index 06f6df9bdd70..35aead759a9c 100644
 --- a/src/tests/dbus/firewalld.conf.at
 +++ b/src/tests/dbus/firewalld.conf.at
-@@ -3,6 +3,7 @@ AT_KEYWORDS(dbus)
- 
+@@ -4,6 +4,7 @@ AT_KEYWORDS(dbus)
  dnl Verify defaults over dbus. Should be inline with default firewalld.conf.
+ IF_HOST_SUPPORTS_NFT_FIB([
  DBUS_GETALL([config], [config], 0, [dnl
 +string "AllowZoneDrifting" : variant string "no"
- string "AutomaticHelpers" : variant string "system"
+ string "AutomaticHelpers" : variant string "no"
  string "CleanupOnExit" : variant string "no"
  string "DefaultZone" : variant string "public"
-@@ -36,6 +37,7 @@ _helper([FirewallBackend], [string:"iptables"], [variant string "iptables"])
+@@ -17,6 +18,7 @@ string "MinimalMark" : variant int32 100
+ string "RFC3964_IPv4" : variant string "yes"
+ ])], [
+ DBUS_GETALL([config], [config], 0, [dnl
++string "AllowZoneDrifting" : variant string "no"
+ string "AutomaticHelpers" : variant string "no"
+ string "CleanupOnExit" : variant string "no"
+ string "DefaultZone" : variant string "public"
+@@ -49,6 +51,7 @@ _helper([FirewallBackend], [string:"iptables"], [variant string "iptables"])
  _helper([FlushAllOnReload], [string:"no"], [variant string "no"])
  _helper([CleanupOnExit], [string:"yes"], [variant string "yes"])
  _helper([RFC3964_IPv4], [string:"no"], [variant string "no"])
