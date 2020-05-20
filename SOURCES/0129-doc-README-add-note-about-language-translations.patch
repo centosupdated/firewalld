@@ -1,0 +1,32 @@
+From 738bf888a4e1e84be88b185568a9ab0544574af9 Mon Sep 17 00:00:00 2001
+From: Eric Garver <eric@garver.life>
+Date: Tue, 14 Jan 2020 09:15:22 -0500
+Subject: [PATCH 129/146] doc: README: add note about language translations
+
+(cherry picked from commit 1b829ebb1d79e674b191d7f201787688b8a1d609)
+(cherry picked from commit d5582da64b3fc9e43a9dd18788b2b4aea2618708)
+---
+ README | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/README b/README
+index dfea936fb73f..dd10ee29325a 100644
+--- a/README
++++ b/README
+@@ -17,6 +17,13 @@ To check out the source repository, you can use:
+ 
+ This will create a local copy of the repository.
+ 
++Language Translations
++---------------------
++Firewalld uses GNU gettext for localization support. Translations can be done
++using Fedora's Weblate instance [1]. Translations are periodically merged into
++the main firewalld repository.
++
++[1] https://translate.stg.fedoraproject.org/projects/firewalld/
+ 
+ Working With The Source Repository
+ ----------------------------------
+-- 
+2.23.0
+

@@ -8,7 +8,7 @@
 Summary: A firewall daemon with D-Bus interface providing a dynamic firewall
 Name: firewalld
 Version: 0.6.3
-Release: 7%{?dist}
+Release: 9%{?dist}
 URL:     http://www.firewalld.org
 License: GPLv2+
 Source0: https://github.com/firewalld/firewalld/archive/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
@@ -120,6 +120,43 @@ Patch106: 0106-fix-Revert-ebtables-drop-support-for-broute-table.patch
 Patch107: 0107-fix-ebtables-don-t-use-tables-that-aren-t-available.patch
 Patch108: 0108-fix-test-features-helpers_custom-skip-test-if-automa.patch
 Patch109: 0109-fix-test-only-set-locale-if-C.utf8-is-available.patch
+Patch110: 0110-chore-update-translations.patch
+Patch111: 0111-fix-src-tests-Makefile-distclean-should-clean-atconf.patch
+Patch112: 0112-tests-functions-increase-firewalld-debug-level.patch
+Patch113: 0113-fix-test-use-debug-output-based-on-autotest-variable.patch
+Patch114: 0114-chore-doc-update-authors.patch
+Patch115: 0115-fix-failure-to-load-modules-no-longer-fatal.patch
+Patch116: 0116-fix-don-t-probe-for-available-kernel-modules.patch
+Patch117: 0117-fix-build-distribute-testsuite.patch
+Patch118: 0118-fix-tests-convert-nftables-fib-checks-to-runtime.patch
+Patch119: 0119-fix-tests-convert-probe-of-nft-numeric-args-to-runti.patch
+Patch120: 0120-fix-tests-convert-ip6tables-checks-to-runtime.patch
+Patch121: 0121-fix-tests-convert-host-ipv6-checks-to-runtime.patch
+Patch122: 0122-chore-tests-rename-IF_IPV6_SUPPORTED-to-IF_HOST_SUPP.patch
+Patch123: 0123-fix-test-CHECK_NAT_COEXISTENCE-only-check-for-kernel.patch
+Patch124: 0124-fix-test-direct-passthrough-no-need-to-check-for-dum.patch
+Patch125: 0125-fix-test-functions-FWD_END_TEST-improve-grep-for-err.patch
+Patch126: 0126-chore-update-translations.patch
+Patch127: 0127-fix-tests-failures-if-modprobe-not-usable.patch
+Patch128: 0128-chore-build-remove-targets-for-interacting-with-Zana.patch
+Patch129: 0129-doc-README-add-note-about-language-translations.patch
+Patch130: 0130-fix-rich-source-dest-only-matching-with-mark-action.patch
+Patch131: 0131-test-coverage-for-gh-567.patch
+Patch132: 0132-improvement-test-move-regression.at-inside-directory.patch
+Patch133: 0133-improvement-test-move-features.at-inside-directory.patch
+Patch134: 0134-improvement-test-move-python.at-inside-directory.patch
+Patch135: 0135-improvement-test-move-dbus.at-inside-directory.patch
+Patch136: 0136-improvement-test-move-firewall-cmd.at-and-firewall-o.patch
+Patch137: 0137-fix-test-functions-FWD_END_TEST-grep-for-errors-warn.patch
+Patch138: 0138-improvement-tests-regression-rhbz1715977-shorten-tes.patch
+Patch139: 0139-feat-AllowZoneDrifting-config-option.patch
+Patch140: 0140-feat-nftables-support-AllowZoneDrifting-yes.patch
+Patch141: 0141-feat-ipXtables-support-AllowZoneDrifting-yes.patch
+Patch142: 0142-test-verify-AllowZoneDrifting-yes.patch
+Patch143: 0143-chore-test-retab-some-test-cases.patch
+Patch144: 0144-improvement-translations-build-target-to-merge-from-.patch
+Patch145: 0145-chore-translation-merge-from-master.patch
+Patch146: 0146-RHEL-only-default-to-AllowZoneDrifting-yes.patch
 
 BuildArch: noarch
 BuildRequires: desktop-file-utils
@@ -420,6 +457,12 @@ fi
 %{_mandir}/man1/firewall-config*.1*
 
 %changelog
+* Tue Feb 04 2020 Eric Garver <egarver@redhat.com> - 0.6.3-9
+- fix: firewalld not falling back to interface zone
+
+* Fri Nov 08 2019 Eric Garver <egarver@redhat.com> - 0.6.3-8
+- fix: failure to load modules no longer fatal
+
 * Fri Sep 27 2019 Eric Garver <egarver@redhat.com> - 0.6.3-7
 - fix: Revert "ebtables: drop support for broute table"
 

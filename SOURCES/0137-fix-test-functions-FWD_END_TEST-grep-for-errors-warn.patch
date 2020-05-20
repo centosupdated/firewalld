@@ -1,0 +1,29 @@
+From f527673f91561861e4d7d84cd2e34f590f0cf70d Mon Sep 17 00:00:00 2001
+From: Eric Garver <eric@garver.life>
+Date: Wed, 22 Jan 2020 09:46:52 -0500
+Subject: [PATCH 137/146] fix: test/functions: FWD_END_TEST: grep for
+ errors/warnings
+
+Fixes: 5f67a78a68a4 ("fix: test/functions: FWD_END_TEST: improve grep for errors/warnings")
+(cherry picked from commit 9f397528f5c7c6a155ba081a2e048ccf14c004b4)
+(cherry picked from commit 71047d6b51d98fc9a40180d0652340142a70c33f)
+---
+ src/tests/functions.at | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/tests/functions.at b/src/tests/functions.at
+index 6fdb33824042..29436dbc1509 100644
+--- a/src/tests/functions.at
++++ b/src/tests/functions.at
+@@ -150,7 +150,7 @@ m4_define([FWD_END_TEST], [
+             if test -n "$1"; then
+                 sed -i $1 ./firewalld.log
+             fi
+-            AT_FAIL_IF([grep '^[0-9-]*[ ]\+[0-9:]*[ ]\+\(ERROR\|WARNING\)' ./firewalld.log])
++            AT_FAIL_IF([[grep '^[0-9-]*[ ]\+[0-9:]*[ ]\+\(ERROR\|WARNING\)' ./firewalld.log]])
+         fi
+         m4_undefine([CURRENT_DBUS_ADDRESS])
+         m4_undefine([CURRENT_TEST_NS])
+-- 
+2.23.0
+

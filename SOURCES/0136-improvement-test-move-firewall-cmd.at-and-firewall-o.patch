@@ -1,0 +1,57 @@
+From ca305acae918f0580b74201aa4250597911e5863 Mon Sep 17 00:00:00 2001
+From: Eric Garver <eric@garver.life>
+Date: Wed, 15 Jan 2020 13:46:42 -0500
+Subject: [PATCH 136/146] improvement: test: move firewall-cmd.at and
+ firewall-offline-cmd.at inside directory
+
+(cherry picked from commit 60197b143b1abf1cae618649fcb4ca595c6fb46d)
+(cherry picked from commit bd04868cbcf47b6da6a1d343412ed9c6d180f784)
+---
+ src/tests/{ => cli}/firewall-cmd.at         | 0
+ src/tests/{ => cli}/firewall-offline-cmd.at | 2 +-
+ src/tests/testsuite.at                      | 4 ++--
+ 3 files changed, 3 insertions(+), 3 deletions(-)
+ rename src/tests/{ => cli}/firewall-cmd.at (100%)
+ rename src/tests/{ => cli}/firewall-offline-cmd.at (98%)
+
+diff --git a/src/tests/firewall-cmd.at b/src/tests/cli/firewall-cmd.at
+similarity index 100%
+rename from src/tests/firewall-cmd.at
+rename to src/tests/cli/firewall-cmd.at
+diff --git a/src/tests/firewall-offline-cmd.at b/src/tests/cli/firewall-offline-cmd.at
+similarity index 98%
+rename from src/tests/firewall-offline-cmd.at
+rename to src/tests/cli/firewall-offline-cmd.at
+index fa0251ec1b7a..d59aa8152ed3 100644
+--- a/src/tests/firewall-offline-cmd.at
++++ b/src/tests/cli/firewall-offline-cmd.at
+@@ -8,7 +8,7 @@ dnl
+ dnl !!! DO NOT ADD TESTS HERE !!!
+ 
+ m4_define([TESTING_FIREWALL_OFFLINE_CMD])
+-m4_include([firewall-cmd.at])
++m4_include([cli/firewall-cmd.at])
+ 
+ dnl Now begin the tests explicitly for firewall-offline-cmd
+ dnl
+diff --git a/src/tests/testsuite.at b/src/tests/testsuite.at
+index baffe399d8ea..8ba62ab1af3e 100644
+--- a/src/tests/testsuite.at
++++ b/src/tests/testsuite.at
+@@ -7,11 +7,11 @@ m4_define([m4_include], [m4_builtin([include], [$1])])
+ 
+ m4_include([functions.at])
+ 
+-m4_include([firewall-offline-cmd.at])
++m4_include([cli/firewall-offline-cmd.at])
+ m4_include([dbus/dbus.at])
+ 
+ m4_foreach([FIREWALL_BACKEND], [[iptables]], [
+-    m4_include([firewall-cmd.at])
++    m4_include([cli/firewall-cmd.at])
+     m4_include([regression/regression.at])
+     m4_include([python/python.at])
+     m4_include([features/features.at])
+-- 
+2.23.0
+

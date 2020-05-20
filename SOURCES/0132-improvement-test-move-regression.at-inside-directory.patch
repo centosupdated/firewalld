@@ -1,0 +1,34 @@
+From e2d1dcfcdd1a05fa73ac993195832fad84803183 Mon Sep 17 00:00:00 2001
+From: Eric Garver <eric@garver.life>
+Date: Wed, 15 Jan 2020 13:41:21 -0500
+Subject: [PATCH 132/146] improvement: test: move regression.at inside
+ directory
+
+(cherry picked from commit 97066392d174bafbeaf4fce6d040352e64f1822c)
+(cherry picked from commit 4e9e0308b86ff7ade6a417805c613969a6a7493d)
+---
+ src/tests/{ => regression}/regression.at | 0
+ src/tests/testsuite.at                   | 2 +-
+ 2 files changed, 1 insertion(+), 1 deletion(-)
+ rename src/tests/{ => regression}/regression.at (100%)
+
+diff --git a/src/tests/regression.at b/src/tests/regression/regression.at
+similarity index 100%
+rename from src/tests/regression.at
+rename to src/tests/regression/regression.at
+diff --git a/src/tests/testsuite.at b/src/tests/testsuite.at
+index e83d61d5bf0a..680bb5b82d5d 100644
+--- a/src/tests/testsuite.at
++++ b/src/tests/testsuite.at
+@@ -12,7 +12,7 @@ m4_include([dbus.at])
+ 
+ m4_foreach([FIREWALL_BACKEND], [[iptables]], [
+     m4_include([firewall-cmd.at])
+-    m4_include([regression.at])
++    m4_include([regression/regression.at])
+     m4_include([python.at])
+     m4_include([features.at])
+ ])
+-- 
+2.23.0
+

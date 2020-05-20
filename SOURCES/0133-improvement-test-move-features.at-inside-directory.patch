@@ -1,0 +1,31 @@
+From 1490656e3803339172d543ed66d4e4272c14dbd0 Mon Sep 17 00:00:00 2001
+From: Eric Garver <eric@garver.life>
+Date: Wed, 15 Jan 2020 13:42:31 -0500
+Subject: [PATCH 133/146] improvement: test: move features.at inside directory
+
+(cherry picked from commit 87ebf867d4c1f81ecba44346126fcb6a5b4e4e3e)
+(cherry picked from commit ea180590fef5ecac61bd8a2005d12d5d69e88034)
+---
+ src/tests/{ => features}/features.at | 0
+ src/tests/testsuite.at               | 2 +-
+ 2 files changed, 1 insertion(+), 1 deletion(-)
+ rename src/tests/{ => features}/features.at (100%)
+
+diff --git a/src/tests/features.at b/src/tests/features/features.at
+similarity index 100%
+rename from src/tests/features.at
+rename to src/tests/features/features.at
+diff --git a/src/tests/testsuite.at b/src/tests/testsuite.at
+index 680bb5b82d5d..fd854ff338bc 100644
+--- a/src/tests/testsuite.at
++++ b/src/tests/testsuite.at
+@@ -14,5 +14,5 @@ m4_foreach([FIREWALL_BACKEND], [[iptables]], [
+     m4_include([firewall-cmd.at])
+     m4_include([regression/regression.at])
+     m4_include([python.at])
+-    m4_include([features.at])
++    m4_include([features/features.at])
+ ])
+-- 
+2.23.0
+
