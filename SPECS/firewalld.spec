@@ -1,12 +1,20 @@
 Summary: A firewall daemon with D-Bus interface providing a dynamic firewall
 Name: firewalld
-Version: 0.8.0
-Release: 2%{?dist}
+Version: 0.8.2
+Release: 1%{?dist}
 URL:     http://www.firewalld.org
 License: GPLv2+
 Source0: https://github.com/firewalld/firewalld/releases/download/v%{version}/firewalld-%{version}.tar.gz
-Patch1: RHEL-only-0001-Add-cockpit-by-default-to-some-zones.patch
-Patch2: 0002-fix-CLI-service-also-output-helpers-for-service-info.patch
+Patch1: 0001-RHEL-only-Add-cockpit-by-default-to-some-zones.patch
+Patch2: 0002-RHEL-only-default-to-AllowZoneDrifting-yes.patch
+Patch3: 0003-fix-nftables-ipset-port-ranges-for-non-default-proto.patch
+Patch4: 0004-test-ipset-verify-port-ranges-for-non-default-protoc.patch
+Patch5: 0005-test-log-verify-logging-still-works-after-truncate.patch
+Patch6: 0006-fix-test-regression-gh599-fix-if-not-using-debug-out.patch
+Patch7: 0007-test-dbus-zone-verify-permanent-config-API-signature.patch
+Patch8: 0008-test-dbus-zone-verify-runtime-config-API-signatures.patch
+Patch9: 0009-fix-test-regression-gh599-use-expr-to-be-more-portab.patch
+Patch10: 0010-fix-systemd-Conflict-with-nftables.service.patch
 
 BuildArch: noarch
 BuildRequires: autoconf
@@ -150,6 +158,7 @@ desktop-file-install --delete-original \
 %{_mandir}/man1/firewalld*.1*
 %{_mandir}/man5/firewall*.5*
 %{_sysconfdir}/modprobe.d/firewalld-sysctls.conf
+%{_sysconfdir}/logrotate.d/firewalld
 
 %files -n python3-firewall
 %attr(0755,root,root) %dir %{python3_sitelib}/firewall
@@ -204,6 +213,15 @@ desktop-file-install --delete-original \
 %{_mandir}/man1/firewall-config*.1*
 
 %changelog
+* Mon Apr 06 2020 Eric Garver <egarver@redhat.com> - 0.8.2-1
+- rebase to v0.8.2
+
+* Thu Feb 27 2020 Eric Garver <egarver@redhat.com> - 0.8.0-4
+- doc: direct: add CAVEATS section
+
+* Mon Feb 03 2020 Eric Garver <egarver@redhat.com> - 0.8.0-3
+- restore zone drifting as a feature
+
 * Tue Nov 12 2019 Eric Garver <egarver@redhat.com> - 0.8.0-2
 - fix: CLI: service: also output helpers for service info
 
