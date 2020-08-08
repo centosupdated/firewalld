@@ -1,0 +1,29 @@
+From ab514ea71dcc69abd910790822d67e2854ad54c7 Mon Sep 17 00:00:00 2001
+From: Eric Garver <eric@garver.life>
+Date: Tue, 12 May 2020 09:12:46 -0400
+Subject: [PATCH 22/45] test(ipv6): skip square bracket address tests if ipv6
+ not available
+
+Fixes: ff9cd7a4c618 ("test: ipset: coverage for ipv6 addresses with brackets")
+(cherry picked from commit fc626b34171a71f500fac31b9f2929b009993b98)
+(cherry picked from commit bd98ef1f5660dc83c5179d4c6204cf62ba985122)
+---
+ src/tests/regression/rhbz1779835.at | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/src/tests/regression/rhbz1779835.at b/src/tests/regression/rhbz1779835.at
+index 37d1afc990ab..8de5c0353b6e 100644
+--- a/src/tests/regression/rhbz1779835.at
++++ b/src/tests/regression/rhbz1779835.at
+@@ -1,6 +1,8 @@
+ FWD_START_TEST([ipv6 address with brackets])
+ AT_KEYWORDS(rhbz1779835 ipset zone forward_port rich)
+ 
++IF_HOST_SUPPORTS_IPV6_RULES([], [AT_SKIP_IF([:])])
++
+ dnl ipset
+ FWD_CHECK([-q --permanent --new-ipset=foobar --type=hash:ip --family=inet6])
+ FWD_CHECK([[-q --permanent --ipset foobar --add-entry='[1234::4321]']])
+-- 
+2.27.0
+
