@@ -1,7 +1,7 @@
-From 1a751e61031808fb05ec0d01ae6db03eea9ddee4 Mon Sep 17 00:00:00 2001
+From dfa06f76e3088dccf5ac56b4d7f3162830393516 Mon Sep 17 00:00:00 2001
 From: Eric Garver <eric@garver.life>
 Date: Tue, 4 Feb 2020 09:12:17 -0500
-Subject: [PATCH 127/127] RHEL only: default to AllowZoneDrifting=yes
+Subject: [PATCH] RHEL only: default to AllowZoneDrifting=yes
 
 ---
  config/firewalld.conf               | 4 ++--
@@ -84,13 +84,13 @@ index 0884e21b6368..8ed00f84e158 100644
  string "CleanupOnExit" : variant string "no"
  string "DefaultZone" : variant string "public"
 diff --git a/src/tests/functions.at b/src/tests/functions.at
-index d663716cb138..b9e44cea8d49 100644
+index 29436dbc1509..2340fb8f5565 100644
 --- a/src/tests/functions.at
 +++ b/src/tests/functions.at
-@@ -144,6 +144,7 @@ m4_define([FWD_END_TEST], [
-             sed -i "/WARNING: ip6tables not usable, disabling IPv6 firewall/d" ./firewalld.log
-         ])
+@@ -146,6 +146,7 @@ m4_define([FWD_END_TEST], [
          sed -i "/modprobe: ERROR:/d" ./firewalld.log
+         sed -i "/WARNING: Failed to load nf_conntrack module/d" ./firewalld.log
+         sed -i "/WARNING: Failed to get and parse nf_conntrack_helper setting/d" ./firewalld.log
 +        sed -i "/WARNING: AllowZoneDrifting is enabled./d" ./firewalld.log
          if test x"$1" != x"ignore"; then
              if test -n "$1"; then

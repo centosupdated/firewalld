@@ -8,7 +8,7 @@
 Summary: A firewall daemon with D-Bus interface providing a dynamic firewall
 Name: firewalld
 Version: 0.6.3
-Release: 8%{?dist}.1
+Release: 11%{?dist}
 URL:     http://www.firewalld.org
 License: GPLv2+
 Source0: https://github.com/firewalld/firewalld/archive/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
@@ -133,11 +133,40 @@ Patch119: 0119-fix-tests-convert-probe-of-nft-numeric-args-to-runti.patch
 Patch120: 0120-fix-tests-convert-ip6tables-checks-to-runtime.patch
 Patch121: 0121-fix-tests-convert-host-ipv6-checks-to-runtime.patch
 Patch122: 0122-chore-tests-rename-IF_IPV6_SUPPORTED-to-IF_HOST_SUPP.patch
-Patch123: 0123-feat-AllowZoneDrifting-config-option.patch
-Patch124: 0124-feat-nftables-support-AllowZoneDrifting-yes.patch
-Patch125: 0125-feat-ipXtables-support-AllowZoneDrifting-yes.patch
-Patch126: 0126-test-verify-AllowZoneDrifting-yes.patch
-Patch127: 0127-RHEL-only-default-to-AllowZoneDrifting-yes.patch
+Patch123: 0123-fix-test-CHECK_NAT_COEXISTENCE-only-check-for-kernel.patch
+Patch124: 0124-fix-test-direct-passthrough-no-need-to-check-for-dum.patch
+Patch125: 0125-fix-test-functions-FWD_END_TEST-improve-grep-for-err.patch
+Patch126: 0126-chore-update-translations.patch
+Patch127: 0127-fix-tests-failures-if-modprobe-not-usable.patch
+Patch128: 0128-chore-build-remove-targets-for-interacting-with-Zana.patch
+Patch129: 0129-doc-README-add-note-about-language-translations.patch
+Patch130: 0130-fix-rich-source-dest-only-matching-with-mark-action.patch
+Patch131: 0131-test-coverage-for-gh-567.patch
+Patch132: 0132-improvement-test-move-regression.at-inside-directory.patch
+Patch133: 0133-improvement-test-move-features.at-inside-directory.patch
+Patch134: 0134-improvement-test-move-python.at-inside-directory.patch
+Patch135: 0135-improvement-test-move-dbus.at-inside-directory.patch
+Patch136: 0136-improvement-test-move-firewall-cmd.at-and-firewall-o.patch
+Patch137: 0137-fix-test-functions-FWD_END_TEST-grep-for-errors-warn.patch
+Patch138: 0138-improvement-tests-regression-rhbz1715977-shorten-tes.patch
+Patch139: 0139-feat-AllowZoneDrifting-config-option.patch
+Patch140: 0140-feat-nftables-support-AllowZoneDrifting-yes.patch
+Patch141: 0141-feat-ipXtables-support-AllowZoneDrifting-yes.patch
+Patch142: 0142-test-verify-AllowZoneDrifting-yes.patch
+Patch143: 0143-chore-test-retab-some-test-cases.patch
+Patch144: 0144-improvement-translations-build-target-to-merge-from-.patch
+Patch145: 0145-chore-translation-merge-from-master.patch
+Patch146: 0146-RHEL-only-default-to-AllowZoneDrifting-yes.patch
+Patch147: 0147-fix-add-logrotate-policy.patch
+Patch148: 0148-fix-checkIP6-strip-leading-trailing-square-brackets.patch
+Patch149: 0149-fix-ipXtables-remove-square-brackets-from-IPv6-addre.patch
+Patch150: 0150-test-ipset-coverage-for-ipv6-addresses-with-brackets.patch
+Patch151: 0151-test-more-coverage-for-ipv6-addresses-with-brackets.patch
+Patch152: 0152-test-log-verify-logging-still-works-after-truncate.patch
+Patch153: 0153-fix-test-regression-gh599-fix-if-not-using-debug-out.patch
+Patch154: 0154-fix-test-regression-gh599-use-expr-to-be-more-portab.patch
+Patch155: 0155-feat-service-add-RH-Satellite-6-Capsule.patch
+Patch156: 0156-test-service-coverage-for-RH-Satellite-6.patch
 
 BuildArch: noarch
 BuildRequires: desktop-file-utils
@@ -370,6 +399,7 @@ fi
 %{_mandir}/man1/firewalld*.1*
 %{_mandir}/man5/firewall*.5*
 %{_sysconfdir}/modprobe.d/firewalld-sysctls.conf
+%{_sysconfdir}/logrotate.d/firewalld
 
 %files -n python-firewall
 %attr(0755,root,root) %dir %{python2_sitelib}/firewall
@@ -438,7 +468,14 @@ fi
 %{_mandir}/man1/firewall-config*.1*
 
 %changelog
-* Thu Feb 13 2020 Eric Garver <egarver@redhat.com> - 0.6.3-8.el7_8.1
+* Wed Jun 10 2020 Eric Garver <egarver@redhat.com> - 0.6.3-11
+- feat(service): add RH-Satellite-6-Capsule
+
+* Fri Apr 24 2020 Eric Garver <egarver@redhat.com> - 0.6.3-10
+- fix: add logrotate policy
+- fix: checkIP6: strip leading/trailing square brackets
+
+* Tue Feb 04 2020 Eric Garver <egarver@redhat.com> - 0.6.3-9
 - fix: firewalld not falling back to interface zone
 
 * Fri Nov 08 2019 Eric Garver <egarver@redhat.com> - 0.6.3-8

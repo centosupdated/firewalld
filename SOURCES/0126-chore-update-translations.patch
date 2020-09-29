@@ -1,0 +1,684 @@
+From 0dc48fe3e5d5ac28a6a3977df3dedf7ed37093cf Mon Sep 17 00:00:00 2001
+From: Eric Garver <eric@garver.life>
+Date: Tue, 7 Jan 2020 14:35:21 -0500
+Subject: [PATCH 126/146] chore: update translations
+
+(cherry picked from commit b559ae590aee778dc6457c541ac261e3b72ad12e)
+---
+ po/ar.po       | 2 +-
+ po/as.po       | 2 +-
+ po/bg.po       | 2 +-
+ po/bn_IN.po    | 2 +-
+ po/ca.po       | 2 +-
+ po/cs.po       | 2 +-
+ po/da.po       | 2 +-
+ po/de.po       | 2 +-
+ po/el.po       | 2 +-
+ po/en_GB.po    | 2 +-
+ po/en_US.po    | 2 +-
+ po/es.po       | 2 +-
+ po/et.po       | 2 +-
+ po/eu.po       | 2 +-
+ po/fi.po       | 2 +-
+ po/fr.po       | 2 +-
+ po/gl.po       | 2 +-
+ po/gu.po       | 2 +-
+ po/hi.po       | 2 +-
+ po/hu.po       | 2 +-
+ po/ia.po       | 2 +-
+ po/id.po       | 2 +-
+ po/it.po       | 2 +-
+ po/ja.po       | 2 +-
+ po/ka.po       | 2 +-
+ po/kn.po       | 2 +-
+ po/ko.po       | 2 +-
+ po/lt.po       | 2 +-
+ po/ml.po       | 2 +-
+ po/mr.po       | 2 +-
+ po/nl.po       | 2 +-
+ po/or.po       | 2 +-
+ po/pa.po       | 2 +-
+ po/pl.po       | 2 +-
+ po/pt.po       | 2 +-
+ po/pt_BR.po    | 2 +-
+ po/ru.po       | 2 +-
+ po/sk.po       | 2 +-
+ po/sq.po       | 2 +-
+ po/sr.po       | 2 +-
+ po/sr@latin.po | 2 +-
+ po/sv.po       | 2 +-
+ po/ta.po       | 2 +-
+ po/te.po       | 2 +-
+ po/tr.po       | 2 +-
+ po/uk.po       | 2 +-
+ po/zh_CN.po    | 2 +-
+ po/zh_TW.po    | 2 +-
+ 48 files changed, 48 insertions(+), 48 deletions(-)
+
+diff --git a/po/ar.po b/po/ar.po
+index 92d9087979ac..bc37fc4ae5c7 100644
+--- a/po/ar.po
++++ b/po/ar.po
+@@ -17,7 +17,7 @@ msgid ""
+ msgstr ""
+ "Project-Id-Version: PACKAGE VERSION\n"
+ "Report-Msgid-Bugs-To: \n"
+-"POT-Creation-Date: 2019-10-01 13:55-0400\n"
++"POT-Creation-Date: 2020-01-07 14:35-0500\n"
+ "PO-Revision-Date: 2018-11-16 08:20+0000\n"
+ "Last-Translator: Copied by Zanata <copied-by-zanata@zanata.org>\n"
+ "Language-Team: Arabic (http://www.transifex.com/projects/p/firewalld/"
+diff --git a/po/as.po b/po/as.po
+index ee1cfa139da4..bcedcd1abc98 100644
+--- a/po/as.po
++++ b/po/as.po
+@@ -13,7 +13,7 @@ msgid ""
+ msgstr ""
+ "Project-Id-Version: PACKAGE VERSION\n"
+ "Report-Msgid-Bugs-To: \n"
+-"POT-Creation-Date: 2019-10-01 13:55-0400\n"
++"POT-Creation-Date: 2020-01-07 14:35-0500\n"
+ "PO-Revision-Date: 2016-01-04 12:15+0000\n"
+ "Last-Translator: Copied by Zanata <copied-by-zanata@zanata.org>\n"
+ "Language-Team: Assamese (http://www.transifex.com/projects/p/firewalld/"
+diff --git a/po/bg.po b/po/bg.po
+index 724249c1b5bd..b0585adca088 100644
+--- a/po/bg.po
++++ b/po/bg.po
+@@ -8,7 +8,7 @@ msgid ""
+ msgstr ""
+ "Project-Id-Version: PACKAGE VERSION\n"
+ "Report-Msgid-Bugs-To: \n"
+-"POT-Creation-Date: 2019-10-01 13:55-0400\n"
++"POT-Creation-Date: 2020-01-07 14:35-0500\n"
+ "PO-Revision-Date: 2015-02-26 09:43+0000\n"
+ "Last-Translator: Copied by Zanata <copied-by-zanata@zanata.org>\n"
+ "Language-Team: Bulgarian (http://www.transifex.com/projects/p/firewalld/"
+diff --git a/po/bn_IN.po b/po/bn_IN.po
+index 4189e9130858..cebed3aeb819 100644
+--- a/po/bn_IN.po
++++ b/po/bn_IN.po
+@@ -13,7 +13,7 @@ msgid ""
+ msgstr ""
+ "Project-Id-Version: PACKAGE VERSION\n"
+ "Report-Msgid-Bugs-To: \n"
+-"POT-Creation-Date: 2019-10-01 13:55-0400\n"
++"POT-Creation-Date: 2020-01-07 14:35-0500\n"
+ "PO-Revision-Date: 2015-02-26 09:43+0000\n"
+ "Last-Translator: Copied by Zanata <copied-by-zanata@zanata.org>\n"
+ "Language-Team: Bengali (India) (http://www.transifex.com/projects/p/"
+diff --git a/po/ca.po b/po/ca.po
+index c83e8823bae6..4af08b6d6122 100644
+--- a/po/ca.po
++++ b/po/ca.po
+@@ -19,7 +19,7 @@ msgid ""
+ msgstr ""
+ "Project-Id-Version: PACKAGE VERSION\n"
+ "Report-Msgid-Bugs-To: \n"
+-"POT-Creation-Date: 2019-10-01 13:55-0400\n"
++"POT-Creation-Date: 2020-01-07 14:35-0500\n"
+ "PO-Revision-Date: 2018-08-20 10:43+0000\n"
+ "Last-Translator: Robert Antoni Buj Gelonch <rbuj@fedoraproject.org>\n"
+ "Language-Team: Catalan (http://www.transifex.com/projects/p/firewalld/"
+diff --git a/po/cs.po b/po/cs.po
+index 18a5a2f9d6a2..bdb81cdc8dcf 100644
+--- a/po/cs.po
++++ b/po/cs.po
+@@ -26,7 +26,7 @@ msgid ""
+ msgstr ""
+ "Project-Id-Version: PACKAGE VERSION\n"
+ "Report-Msgid-Bugs-To: \n"
+-"POT-Creation-Date: 2019-10-01 13:55-0400\n"
++"POT-Creation-Date: 2020-01-07 14:35-0500\n"
+ "PO-Revision-Date: 2018-11-16 08:21+0000\n"
+ "Last-Translator: Copied by Zanata <copied-by-zanata@zanata.org>\n"
+ "Language-Team: Czech (http://www.transifex.com/projects/p/firewalld/language/"
+diff --git a/po/da.po b/po/da.po
+index 64c2df92d95b..00c73744f11d 100644
+--- a/po/da.po
++++ b/po/da.po
+@@ -13,7 +13,7 @@ msgid ""
+ msgstr ""
+ "Project-Id-Version: PACKAGE VERSION\n"
+ "Report-Msgid-Bugs-To: \n"
+-"POT-Creation-Date: 2019-10-01 13:55-0400\n"
++"POT-Creation-Date: 2020-01-07 14:35-0500\n"
+ "PO-Revision-Date: 2018-09-20 10:43+0000\n"
+ "Last-Translator: scootergrisen <scootergrisen@gmail.com>\n"
+ "Language-Team: Danish (http://www.transifex.com/projects/p/firewalld/"
+diff --git a/po/de.po b/po/de.po
+index 202ba11b4af9..06f2fd865a46 100644
+--- a/po/de.po
++++ b/po/de.po
+@@ -40,7 +40,7 @@ msgid ""
+ msgstr ""
+ "Project-Id-Version: PACKAGE VERSION\n"
+ "Report-Msgid-Bugs-To: \n"
+-"POT-Creation-Date: 2019-10-01 13:55-0400\n"
++"POT-Creation-Date: 2020-01-07 14:35-0500\n"
+ "PO-Revision-Date: 2018-11-16 08:22+0000\n"
+ "Last-Translator: Copied by Zanata <copied-by-zanata@zanata.org>\n"
+ "Language-Team: German (http://www.transifex.com/projects/p/firewalld/"
+diff --git a/po/el.po b/po/el.po
+index a76ef251c6f5..d64912e1a5f3 100644
+--- a/po/el.po
++++ b/po/el.po
+@@ -16,7 +16,7 @@ msgid ""
+ msgstr ""
+ "Project-Id-Version: PACKAGE VERSION\n"
+ "Report-Msgid-Bugs-To: \n"
+-"POT-Creation-Date: 2019-10-01 13:55-0400\n"
++"POT-Creation-Date: 2020-01-07 14:35-0500\n"
+ "PO-Revision-Date: 2016-01-04 12:27+0000\n"
+ "Last-Translator: Copied by Zanata <copied-by-zanata@zanata.org>\n"
+ "Language-Team: Greek (http://www.transifex.com/projects/p/firewalld/language/"
+diff --git a/po/en_GB.po b/po/en_GB.po
+index c6de93f5b86f..dc084d206ba3 100644
+--- a/po/en_GB.po
++++ b/po/en_GB.po
+@@ -11,7 +11,7 @@ msgid ""
+ msgstr ""
+ "Project-Id-Version: PACKAGE VERSION\n"
+ "Report-Msgid-Bugs-To: \n"
+-"POT-Creation-Date: 2019-10-01 13:55-0400\n"
++"POT-Creation-Date: 2020-01-07 14:35-0500\n"
+ "PO-Revision-Date: 2015-02-26 09:44+0000\n"
+ "Last-Translator: Copied by Zanata <copied-by-zanata@zanata.org>\n"
+ "Language-Team: English (United Kingdom) (http://www.transifex.com/projects/p/"
+diff --git a/po/en_US.po b/po/en_US.po
+index ffc8153ba441..0d15da54407b 100644
+--- a/po/en_US.po
++++ b/po/en_US.po
+@@ -7,7 +7,7 @@ msgid ""
+ msgstr ""
+ "Project-Id-Version: firewalld\n"
+ "Report-Msgid-Bugs-To: \n"
+-"POT-Creation-Date: 2019-10-01 13:55-0400\n"
++"POT-Creation-Date: 2020-01-07 14:35-0500\n"
+ "PO-Revision-Date: 2014-10-15 14:24+0000\n"
+ "Last-Translator: Jiří Popelka <jpopelka@redhat.com>\n"
+ "Language-Team: English (United States) (http://www.transifex.com/projects/p/"
+diff --git a/po/es.po b/po/es.po
+index 0b1cdb18266c..7525073301a7 100644
+--- a/po/es.po
++++ b/po/es.po
+@@ -31,7 +31,7 @@ msgid ""
+ msgstr ""
+ "Project-Id-Version: PACKAGE VERSION\n"
+ "Report-Msgid-Bugs-To: \n"
+-"POT-Creation-Date: 2019-10-01 13:55-0400\n"
++"POT-Creation-Date: 2020-01-07 14:35-0500\n"
+ "PO-Revision-Date: 2018-11-16 08:22+0000\n"
+ "Last-Translator: Copied by Zanata <copied-by-zanata@zanata.org>\n"
+ "Language-Team: Spanish (http://www.transifex.com/projects/p/firewalld/"
+diff --git a/po/et.po b/po/et.po
+index 7e20265e28e8..64f44988f9ac 100644
+--- a/po/et.po
++++ b/po/et.po
+@@ -10,7 +10,7 @@ msgid ""
+ msgstr ""
+ "Project-Id-Version: PACKAGE VERSION\n"
+ "Report-Msgid-Bugs-To: \n"
+-"POT-Creation-Date: 2019-10-01 13:55-0400\n"
++"POT-Creation-Date: 2020-01-07 14:35-0500\n"
+ "PO-Revision-Date: 2016-01-04 12:21+0000\n"
+ "Last-Translator: Copied by Zanata <copied-by-zanata@zanata.org>\n"
+ "Language-Team: Estonian (http://www.transifex.com/projects/p/firewalld/"
+diff --git a/po/eu.po b/po/eu.po
+index 6510a298a7dd..e876788590d2 100644
+--- a/po/eu.po
++++ b/po/eu.po
+@@ -10,7 +10,7 @@ msgid ""
+ msgstr ""
+ "Project-Id-Version: PACKAGE VERSION\n"
+ "Report-Msgid-Bugs-To: \n"
+-"POT-Creation-Date: 2019-10-01 13:55-0400\n"
++"POT-Creation-Date: 2020-01-07 14:35-0500\n"
+ "PO-Revision-Date: 2015-02-26 09:43+0000\n"
+ "Last-Translator: Copied by Zanata <copied-by-zanata@zanata.org>\n"
+ "Language-Team: Basque (http://www.transifex.com/projects/p/firewalld/"
+diff --git a/po/fi.po b/po/fi.po
+index ef15512beaf2..4f3abd79fef8 100644
+--- a/po/fi.po
++++ b/po/fi.po
+@@ -15,7 +15,7 @@ msgid ""
+ msgstr ""
+ "Project-Id-Version: PACKAGE VERSION\n"
+ "Report-Msgid-Bugs-To: \n"
+-"POT-Creation-Date: 2019-10-01 13:55-0400\n"
++"POT-Creation-Date: 2020-01-07 14:35-0500\n"
+ "PO-Revision-Date: 2018-08-19 12:28+0000\n"
+ "Last-Translator: Jiri Grönroos <jiri.gronroos@iki.fi>\n"
+ "Language-Team: Finnish (http://www.transifex.com/projects/p/firewalld/"
+diff --git a/po/fr.po b/po/fr.po
+index 1428d86b8263..d25c1edc5fb4 100644
+--- a/po/fr.po
++++ b/po/fr.po
+@@ -34,7 +34,7 @@ msgid ""
+ msgstr ""
+ "Project-Id-Version: PACKAGE VERSION\n"
+ "Report-Msgid-Bugs-To: \n"
+-"POT-Creation-Date: 2019-10-01 13:55-0400\n"
++"POT-Creation-Date: 2020-01-07 14:35-0500\n"
+ "PO-Revision-Date: 2018-11-16 08:23+0000\n"
+ "Last-Translator: Copied by Zanata <copied-by-zanata@zanata.org>\n"
+ "Language-Team: French (http://www.transifex.com/projects/p/firewalld/"
+diff --git a/po/gl.po b/po/gl.po
+index 93a9486d565a..e5bf20f8ab9a 100644
+--- a/po/gl.po
++++ b/po/gl.po
+@@ -9,7 +9,7 @@ msgid ""
+ msgstr ""
+ "Project-Id-Version: PACKAGE VERSION\n"
+ "Report-Msgid-Bugs-To: \n"
+-"POT-Creation-Date: 2019-10-01 13:55-0400\n"
++"POT-Creation-Date: 2020-01-07 14:35-0500\n"
+ "PO-Revision-Date: 2015-02-26 09:45+0000\n"
+ "Last-Translator: Copied by Zanata <copied-by-zanata@zanata.org>\n"
+ "Language-Team: Galician (http://www.transifex.com/projects/p/firewalld/"
+diff --git a/po/gu.po b/po/gu.po
+index 92c863de46ad..601ff06e2aa3 100644
+--- a/po/gu.po
++++ b/po/gu.po
+@@ -14,7 +14,7 @@ msgid ""
+ msgstr ""
+ "Project-Id-Version: PACKAGE VERSION\n"
+ "Report-Msgid-Bugs-To: \n"
+-"POT-Creation-Date: 2019-10-01 13:55-0400\n"
++"POT-Creation-Date: 2020-01-07 14:35-0500\n"
+ "PO-Revision-Date: 2015-02-26 09:45+0000\n"
+ "Last-Translator: Copied by Zanata <copied-by-zanata@zanata.org>\n"
+ "Language-Team: Gujarati (http://www.transifex.com/projects/p/firewalld/"
+diff --git a/po/hi.po b/po/hi.po
+index 00e9e23d5a98..17982cb6bf39 100644
+--- a/po/hi.po
++++ b/po/hi.po
+@@ -10,7 +10,7 @@ msgid ""
+ msgstr ""
+ "Project-Id-Version: PACKAGE VERSION\n"
+ "Report-Msgid-Bugs-To: \n"
+-"POT-Creation-Date: 2019-10-01 13:55-0400\n"
++"POT-Creation-Date: 2020-01-07 14:35-0500\n"
+ "PO-Revision-Date: 2016-01-04 12:28+0000\n"
+ "Last-Translator: Copied by Zanata <copied-by-zanata@zanata.org>\n"
+ "Language-Team: Hindi (http://www.transifex.com/projects/p/firewalld/language/"
+diff --git a/po/hu.po b/po/hu.po
+index 091e30c603db..2fb53c7f4089 100644
+--- a/po/hu.po
++++ b/po/hu.po
+@@ -24,7 +24,7 @@ msgid ""
+ msgstr ""
+ "Project-Id-Version: PACKAGE VERSION\n"
+ "Report-Msgid-Bugs-To: \n"
+-"POT-Creation-Date: 2019-10-01 13:55-0400\n"
++"POT-Creation-Date: 2020-01-07 14:35-0500\n"
+ "PO-Revision-Date: 2018-11-16 08:24+0000\n"
+ "Last-Translator: Copied by Zanata <copied-by-zanata@zanata.org>\n"
+ "Language-Team: Hungarian (http://www.transifex.com/projects/p/firewalld/"
+diff --git a/po/ia.po b/po/ia.po
+index 7d396ff2d819..5c3ed168bc89 100644
+--- a/po/ia.po
++++ b/po/ia.po
+@@ -8,7 +8,7 @@ msgid ""
+ msgstr ""
+ "Project-Id-Version: PACKAGE VERSION\n"
+ "Report-Msgid-Bugs-To: \n"
+-"POT-Creation-Date: 2019-10-01 13:55-0400\n"
++"POT-Creation-Date: 2020-01-07 14:35-0500\n"
+ "PO-Revision-Date: 2015-02-26 09:58+0000\n"
+ "Last-Translator: Copied by Zanata <copied-by-zanata@zanata.org>\n"
+ "Language-Team: Interlingua (http://www.transifex.com/projects/p/firewalld/"
+diff --git a/po/id.po b/po/id.po
+index 634ef516e317..1c3b93404e00 100644
+--- a/po/id.po
++++ b/po/id.po
+@@ -3,7 +3,7 @@ msgid ""
+ msgstr ""
+ "Project-Id-Version: PACKAGE VERSION\n"
+ "Report-Msgid-Bugs-To: \n"
+-"POT-Creation-Date: 2019-10-01 13:55-0400\n"
++"POT-Creation-Date: 2020-01-07 14:35-0500\n"
+ "PO-Revision-Date: 2018-05-22 09:00+0000\n"
+ "Last-Translator: Ferdi Saptanera <ferdisn@fedoraproject.org>\n"
+ "Language-Team: Indonesian\n"
+diff --git a/po/it.po b/po/it.po
+index 2cd0e9d7b441..408165f02f32 100644
+--- a/po/it.po
++++ b/po/it.po
+@@ -36,7 +36,7 @@ msgid ""
+ msgstr ""
+ "Project-Id-Version: PACKAGE VERSION\n"
+ "Report-Msgid-Bugs-To: \n"
+-"POT-Creation-Date: 2019-10-01 13:55-0400\n"
++"POT-Creation-Date: 2020-01-07 14:35-0500\n"
+ "PO-Revision-Date: 2018-11-16 08:24+0000\n"
+ "Last-Translator: Copied by Zanata <copied-by-zanata@zanata.org>\n"
+ "Language-Team: Italian (http://www.transifex.com/projects/p/firewalld/"
+diff --git a/po/ja.po b/po/ja.po
+index 69328b4f2148..1abe4fc15aa4 100644
+--- a/po/ja.po
++++ b/po/ja.po
+@@ -22,7 +22,7 @@ msgid ""
+ msgstr ""
+ "Project-Id-Version: PACKAGE VERSION\n"
+ "Report-Msgid-Bugs-To: \n"
+-"POT-Creation-Date: 2019-10-01 13:55-0400\n"
++"POT-Creation-Date: 2020-01-07 14:35-0500\n"
+ "PO-Revision-Date: 2018-11-16 08:25+0000\n"
+ "Last-Translator: Copied by Zanata <copied-by-zanata@zanata.org>\n"
+ "Language-Team: Japanese (http://www.transifex.com/projects/p/firewalld/"
+diff --git a/po/ka.po b/po/ka.po
+index 093058ecd7f0..943d2a6e988c 100644
+--- a/po/ka.po
++++ b/po/ka.po
+@@ -9,7 +9,7 @@ msgid ""
+ msgstr ""
+ "Project-Id-Version: PACKAGE VERSION\n"
+ "Report-Msgid-Bugs-To: \n"
+-"POT-Creation-Date: 2019-10-01 13:55-0400\n"
++"POT-Creation-Date: 2020-01-07 14:35-0500\n"
+ "PO-Revision-Date: 2016-01-04 12:24+0000\n"
+ "Last-Translator: Copied by Zanata <copied-by-zanata@zanata.org>\n"
+ "Language-Team: Georgian (http://www.transifex.com/projects/p/firewalld/"
+diff --git a/po/kn.po b/po/kn.po
+index f3b85e24a004..34259992db32 100644
+--- a/po/kn.po
++++ b/po/kn.po
+@@ -13,7 +13,7 @@ msgid ""
+ msgstr ""
+ "Project-Id-Version: PACKAGE VERSION\n"
+ "Report-Msgid-Bugs-To: \n"
+-"POT-Creation-Date: 2019-10-01 13:55-0400\n"
++"POT-Creation-Date: 2020-01-07 14:35-0500\n"
+ "PO-Revision-Date: 2015-02-26 09:59+0000\n"
+ "Last-Translator: Copied by Zanata <copied-by-zanata@zanata.org>\n"
+ "Language-Team: Kannada (http://www.transifex.com/projects/p/firewalld/"
+diff --git a/po/ko.po b/po/ko.po
+index e01303ddcde4..9659a3c81160 100644
+--- a/po/ko.po
++++ b/po/ko.po
+@@ -18,7 +18,7 @@ msgid ""
+ msgstr ""
+ "Project-Id-Version: PACKAGE VERSION\n"
+ "Report-Msgid-Bugs-To: \n"
+-"POT-Creation-Date: 2019-10-01 13:55-0400\n"
++"POT-Creation-Date: 2020-01-07 14:35-0500\n"
+ "PO-Revision-Date: 2018-11-16 08:25+0000\n"
+ "Last-Translator: Copied by Zanata <copied-by-zanata@zanata.org>\n"
+ "Language-Team: Korean (http://www.transifex.com/projects/p/firewalld/"
+diff --git a/po/lt.po b/po/lt.po
+index a52669f133b2..ae82c50aadb0 100644
+--- a/po/lt.po
++++ b/po/lt.po
+@@ -3,7 +3,7 @@ msgid ""
+ msgstr ""
+ "Project-Id-Version: PACKAGE VERSION\n"
+ "Report-Msgid-Bugs-To: \n"
+-"POT-Creation-Date: 2019-10-01 13:55-0400\n"
++"POT-Creation-Date: 2020-01-07 14:35-0500\n"
+ "PO-Revision-Date: 2018-10-31 08:18+0000\n"
+ "Last-Translator: Moo <hazap@hotmail.com>\n"
+ "Language-Team: Lithuanian\n"
+diff --git a/po/ml.po b/po/ml.po
+index 8911066d3ef8..b7843f25ed68 100644
+--- a/po/ml.po
++++ b/po/ml.po
+@@ -8,7 +8,7 @@ msgid ""
+ msgstr ""
+ "Project-Id-Version: PACKAGE VERSION\n"
+ "Report-Msgid-Bugs-To: \n"
+-"POT-Creation-Date: 2019-10-01 13:55-0400\n"
++"POT-Creation-Date: 2020-01-07 14:35-0500\n"
+ "PO-Revision-Date: 2015-02-26 10:00+0000\n"
+ "Last-Translator: Copied by Zanata <copied-by-zanata@zanata.org>\n"
+ "Language-Team: Malayalam (http://www.transifex.com/projects/p/firewalld/"
+diff --git a/po/mr.po b/po/mr.po
+index b5448287edef..e2bc895287c1 100644
+--- a/po/mr.po
++++ b/po/mr.po
+@@ -15,7 +15,7 @@ msgid ""
+ msgstr ""
+ "Project-Id-Version: PACKAGE VERSION\n"
+ "Report-Msgid-Bugs-To: \n"
+-"POT-Creation-Date: 2019-10-01 13:55-0400\n"
++"POT-Creation-Date: 2020-01-07 14:35-0500\n"
+ "PO-Revision-Date: 2015-02-26 10:00+0000\n"
+ "Last-Translator: Copied by Zanata <copied-by-zanata@zanata.org>\n"
+ "Language-Team: Marathi (http://www.transifex.com/projects/p/firewalld/"
+diff --git a/po/nl.po b/po/nl.po
+index 61ad97abaa8e..765640753916 100644
+--- a/po/nl.po
++++ b/po/nl.po
+@@ -17,7 +17,7 @@ msgid ""
+ msgstr ""
+ "Project-Id-Version: PACKAGE VERSION\n"
+ "Report-Msgid-Bugs-To: \n"
+-"POT-Creation-Date: 2019-10-01 13:55-0400\n"
++"POT-Creation-Date: 2020-01-07 14:35-0500\n"
+ "PO-Revision-Date: 2018-11-16 08:26+0000\n"
+ "Last-Translator: Copied by Zanata <copied-by-zanata@zanata.org>\n"
+ "Language-Team: Dutch (http://www.transifex.com/projects/p/firewalld/language/"
+diff --git a/po/or.po b/po/or.po
+index c3acb59ce420..3be78cd4c1ff 100644
+--- a/po/or.po
++++ b/po/or.po
+@@ -12,7 +12,7 @@ msgid ""
+ msgstr ""
+ "Project-Id-Version: PACKAGE VERSION\n"
+ "Report-Msgid-Bugs-To: \n"
+-"POT-Creation-Date: 2019-10-01 13:55-0400\n"
++"POT-Creation-Date: 2020-01-07 14:35-0500\n"
+ "PO-Revision-Date: 2016-01-04 12:33+0000\n"
+ "Last-Translator: Copied by Zanata <copied-by-zanata@zanata.org>\n"
+ "Language-Team: Oriya (http://www.transifex.com/projects/p/firewalld/language/"
+diff --git a/po/pa.po b/po/pa.po
+index 0766b6962f4b..7f2b29613f7a 100644
+--- a/po/pa.po
++++ b/po/pa.po
+@@ -22,7 +22,7 @@ msgid ""
+ msgstr ""
+ "Project-Id-Version: PACKAGE VERSION\n"
+ "Report-Msgid-Bugs-To: \n"
+-"POT-Creation-Date: 2019-10-01 13:55-0400\n"
++"POT-Creation-Date: 2020-01-07 14:35-0500\n"
+ "PO-Revision-Date: 2017-11-26 02:37+0000\n"
+ "Last-Translator: A S Alam <aalam@fedoraproject.org>\n"
+ "Language-Team: Panjabi (Punjabi) (http://www.transifex.com/projects/p/"
+diff --git a/po/pl.po b/po/pl.po
+index 33ef500dca7c..0892f54a7e2a 100644
+--- a/po/pl.po
++++ b/po/pl.po
+@@ -17,7 +17,7 @@ msgid ""
+ msgstr ""
+ "Project-Id-Version: PACKAGE VERSION\n"
+ "Report-Msgid-Bugs-To: \n"
+-"POT-Creation-Date: 2019-10-01 13:55-0400\n"
++"POT-Creation-Date: 2020-01-07 14:35-0500\n"
+ "PO-Revision-Date: 2018-11-16 08:26+0000\n"
+ "Last-Translator: Copied by Zanata <copied-by-zanata@zanata.org>\n"
+ "Language-Team: Polish (http://www.transifex.com/projects/p/firewalld/"
+diff --git a/po/pt.po b/po/pt.po
+index 3ebdecee697d..806a1d44e5ab 100644
+--- a/po/pt.po
++++ b/po/pt.po
+@@ -11,7 +11,7 @@ msgid ""
+ msgstr ""
+ "Project-Id-Version: PACKAGE VERSION\n"
+ "Report-Msgid-Bugs-To: \n"
+-"POT-Creation-Date: 2019-10-01 13:55-0400\n"
++"POT-Creation-Date: 2020-01-07 14:35-0500\n"
+ "PO-Revision-Date: 2015-10-28 10:12+0000\n"
+ "Last-Translator: Miguel Sousa <migueljorgesousa@gmail.com>\n"
+ "Language-Team: Portuguese (http://www.transifex.com/projects/p/firewalld/"
+diff --git a/po/pt_BR.po b/po/pt_BR.po
+index f04107c5033d..b67e92d2f52e 100644
+--- a/po/pt_BR.po
++++ b/po/pt_BR.po
+@@ -34,7 +34,7 @@ msgid ""
+ msgstr ""
+ "Project-Id-Version: PACKAGE VERSION\n"
+ "Report-Msgid-Bugs-To: \n"
+-"POT-Creation-Date: 2019-10-01 13:55-0400\n"
++"POT-Creation-Date: 2020-01-07 14:35-0500\n"
+ "PO-Revision-Date: 2018-11-16 08:27+0000\n"
+ "Last-Translator: Copied by Zanata <copied-by-zanata@zanata.org>\n"
+ "Language-Team: Portuguese (Brazil) (http://www.transifex.com/projects/p/"
+diff --git a/po/ru.po b/po/ru.po
+index 83083930a6b3..93ee2fe4fc22 100644
+--- a/po/ru.po
++++ b/po/ru.po
+@@ -22,7 +22,7 @@ msgid ""
+ msgstr ""
+ "Project-Id-Version: PACKAGE VERSION\n"
+ "Report-Msgid-Bugs-To: \n"
+-"POT-Creation-Date: 2019-10-01 13:55-0400\n"
++"POT-Creation-Date: 2020-01-07 14:35-0500\n"
+ "PO-Revision-Date: 2018-11-16 08:27+0000\n"
+ "Last-Translator: Copied by Zanata <copied-by-zanata@zanata.org>\n"
+ "Language-Team: Russian (http://www.transifex.com/projects/p/firewalld/"
+diff --git a/po/sk.po b/po/sk.po
+index f45afc78a85c..ec8b2e952adc 100644
+--- a/po/sk.po
++++ b/po/sk.po
+@@ -14,7 +14,7 @@ msgid ""
+ msgstr ""
+ "Project-Id-Version: PACKAGE VERSION\n"
+ "Report-Msgid-Bugs-To: \n"
+-"POT-Creation-Date: 2019-10-01 13:55-0400\n"
++"POT-Creation-Date: 2020-01-07 14:35-0500\n"
+ "PO-Revision-Date: 2018-08-13 06:16+0000\n"
+ "Last-Translator: feonsu <feonsu@gmail.com>\n"
+ "Language-Team: Slovak (http://www.transifex.com/projects/p/firewalld/"
+diff --git a/po/sq.po b/po/sq.po
+index 7a54791b7884..ac376442580f 100644
+--- a/po/sq.po
++++ b/po/sq.po
+@@ -4,7 +4,7 @@ msgid ""
+ msgstr ""
+ "Project-Id-Version: PACKAGE VERSION\n"
+ "Report-Msgid-Bugs-To: \n"
+-"POT-Creation-Date: 2019-10-01 13:55-0400\n"
++"POT-Creation-Date: 2020-01-07 14:35-0500\n"
+ "PO-Revision-Date: 2017-04-20 11:49+0000\n"
+ "Last-Translator: Sidorela Uku <uku.sidorela@gmail.com>\n"
+ "Language-Team: Albanian\n"
+diff --git a/po/sr.po b/po/sr.po
+index c47392741401..24438cb6b9db 100644
+--- a/po/sr.po
++++ b/po/sr.po
+@@ -12,7 +12,7 @@ msgid ""
+ msgstr ""
+ "Project-Id-Version: PACKAGE VERSION\n"
+ "Report-Msgid-Bugs-To: \n"
+-"POT-Creation-Date: 2019-10-01 13:55-0400\n"
++"POT-Creation-Date: 2020-01-07 14:35-0500\n"
+ "PO-Revision-Date: 2016-01-04 12:42+0000\n"
+ "Last-Translator: Momcilo Medic <medicmomcilo@gmail.com>\n"
+ "Language-Team: Serbian (http://www.transifex.com/projects/p/firewalld/"
+diff --git a/po/sr@latin.po b/po/sr@latin.po
+index 1a2369c00613..fa7cbeaadb0f 100644
+--- a/po/sr@latin.po
++++ b/po/sr@latin.po
+@@ -10,7 +10,7 @@ msgid ""
+ msgstr ""
+ "Project-Id-Version: PACKAGE VERSION\n"
+ "Report-Msgid-Bugs-To: \n"
+-"POT-Creation-Date: 2019-10-01 13:55-0400\n"
++"POT-Creation-Date: 2020-01-07 14:35-0500\n"
+ "PO-Revision-Date: 2015-02-26 10:03+0000\n"
+ "Last-Translator: Copied by Zanata <copied-by-zanata@zanata.org>\n"
+ "Language-Team: Serbian (Latin) (http://www.transifex.com/projects/p/"
+diff --git a/po/sv.po b/po/sv.po
+index ee05a1c56751..99a7f80da133 100644
+--- a/po/sv.po
++++ b/po/sv.po
+@@ -15,7 +15,7 @@ msgid ""
+ msgstr ""
+ "Project-Id-Version: PACKAGE VERSION\n"
+ "Report-Msgid-Bugs-To: \n"
+-"POT-Creation-Date: 2019-10-01 13:55-0400\n"
++"POT-Creation-Date: 2020-01-07 14:35-0500\n"
+ "PO-Revision-Date: 2018-11-16 08:28+0000\n"
+ "Last-Translator: Copied by Zanata <copied-by-zanata@zanata.org>\n"
+ "Language-Team: Swedish (http://www.transifex.com/projects/p/firewalld/"
+diff --git a/po/ta.po b/po/ta.po
+index 72ce2f3c21f7..4adaed294650 100644
+--- a/po/ta.po
++++ b/po/ta.po
+@@ -16,7 +16,7 @@ msgid ""
+ msgstr ""
+ "Project-Id-Version: PACKAGE VERSION\n"
+ "Report-Msgid-Bugs-To: \n"
+-"POT-Creation-Date: 2019-10-01 13:55-0400\n"
++"POT-Creation-Date: 2020-01-07 14:35-0500\n"
+ "PO-Revision-Date: 2015-02-26 10:04+0000\n"
+ "Last-Translator: Copied by Zanata <copied-by-zanata@zanata.org>\n"
+ "Language-Team: Tamil (http://www.transifex.com/projects/p/firewalld/language/"
+diff --git a/po/te.po b/po/te.po
+index 8d790e1a3239..cfe5e5510436 100644
+--- a/po/te.po
++++ b/po/te.po
+@@ -15,7 +15,7 @@ msgid ""
+ msgstr ""
+ "Project-Id-Version: PACKAGE VERSION\n"
+ "Report-Msgid-Bugs-To: \n"
+-"POT-Creation-Date: 2019-10-01 13:55-0400\n"
++"POT-Creation-Date: 2020-01-07 14:35-0500\n"
+ "PO-Revision-Date: 2016-01-04 12:44+0000\n"
+ "Last-Translator: Copied by Zanata <copied-by-zanata@zanata.org>\n"
+ "Language-Team: Telugu (http://www.transifex.com/projects/p/firewalld/"
+diff --git a/po/tr.po b/po/tr.po
+index 0c9a1a944308..62a76128a367 100644
+--- a/po/tr.po
++++ b/po/tr.po
+@@ -12,7 +12,7 @@ msgid ""
+ msgstr ""
+ "Project-Id-Version: PACKAGE VERSION\n"
+ "Report-Msgid-Bugs-To: \n"
+-"POT-Creation-Date: 2019-10-01 13:55-0400\n"
++"POT-Creation-Date: 2020-01-07 14:35-0500\n"
+ "PO-Revision-Date: 2016-01-04 12:45+0000\n"
+ "Last-Translator: Copied by Zanata <copied-by-zanata@zanata.org>\n"
+ "Language-Team: Turkish (http://www.transifex.com/projects/p/firewalld/"
+diff --git a/po/uk.po b/po/uk.po
+index 1532cb335b5d..48e68f278705 100644
+--- a/po/uk.po
++++ b/po/uk.po
+@@ -14,7 +14,7 @@ msgid ""
+ msgstr ""
+ "Project-Id-Version: PACKAGE VERSION\n"
+ "Report-Msgid-Bugs-To: \n"
+-"POT-Creation-Date: 2019-10-01 13:55-0400\n"
++"POT-Creation-Date: 2020-01-07 14:35-0500\n"
+ "PO-Revision-Date: 2018-07-29 04:00+0000\n"
+ "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
+ "Language-Team: Ukrainian (http://www.transifex.com/projects/p/firewalld/"
+diff --git a/po/zh_CN.po b/po/zh_CN.po
+index d35f7997d58b..c1acbb64f65b 100644
+--- a/po/zh_CN.po
++++ b/po/zh_CN.po
+@@ -24,7 +24,7 @@ msgid ""
+ msgstr ""
+ "Project-Id-Version: PACKAGE VERSION\n"
+ "Report-Msgid-Bugs-To: \n"
+-"POT-Creation-Date: 2019-10-01 13:55-0400\n"
++"POT-Creation-Date: 2020-01-07 14:35-0500\n"
+ "PO-Revision-Date: 2019-03-10 05:13+0000\n"
+ "Last-Translator: Pany <pany@fedoraproject.org>\n"
+ "Language-Team: Chinese (China) (http://www.transifex.com/projects/p/"
+diff --git a/po/zh_TW.po b/po/zh_TW.po
+index 8dd99c405737..c3873ba063c0 100644
+--- a/po/zh_TW.po
++++ b/po/zh_TW.po
+@@ -21,7 +21,7 @@ msgid ""
+ msgstr ""
+ "Project-Id-Version: PACKAGE VERSION\n"
+ "Report-Msgid-Bugs-To: \n"
+-"POT-Creation-Date: 2019-10-01 13:55-0400\n"
++"POT-Creation-Date: 2020-01-07 14:35-0500\n"
+ "PO-Revision-Date: 2018-11-16 08:29+0000\n"
+ "Last-Translator: Copied by Zanata <copied-by-zanata@zanata.org>\n"
+ "Language-Team: Chinese (Taiwan) (http://www.transifex.com/projects/p/"
+-- 
+2.23.0
+

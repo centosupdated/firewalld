@@ -1,0 +1,45 @@
+From b8a6e4326dd162f32b51f87824a8fcc0f67985d6 Mon Sep 17 00:00:00 2001
+From: Eric Garver <eric@garver.life>
+Date: Tue, 25 Feb 2020 16:12:26 -0500
+Subject: [PATCH 150/154] test: ipset: coverage for ipv6 addresses with
+ brackets
+
+Coverage for rhbz 1779835
+
+(cherry picked from commit ff9cd7a4c6183bca5d75bb53e98fc89eee822643)
+(cherry picked from commit 09247fec566cd36156b52d4747bdd531c72c73fd)
+---
+ src/tests/regression/regression.at  |  1 +
+ src/tests/regression/rhbz1779835.at | 11 +++++++++++
+ 2 files changed, 12 insertions(+)
+ create mode 100644 src/tests/regression/rhbz1779835.at
+
+diff --git a/src/tests/regression/regression.at b/src/tests/regression/regression.at
+index 4532d730fbe7..19d38274dcee 100644
+--- a/src/tests/regression/regression.at
++++ b/src/tests/regression/regression.at
+@@ -25,3 +25,4 @@ m4_include([regression/rhbz1723610.at])
+ m4_include([regression/rhbz1734765.at])
+ m4_include([regression/gh509.at])
+ m4_include([regression/gh567.at])
++m4_include([regression/rhbz1779835.at])
+diff --git a/src/tests/regression/rhbz1779835.at b/src/tests/regression/rhbz1779835.at
+new file mode 100644
+index 000000000000..2662271eb459
+--- /dev/null
++++ b/src/tests/regression/rhbz1779835.at
+@@ -0,0 +1,11 @@
++FWD_START_TEST([ipv6 address with brackets])
++AT_KEYWORDS(rhbz1779835 ipset)
++
++dnl ipset
++FWD_CHECK([-q --permanent --new-ipset=foobar --type=hash:ip --family=inet6])
++FWD_CHECK([[-q --permanent --ipset foobar --add-entry='[1234::4321]']])
++FWD_CHECK([-q --permanent --new-ipset=foobar2 --type=hash:net --family=inet6])
++FWD_CHECK([[-q --permanent --ipset foobar2 --add-entry='[1234::]/64']])
++FWD_RELOAD
++
++FWD_END_TEST
+-- 
+2.25.2
+

@@ -1,7 +1,7 @@
-From d43540044023331f053437c2b95fbef49592fcd6 Mon Sep 17 00:00:00 2001
+From eeb2b58b84e6a61d5c212e78e2cf1a44846d5301 Mon Sep 17 00:00:00 2001
 From: Eric Garver <eric@garver.life>
 Date: Sun, 19 Jan 2020 14:13:36 -0500
-Subject: [PATCH 123/127] feat: AllowZoneDrifting config option
+Subject: [PATCH 139/146] feat: AllowZoneDrifting config option
 
 Older versions of firewalld had undocumented behavior known as "zone
 drifting". This allowed packets to ingress multiple zones - this is a

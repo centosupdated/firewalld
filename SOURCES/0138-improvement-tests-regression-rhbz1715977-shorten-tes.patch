@@ -1,0 +1,27 @@
+From c3b86eaaed368340f9ef6f44e8c5b99eaae16da5 Mon Sep 17 00:00:00 2001
+From: Eric Garver <eric@garver.life>
+Date: Wed, 22 Jan 2020 08:11:48 -0500
+Subject: [PATCH 138/146] improvement: tests/regression/rhbz1715977: shorten
+ test name
+
+Shorten the test name so it fits on 80 columns.
+
+(cherry picked from commit d7920d34359074be68497da666cefd175e00d5f6)
+(cherry picked from commit 52661cad54c50d7c89b8915645528d06b78ce1c1)
+---
+ src/tests/regression/rhbz1715977.at | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/tests/regression/rhbz1715977.at b/src/tests/regression/rhbz1715977.at
+index 0a05b14f9e3e..4d7c36dad3b4 100644
+--- a/src/tests/regression/rhbz1715977.at
++++ b/src/tests/regression/rhbz1715977.at
+@@ -1,4 +1,4 @@
+-FWD_START_TEST([rich rule destination with service destination])
++FWD_START_TEST([rich rule src/dst with service destination])
+ AT_KEYWORDS(rich service rhbz1715977)
+ 
+ FWD_CHECK([-q --permanent --zone=internal --add-interface=foobar0])
+-- 
+2.23.0
+

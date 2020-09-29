@@ -1,0 +1,66 @@
+From 17b25420925208cac04b548820373c34b45fe92b Mon Sep 17 00:00:00 2001
+From: Eric Garver <eric@garver.life>
+Date: Wed, 10 Jun 2020 09:00:41 -0400
+Subject: [PATCH 155/156] feat(service): add RH-Satellite-6-Capsule
+
+Fixes: rhbz 1839781
+(cherry picked from commit cb20bcfe47ab6b5d8288094920bec91cb15298be)
+(cherry picked from commit bb86898f2e79e17bc2cecf0419c249001387838d)
+---
+ config/Makefile.am                         |  1 +
+ config/services/RH-Satellite-6-capsule.xml | 18 ++++++++++++++++++
+ po/POTFILES.in                             |  1 +
+ 3 files changed, 20 insertions(+)
+ create mode 100644 config/services/RH-Satellite-6-capsule.xml
+
+diff --git a/config/Makefile.am b/config/Makefile.am
+index d16f87c9c092..81bbdd924d62 100644
+--- a/config/Makefile.am
++++ b/config/Makefile.am
+@@ -219,6 +219,7 @@ CONFIG_FILES = \
+ 	services/radius.xml \
+ 	services/redis.xml \
+ 	services/RH-Satellite-6.xml \
++	services/RH-Satellite-6-capsule.xml \
+ 	services/rpc-bind.xml \
+ 	services/rsh.xml \
+ 	services/rsyncd.xml \
+diff --git a/config/services/RH-Satellite-6-capsule.xml b/config/services/RH-Satellite-6-capsule.xml
+new file mode 100644
+index 000000000000..f9a6dedda177
+--- /dev/null
++++ b/config/services/RH-Satellite-6-capsule.xml
+@@ -0,0 +1,18 @@
++<?xml version="1.0" encoding="utf-8"?>
++<service>
++  <short>Red Hat Satellite 6 Capsule</short>
++  <description>Red Hat Satellite 6 is a systems management server that can be used to configure new systems, subscribe to updates, and maintain installations in distributed environments.</description>
++  <port protocol="tcp" port="53"/>
++  <port protocol="udp" port="53"/>
++  <port protocol="udp" port="67-69"/>
++  <port protocol="tcp" port="80"/>
++  <port protocol="tcp" port="443"/>
++  <port protocol="tcp" port="5000"/>
++  <port protocol="tcp" port="5646-5647"/>
++  <port protocol="tcp" port="5671"/>
++  <port protocol="tcp" port="8000"/>
++  <port protocol="tcp" port="8080"/>
++  <port protocol="tcp" port="8140"/>
++  <port protocol="tcp" port="9090"/>
++  <port protocol="tcp" port="8443"/>
++</service>
+diff --git a/po/POTFILES.in b/po/POTFILES.in
+index dd7aa7d82e3a..38f1898b943e 100644
+--- a/po/POTFILES.in
++++ b/po/POTFILES.in
+@@ -152,6 +152,7 @@ config/services/quassel.xml
+ config/services/radius.xml
+ config/services/redis.xml
+ config/services/RH-Satellite-6.xml
++config/services/RH-Satellite-6-capsule.xml
+ config/services/rpc-bind.xml
+ config/services/rsh.xml
+ config/services/rsyncd.xml
+-- 
+2.25.2
+
