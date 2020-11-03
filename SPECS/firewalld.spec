@@ -1,50 +1,57 @@
 Summary: A firewall daemon with D-Bus interface providing a dynamic firewall
 Name: firewalld
-Version: 0.8.0
-Release: 4%{?dist}
+Version: 0.8.2
+Release: 2%{?dist}
 URL:     http://www.firewalld.org
 License: GPLv2+
 Source0: https://github.com/firewalld/firewalld/releases/download/v%{version}/firewalld-%{version}.tar.gz
-Patch1: RHEL-only-0001-Add-cockpit-by-default-to-some-zones.patch
-Patch2: 0002-fix-CLI-service-also-output-helpers-for-service-info.patch
-Patch3: 0003-fix-reload-let-NM-interface-assignments-override-per.patch
-Patch4: 0004-fix-dbus-firewall.conf-fix-check-for-AutomaticHelper.patch
-Patch5: 0005-fix-test-CHECK_NAT_COEXISTENCE-only-check-for-kernel.patch
-Patch6: 0006-fix-test-direct-passthrough-no-need-to-check-for-dum.patch
-Patch7: 0007-fix-test-functions-FWD_END_TEST-improve-grep-for-err.patch
-Patch8: 0008-test-build-add-support-for-running-in-containers.patch
-Patch9: 0009-test-check-container-add-support-for-debian-sid.patch
-Patch10: 0010-test-check-container-add-support-for-fedora-rawhide.patch
-Patch11: 0011-fix-test-leave-cleanup-for-tests-cases.patch
-Patch12: 0012-test-functions-new-macros-for-starting-stopping-Netw.patch
-Patch13: 0013-test-functions-add-macro-NMCLI_CHECK.patch
-Patch14: 0014-test-build-support-integration-tests.patch
-Patch15: 0015-test-integration-NM-zone-overrides-interface-on-relo.patch
-Patch16: 0016-test-check-container-also-run-check-integration.patch
-Patch17: 0017-doc-README-add-note-about-integration-tests.patch
-Patch18: 0018-chore-update-translations.patch
-Patch19: 0019-doc-README-add-note-about-language-translations.patch
-Patch20: 0020-fix-rich-source-dest-only-matching-with-mark-action.patch
-Patch21: 0021-test-coverage-for-gh-567.patch
-Patch22: 0022-improvement-test-move-regression.at-inside-directory.patch
-Patch23: 0023-improvement-test-move-features.at-inside-directory.patch
-Patch24: 0024-improvement-test-move-python.at-inside-directory.patch
-Patch25: 0025-improvement-test-move-dbus.at-inside-directory.patch
-Patch26: 0026-improvement-test-move-firewall-cmd.at-and-firewall-o.patch
-Patch27: 0027-test-enhance-test-for-rhbz1729097.patch
-Patch28: 0028-fix-test-functions-FWD_END_TEST-grep-for-errors-warn.patch
-Patch29: 0029-improvement-tests-regression-rhbz1715977-shorten-tes.patch
-Patch30: 0030-feat-AllowZoneDrifting-config-option.patch
-Patch31: 0031-feat-nftables-support-AllowZoneDrifting-yes.patch
-Patch32: 0032-feat-ipXtables-support-AllowZoneDrifting-yes.patch
-Patch33: 0033-test-verify-AllowZoneDrifting-yes.patch
-Patch34: 0034-chore-test-retab-some-test-cases.patch
-Patch35: 0035-improvement-translations-build-target-to-merge-from-.patch
-Patch36: 0036-chore-translation-merge-from-master.patch
-Patch37: 0037-improvement-check-container-use-docker-build.patch
-Patch38: 0038-fix-firewall-offline-cmd-Don-t-print-warning-about-A.patch
-Patch39: 0039-RHEL-only-default-to-AllowZoneDrifting-yes.patch
-Patch40: 0040-doc-direct-add-CAVEATS-section.patch
+Patch1: 0001-RHEL-only-Add-cockpit-by-default-to-some-zones.patch
+Patch2: 0002-RHEL-only-default-to-AllowZoneDrifting-yes.patch
+Patch3: 0003-fix-nftables-ipset-port-ranges-for-non-default-proto.patch
+Patch4: 0004-test-ipset-verify-port-ranges-for-non-default-protoc.patch
+Patch5: 0005-test-log-verify-logging-still-works-after-truncate.patch
+Patch6: 0006-fix-test-regression-gh599-fix-if-not-using-debug-out.patch
+Patch7: 0007-test-dbus-zone-verify-permanent-config-API-signature.patch
+Patch8: 0008-test-dbus-zone-verify-runtime-config-API-signatures.patch
+Patch9: 0009-fix-test-regression-gh599-use-expr-to-be-more-portab.patch
+Patch10: 0010-fix-systemd-Conflict-with-nftables.service.patch
+Patch11: 0011-test-dbus-zone-verify-permanent-config-APIs.patch
+Patch12: 0012-test-dbus-zone-verify-runtime-config-APIs.patch
+Patch13: 0013-fix-direct-rule-in-a-zone-chain.patch
+Patch14: 0014-test-direct-rule-in-a-zone-chain.patch
+Patch15: 0015-fix-client-addService-needs-to-reduce-tuple-size.patch
+Patch16: 0016-test-dbus-zone-fix-false-failure-due-to-list-order.patch
+Patch17: 0017-test-dbus-zone-fix-zone-runtime-functional-test-titl.patch
+Patch18: 0018-fix-doc-dbus-signatures-for-zone-tuple-based-APIs.patch
+Patch19: 0019-fix-config-bool-values-in-dict-based-import-export.patch
+Patch20: 0020-fix-dbus-service-don-t-cleanup-config-for-old-set-AP.patch
+Patch21: 0021-test-gh509-only-run-test-for-nftables-backend.patch
+Patch22: 0022-test-ipv6-skip-square-bracket-address-tests-if-ipv6-.patch
+Patch23: 0023-fix-ipset-flush-the-set-if-IndividiualCalls-yes.patch
+Patch24: 0024-test-dbus-better-way-to-check-IPv6_rpfilter-expected.patch
+Patch25: 0025-test-functions-add-macro-IF_HOST_SUPPORTS_NFT_RULE_I.patch
+Patch26: 0026-test-functions-use-IndividualCalls-if-host-doesn-t-s.patch
+Patch27: 0027-test-check-container-add-support-for-centos8-stream.patch
+Patch28: 0028-fix-firewall-offline-cmd-remove-instances-of-P-in-he.patch
+Patch29: 0029-fix-rich-source-mac-with-nftables-backend.patch
+Patch30: 0030-test-rich-source-mac-with-nftables-backend.patch
+Patch31: 0031-docs-README-add-libxslt-for-doc-generation.patch
+Patch32: 0032-docs-replace-occurrences-of-the-term-blacklist-with-.patch
+Patch33: 0033-fix-update-dynamic-DCE-RPC-ports-in-freeipa-trust-se.patch
+Patch34: 0034-fix-core-rich-Catch-ValueError-on-non-numeric-priori.patch
+Patch35: 0035-fix-cli-add-zone-is-an-invalid-option-with-direct.patch
+Patch36: 0036-test-rhbz1483921-better-test-name.patch
+Patch37: 0037-fix-cli-add-ipset-type-hash-mac-is-incompatible-with.patch
+Patch38: 0038-fix-cli-unify-indentation-for-forward-ports-and-rich.patch
+Patch39: 0039-improvement-service-IPsec-Update-description-and-add.patch
+Patch40: 0040-fix-rich-nftables-log-level-warning.patch
+Patch41: 0041-fix-rich-icmptypes-with-one-family.patch
+Patch42: 0042-test-rich-icmptypes-with-one-family.patch
+Patch43: 0043-fix-LastUpdatedOrderedDict-__getitem__-fetch-from-li.patch
+Patch44: 0044-test-regression-rhbz1483921-correctly-use-macros.patch
+Patch45: 0045-test-regression-rhbz1541077-correctly-use-macros.patch
+Patch46: 0046-fix-rich-use-correct-error-code-for-invalid-priority.patch
+Patch47: 0047-test-dbus-zone-add-nm-shared-to-expected-output-if-i.patch
 
 BuildArch: noarch
 BuildRequires: autoconf
@@ -188,6 +195,7 @@ desktop-file-install --delete-original \
 %{_mandir}/man1/firewalld*.1*
 %{_mandir}/man5/firewall*.5*
 %{_sysconfdir}/modprobe.d/firewalld-sysctls.conf
+%{_sysconfdir}/logrotate.d/firewalld
 
 %files -n python3-firewall
 %attr(0755,root,root) %dir %{python3_sitelib}/firewall
@@ -242,6 +250,18 @@ desktop-file-install --delete-original \
 %{_mandir}/man1/firewall-config*.1*
 
 %changelog
+* Tue Aug 04 2020 Eric Garver <egarver@redhat.com> - 0.8.2-2
+- fix(cli): add ipset type hash:mac is incompatible with the family parameter
+- fix(cli): add --zone is an invalid option with --direct
+- fix: update dynamic DCE RPC ports in freeipa-trust service
+- fix: core: rich: Catch ValueError on non-numeric priority values
+- fix(rich): icmptypes with one family
+- fix(direct): rule in a zone chain
+- plus additional upstream stable fixes
+
+* Mon Apr 06 2020 Eric Garver <egarver@redhat.com> - 0.8.2-1
+- rebase to v0.8.2
+
 * Thu Feb 27 2020 Eric Garver <egarver@redhat.com> - 0.8.0-4
 - doc: direct: add CAVEATS section
 
