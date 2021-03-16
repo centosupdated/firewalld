@@ -1,0 +1,29 @@
+From f29791c69afc760c2356c9d72d4c1d7333e7b814 Mon Sep 17 00:00:00 2001
+From: Eric Garver <eric@garver.life>
+Date: Wed, 3 Feb 2021 17:02:42 -0500
+Subject: [PATCH 06/22] test(nftables): fix normalization of reject statement
+ output for icmpv6
+
+Fixes: 00835e746cf4 ("test(nftables): normalize reject statement output")
+(cherry picked from commit 3a3b4676ccb7b40cf304b773456dec2662783425)
+(cherry picked from commit 3bfef89745cfb2c4d90d721c377a409de9c60611)
+---
+ src/tests/functions.at | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/tests/functions.at b/src/tests/functions.at
+index 4c8a4603f287..562bc6105a8f 100644
+--- a/src/tests/functions.at
++++ b/src/tests/functions.at
+@@ -419,7 +419,7 @@ m4_define([NFT_LIST_RULES_NORMALIZE], [dnl
+         -e '/type.*hook.*priority.*policy.*/d'dnl
+         dnl tranform ct state { established,related } to ct state established,related
+         -e '/ct \(state\|status\)/{s/\(ct \(state\|status\)\) {/\1/g; s/ }//; s/\(@<:@a-z@:>@*\), /\1,/g;}' dnl
+-        -e 's/reject with icmp[[x6]]\? type port-unreachable/reject/' dnl
++        -e 's/reject with icmp\(x\|v6\)\? type port-unreachable/reject/' dnl
+ ])
+ 
+ m4_define([NFT_LIST_RULES_ALWAYS], [
+-- 
+2.27.0
+
