@@ -1,0 +1,54 @@
+From 7edc99c9aca9c1416a05c117ab65598dc3095c35 Mon Sep 17 00:00:00 2001
+From: Kenneth D'souza <kdsouza@redhat.com>
+Date: Tue, 16 Jun 2020 01:14:52 +0530
+Subject: [PATCH 64/64] feat(service): Add rpc-rquotad.service
+
+Signed-off-by: Kenneth D'souza <kdsouza@redhat.com>
+(cherry picked from commit 35e58d6fca6fbf44c34629dc058f3f1f727e7783)
+---
+ config/Makefile.am          | 1 +
+ config/services/rquotad.xml | 7 +++++++
+ po/POTFILES.in              | 1 +
+ 3 files changed, 9 insertions(+)
+ create mode 100644 config/services/rquotad.xml
+
+diff --git a/config/Makefile.am b/config/Makefile.am
+index 5f44678841f3..178c2358b117 100644
+--- a/config/Makefile.am
++++ b/config/Makefile.am
+@@ -233,6 +233,7 @@ CONFIG_FILES = \
+ 	services/redis.xml \
+ 	services/RH-Satellite-6.xml \
+ 	services/rpc-bind.xml \
++	services/rquotad.xml \
+ 	services/rsh.xml \
+ 	services/rsyncd.xml \
+ 	services/rtsp.xml \
+diff --git a/config/services/rquotad.xml b/config/services/rquotad.xml
+new file mode 100644
+index 000000000000..adcd233ebd4d
+--- /dev/null
++++ b/config/services/rquotad.xml
+@@ -0,0 +1,7 @@
++<?xml version="1.0" encoding="utf-8"?>
++<service>
++  <short>rquotad</short>
++  <description>Remote Quota Server Daemon</description>
++  <port protocol="tcp" port="875"/>
++  <port protocol="udp" port="875"/>
++</service>
+diff --git a/po/POTFILES.in b/po/POTFILES.in
+index 92323b03fc17..8552b8eca4ab 100644
+--- a/po/POTFILES.in
++++ b/po/POTFILES.in
+@@ -166,6 +166,7 @@ config/services/redis-sentinel.xml
+ config/services/redis.xml
+ config/services/RH-Satellite-6.xml
+ config/services/rpc-bind.xml
++config/services/rquotad.xml
+ config/services/rsh.xml
+ config/services/rsyncd.xml
+ config/services/rtsp.xml
+-- 
+2.28.0
+
