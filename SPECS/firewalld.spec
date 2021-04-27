@@ -8,7 +8,7 @@
 Summary: A firewall daemon with D-Bus interface providing a dynamic firewall
 Name: firewalld
 Version: 0.6.3
-Release: 12%{?dist}
+Release: 13%{?dist}
 URL:     http://www.firewalld.org
 License: GPLv2+
 Source0: https://github.com/firewalld/firewalld/archive/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
@@ -169,6 +169,7 @@ Patch155: 0155-feat-service-add-RH-Satellite-6-Capsule.patch
 Patch156: 0156-test-service-coverage-for-RH-Satellite-6.patch
 Patch157: 0157-fix-policy-cache-rule_str-for-rich-rules.patch
 Patch158: 0158-test-zone-rich-rule-parsing-bottleneck.patch
+Patch159: 0159-doc-clarify-set-target-values-default-vs-reject.patch
 
 BuildArch: noarch
 BuildRequires: desktop-file-utils
@@ -470,6 +471,9 @@ fi
 %{_mandir}/man1/firewall-config*.1*
 
 %changelog
+* Thu Apr 15 2021 Eric Garver <egarver@redhat.com> - 0.6.3-13
+- doc: clarify --set-target values "default" vs "reject"
+
 * Tue Sep 08 2020 Eric Garver <egarver@redhat.com> - 0.6.3-12
 - fix(zone): cache rule_str for rich rules
 
