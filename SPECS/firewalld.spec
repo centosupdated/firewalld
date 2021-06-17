@@ -1,7 +1,7 @@
 Summary: A firewall daemon with D-Bus interface providing a dynamic firewall
 Name: firewalld
 Version: 0.9.3
-Release: 1%{?dist}
+Release: 5%{?dist}
 URL:     http://www.firewalld.org
 License: GPLv2+
 Source0: https://github.com/firewalld/firewalld/releases/download/v%{version}/firewalld-%{version}.tar.gz
@@ -27,6 +27,14 @@ Patch19: 0019-fix-fw-when-checking-tables-make-sure-to-check-the-a.patch
 Patch20: 0020-fix-ipset-nftables-use-interval-flag-for-ip-types.patch
 Patch21: 0021-test-ipset-verify-ipset-netmask-allowed-for-hash-ip.patch
 Patch22: 0022-test-offline-always-allow-ipset-tests.patch
+Patch23: 0023-fix-direct-rule-order-with-multiple-address-with-s-d.patch
+Patch24: 0024-test-direct-verify-rule-order-with-multiple-address-.patch
+Patch25: 0025-fix-ipset-fix-hash-net-net-functionality.patch
+Patch26: 0026-test-ipset-add-test-to-verify-hash-net-net.patch
+Patch27: 0027-fix-nm-reload-only-consider-NM-connections-with-a-re.patch
+Patch28: 0028-test-nm-reload-only-consider-NM-connections-with-a-r.patch
+Patch29: 0029-docs-conf-note-that-IPv6_rpfilter-has-a-performance-.patch
+Patch30: 0030-improvement-conf-note-that-IPv6_rpfilter-has-a-perfo.patch
 
 BuildArch: noarch
 BuildRequires: autoconf
@@ -228,6 +236,18 @@ desktop-file-install --delete-original \
 %{_mandir}/man1/firewall-config*.1*
 
 %changelog
+* Wed May 19 2021 Eric Garver <egarver@redhat.com> - 0.9.3-5
+- docs(conf): note that IPv6_rpfilter has a performance penalty
+
+* Wed May 19 2021 Eric Garver <egarver@redhat.com> - 0.9.3-4
+- fix(nm): reload: only consider NM connections with a real interface
+
+* Wed May 19 2021 Eric Garver <egarver@redhat.com> - 0.9.3-3
+- fix(ipset): fix hash:net,net functionality
+
+* Wed May 19 2021 Eric Garver <egarver@redhat.com> - 0.9.3-2
+- fix(direct): rule order with multiple address with -s/-d
+
 * Thu Feb 25 2021 Eric Garver <egarver@redhat.com> - 0.9.3-1
 - rebase to v0.9.3
 - fixes from upstream branch stable-0.9
