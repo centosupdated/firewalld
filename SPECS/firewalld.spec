@@ -1,7 +1,7 @@
 Summary: A firewall daemon with D-Bus interface providing a dynamic firewall
 Name: firewalld
 Version: 0.8.2
-Release: 6%{?dist}
+Release: 7%{?dist}
 URL:     http://www.firewalld.org
 License: GPLv2+
 Source0: https://github.com/firewalld/firewalld/releases/download/v%{version}/firewalld-%{version}.tar.gz
@@ -73,6 +73,8 @@ Patch65: 0065-fix-rich-non-printable-characters-removed-from-rich-.patch
 Patch66: 0066-fix-rich-limit-table-to-strip-non-printables-to-C0-a.patch
 Patch67: 0067-fix-zone-add-source-with-mac-address.patch
 Patch68: v1.0.0-0068-feat-service-add-galera-service.patch
+Patch69: 0069-fix-nm-reload-only-consider-NM-connections-with-a-re.patch
+Patch70: 0070-test-nm-reload-only-consider-NM-connections-with-a-r.patch
 
 BuildArch: noarch
 BuildRequires: autoconf
@@ -271,6 +273,9 @@ desktop-file-install --delete-original \
 %{_mandir}/man1/firewall-config*.1*
 
 %changelog
+* Tue Jun 01 2021 Eric Garver <egarver@redhat.com> - 0.8.2-7
+- fix(nm): reload: only consider NM connections with a real interface
+
 * Fri Jan 29 2021 Eric Garver <egarver@redhat.com> - 0.8.2-6
 - feat(service): add galera service
 
