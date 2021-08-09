@@ -1,7 +1,7 @@
 Summary: A firewall daemon with D-Bus interface providing a dynamic firewall
 Name: firewalld
 Version: 0.9.3
-Release: 5%{?dist}
+Release: 7%{?dist}
 URL:     http://www.firewalld.org
 License: GPLv2+
 Source0: https://github.com/firewalld/firewalld/releases/download/v%{version}/firewalld-%{version}.tar.gz
@@ -35,6 +35,12 @@ Patch27: 0027-fix-nm-reload-only-consider-NM-connections-with-a-re.patch
 Patch28: 0028-test-nm-reload-only-consider-NM-connections-with-a-r.patch
 Patch29: 0029-docs-conf-note-that-IPv6_rpfilter-has-a-performance-.patch
 Patch30: 0030-improvement-conf-note-that-IPv6_rpfilter-has-a-perfo.patch
+Patch31: 0031-test-functions-FWD_GREP_LOG-allow-checking-error-cod.patch
+Patch32: 0032-test-functions-improve-checking-firewalld.log-for-er.patch
+Patch33: 0033-fix-policy-warn-instead-of-error-for-overlapping-por.patch
+Patch34: 0034-test-zone-verify-overlapping-ports-don-t-halt-zone-l.patch
+Patch35: v1.0.0-0035-fix-ipset-normalize-entries-in-CIDR-notation.patch
+Patch36: v1.0.0-0036-fix-ipset-disallow-overlapping-entries.patch
 
 BuildArch: noarch
 BuildRequires: autoconf
@@ -236,6 +242,12 @@ desktop-file-install --delete-original \
 %{_mandir}/man1/firewall-config*.1*
 
 %changelog
+* Tue Jul 13 2021 Eric Garver <egarver@redhat.com> - 0.9.3-7
+- fix(ipset): disallow overlapping entries
+
+* Tue Jul 13 2021 Eric Garver <egarver@redhat.com> - 0.9.3-6
+- fix(policy): warn instead of error for overlapping ports
+
 * Wed May 19 2021 Eric Garver <egarver@redhat.com> - 0.9.3-5
 - docs(conf): note that IPv6_rpfilter has a performance penalty
 
