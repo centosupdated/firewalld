@@ -1,0 +1,34 @@
+From be0b7cac7e80d51cc976085f9575b0feb3f1fbe7 Mon Sep 17 00:00:00 2001
+From: Eric Garver <eric@garver.life>
+Date: Fri, 19 Feb 2021 10:27:18 -0500
+Subject: [PATCH 22/22] test(offline): always allow ipset tests
+
+(cherry picked from commit 50c713a8b82be5a3499a15f825cdceb373fe3698)
+(cherry picked from commit f17e1937597455257a29ae848ea51c5e089c1077)
+---
+ src/tests/functions.at | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/src/tests/functions.at b/src/tests/functions.at
+index 8632f49e442f..54afcf14585a 100644
+--- a/src/tests/functions.at
++++ b/src/tests/functions.at
+@@ -519,6 +519,7 @@ m4_define([DBUS_SET], [
+ ])
+ 
+ m4_define([CHECK_IPSET], [
++    m4_ifdef([TESTING_FIREWALL_OFFLINE_CMD], [], [
+     m4_if(nftables, FIREWALL_BACKEND, [
+         dnl If our nft binary has buggy flush set, then skip the test
+         NS_CHECK([nft add table inet firewalld_check_ipset])
+@@ -537,6 +538,7 @@ m4_define([CHECK_IPSET], [
+ 
+         NS_CHECK([nft delete table inet firewalld_check_ipset])
+     ])
++    ])
+ ])
+ 
+ m4_define([CHECK_IPSET_HASH_MAC], [
+-- 
+2.27.0
+
