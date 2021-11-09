@@ -1,20 +1,15 @@
-From 42c3c63410d53f1f1eef8a756202231a7872aafa Mon Sep 17 00:00:00 2001
+From bccc66877af7baa95e70c4314e3016ac78c4bbc7 Mon Sep 17 00:00:00 2001
 From: Eric Garver <eric@garver.life>
 Date: Tue, 4 Feb 2020 09:12:17 -0500
-Subject: [PATCH 2/6] RHEL only: default to AllowZoneDrifting=yes
+Subject: [PATCH 02/22] RHEL only: default to AllowZoneDrifting=yes
 
 ---
- config/firewalld.conf               | 4 ++--
- doc/xml/firewalld.conf.xml          | 2 +-
- doc/xml/firewalld.dbus.xml          | 2 +-
- src/firewall/config/__init__.py.in  | 2 +-
- src/tests/cli/firewall-cmd.at       | 8 ++++++++
- src/tests/dbus/firewalld.conf.at    | 4 ++--
- src/tests/features/rfc3964_ipv4.at  | 4 ++++
- src/tests/functions.at              | 1 +
- src/tests/regression/rhbz1514043.at | 4 ++++
- src/tests/regression/rhbz1715977.at | 9 +++++++++
- 10 files changed, 33 insertions(+), 7 deletions(-)
+ config/firewalld.conf              | 4 ++--
+ doc/xml/firewalld.conf.xml         | 2 +-
+ doc/xml/firewalld.dbus.xml         | 2 +-
+ src/firewall/config/__init__.py.in | 2 +-
+ src/tests/functions.at             | 5 +++++
+ 5 files changed, 10 insertions(+), 5 deletions(-)
 
 diff --git a/config/firewalld.conf b/config/firewalld.conf
 index 532f0452212e..f791b2358ab8 100644
@@ -42,10 +37,10 @@ index fcfbfd2b68c1..c21ef87813bc 100644
              </listitem>
          </varlistentry>
 diff --git a/doc/xml/firewalld.dbus.xml b/doc/xml/firewalld.dbus.xml
-index 5d77af976443..77ad77c01675 100644
+index b75067e12c51..d68c775ee5bf 100644
 --- a/doc/xml/firewalld.dbus.xml
 +++ b/doc/xml/firewalld.dbus.xml
-@@ -2591,7 +2591,7 @@
+@@ -2787,7 +2787,7 @@
                  to interface based zones (including the default zone). Packets
                  never drift from interface based zones to other interfaces
                  based zones (including the default zone).
@@ -55,181 +50,31 @@ index 5d77af976443..77ad77c01675 100644
            </varlistentry>
            <varlistentry id="FirewallD1.config.Properties.AutomaticHelpers">
 diff --git a/src/firewall/config/__init__.py.in b/src/firewall/config/__init__.py.in
-index 481eb8de758d..645c76b66c8d 100644
+index e875e849dec1..0dec7913f694 100644
 --- a/src/firewall/config/__init__.py.in
 +++ b/src/firewall/config/__init__.py.in
-@@ -130,4 +130,4 @@ FALLBACK_AUTOMATIC_HELPERS = "no"
+@@ -133,4 +133,4 @@ FALLBACK_AUTOMATIC_HELPERS = "no"
  FALLBACK_FIREWALL_BACKEND = "nftables"
  FALLBACK_FLUSH_ALL_ON_RELOAD = True
  FALLBACK_RFC3964_IPV4 = True
 -FALLBACK_ALLOW_ZONE_DRIFTING = False
 +FALLBACK_ALLOW_ZONE_DRIFTING = True
-diff --git a/src/tests/cli/firewall-cmd.at b/src/tests/cli/firewall-cmd.at
-index 74f480f8730f..c47c14ea1fc2 100644
---- a/src/tests/cli/firewall-cmd.at
-+++ b/src/tests/cli/firewall-cmd.at
-@@ -696,6 +696,10 @@ FWD_START_TEST([ipset])
-     CHECK_IPSET
-     CHECK_IPSET_HASH_MAC
- 
-+    dnl Expected test results assume this is set to "no"
-+    AT_CHECK([sed -i 's/^AllowZoneDrifting.*/AllowZoneDrifting=no/' ./firewalld.conf])
-+    FWD_RELOAD
-+
-     FWD_CHECK([--permanent --new-ipset=foobar --type=hash:ip], 0, ignore)
-     FWD_CHECK([--reload], 0, ignore)
-     FWD_CHECK([--ipset=foobar --get-entries], 0, [
-@@ -1197,6 +1201,10 @@ FWD_START_TEST([rich rules priority])
- 
-     CHECK_LOG_AUDIT
- 
-+    dnl Expected test results assume this is set to "no"
-+    AT_CHECK([sed -i 's/^AllowZoneDrifting.*/AllowZoneDrifting=no/' ./firewalld.conf])
-+    FWD_RELOAD
-+
-     dnl Verify generic layout of zone
-     NFT_LIST_RULES([inet], [filter_IN_public], 0, [dnl
-         table inet firewalld {
-diff --git a/src/tests/dbus/firewalld.conf.at b/src/tests/dbus/firewalld.conf.at
-index 35aead759a9c..4eefa3286f9f 100644
---- a/src/tests/dbus/firewalld.conf.at
-+++ b/src/tests/dbus/firewalld.conf.at
-@@ -4,7 +4,7 @@ AT_KEYWORDS(dbus)
- dnl Verify defaults over dbus. Should be inline with default firewalld.conf.
- IF_HOST_SUPPORTS_NFT_FIB([
- DBUS_GETALL([config], [config], 0, [dnl
--string "AllowZoneDrifting" : variant string "no"
-+string "AllowZoneDrifting" : variant string "yes"
- string "AutomaticHelpers" : variant string "no"
- string "CleanupOnExit" : variant string "no"
- string "DefaultZone" : variant string "public"
-@@ -18,7 +18,7 @@ string "MinimalMark" : variant int32 100
- string "RFC3964_IPv4" : variant string "yes"
- ])], [
- DBUS_GETALL([config], [config], 0, [dnl
--string "AllowZoneDrifting" : variant string "no"
-+string "AllowZoneDrifting" : variant string "yes"
- string "AutomaticHelpers" : variant string "no"
- string "CleanupOnExit" : variant string "no"
- string "DefaultZone" : variant string "public"
-diff --git a/src/tests/features/rfc3964_ipv4.at b/src/tests/features/rfc3964_ipv4.at
-index 54f5f756270b..15fef52612cc 100644
---- a/src/tests/features/rfc3964_ipv4.at
-+++ b/src/tests/features/rfc3964_ipv4.at
-@@ -1,6 +1,10 @@
- FWD_START_TEST([RFC3964_IPv4])
- AT_KEYWORDS(rfc3964_ipv4)
- 
-+dnl Expected test results assume this is set to "no"
-+AT_CHECK([sed -i 's/^AllowZoneDrifting.*/AllowZoneDrifting=no/' ./firewalld.conf])
-+FWD_RELOAD
-+
- AT_CHECK([sed -i 's/^LogDenied.*/LogDenied=all/' ./firewalld.conf])
- AT_CHECK([sed -i 's/^RFC3964_IPv4.*/RFC3964_IPv4=yes/' ./firewalld.conf])
- FWD_RELOAD
 diff --git a/src/tests/functions.at b/src/tests/functions.at
-index 5b3ed3ee4a5a..8f5ceba4d3f2 100644
+index 6b1263b178dc..7ac28d514233 100644
 --- a/src/tests/functions.at
 +++ b/src/tests/functions.at
-@@ -230,6 +230,7 @@ m4_define([FWD_END_TEST], [
-         IF_HOST_SUPPORTS_IP6TABLES([], [
-             sed -i "/WARNING: ip6tables not usable, disabling IPv6 firewall/d" ./firewalld.log
-         ])
-+        sed -i "/WARNING: AllowZoneDrifting is enabled./d" ./firewalld.log
-         if test x"$1" != x"ignore"; then
-             if test -n "$1"; then
-                 sed -i $1 ./firewalld.log
-diff --git a/src/tests/regression/rhbz1514043.at b/src/tests/regression/rhbz1514043.at
-index 241cf547f7f3..8e4846a078b8 100644
---- a/src/tests/regression/rhbz1514043.at
-+++ b/src/tests/regression/rhbz1514043.at
-@@ -1,6 +1,10 @@
- FWD_START_TEST([--set-log-denied does not zero config])
- AT_KEYWORDS(log_denied rhbz1514043)
+@@ -123,6 +123,11 @@ m4_define([FWD_START_TEST], [
+         dnl set the appropriate backend
+         AT_CHECK([sed -i 's/^FirewallBackend.*/FirewallBackend=FIREWALL_BACKEND/' ./firewalld.conf])
  
-+dnl Expected test results assume this is set to "no"
-+AT_CHECK([sed -i 's/^AllowZoneDrifting.*/AllowZoneDrifting=no/' ./firewalld.conf])
-+FWD_RELOAD
++        dnl Expected test results assume this is set to "no", but downstream
++        dnl RHEL overrides it to "yes". Override it back to "no" so we don't
++        dnl have to fix up all the tests when bringing them from upstream.
++        AT_CHECK([sed -i 's/^AllowZoneDrifting.*/AllowZoneDrifting=no/' ./firewalld.conf])
 +
- FWD_CHECK([-q --set-log-denied=all])
- FWD_CHECK([-q --permanent --zone=public --add-service=samba])
- FWD_RELOAD
-diff --git a/src/tests/regression/rhbz1715977.at b/src/tests/regression/rhbz1715977.at
-index d548de72b90c..b9886e1a0a2b 100644
---- a/src/tests/regression/rhbz1715977.at
-+++ b/src/tests/regression/rhbz1715977.at
-@@ -14,6 +14,7 @@ NFT_LIST_RULES([inet], [filter_IN_internal_allow], 0, [dnl
-             udp dport 137 ct state new,untracked accept
-             udp dport 138 ct state new,untracked accept
-             ip6 daddr fe80::/64 udp dport 546 ct state new,untracked accept
-+            tcp dport 9090 ct state new,untracked accept
-             ip daddr 192.168.122.235 tcp dport 22 ct state new,untracked accept
-         }
-     }
-@@ -23,6 +24,7 @@ IPTABLES_LIST_RULES([filter], [IN_internal_allow], 0, [dnl
-     ACCEPT udp -- 0.0.0.0/0 224.0.0.251 udp dpt:5353 ctstate NEW,UNTRACKED
-     ACCEPT udp -- 0.0.0.0/0 0.0.0.0/0 udp dpt:137 ctstate NEW,UNTRACKED
-     ACCEPT udp -- 0.0.0.0/0 0.0.0.0/0 udp dpt:138 ctstate NEW,UNTRACKED
-+    ACCEPT tcp -- 0.0.0.0/0 0.0.0.0/0 tcp dpt:9090 ctstate NEW,UNTRACKED
-     ACCEPT tcp -- 0.0.0.0/0 192.168.122.235 tcp dpt:22 ctstate NEW,UNTRACKED
- ])
- IP6TABLES_LIST_RULES([filter], [IN_internal_allow], 0, [dnl
-@@ -31,6 +33,7 @@ IP6TABLES_LIST_RULES([filter], [IN_internal_allow], 0, [dnl
-     ACCEPT udp ::/0 ::/0 udp dpt:137 ctstate NEW,UNTRACKED
-     ACCEPT udp ::/0 ::/0 udp dpt:138 ctstate NEW,UNTRACKED
-     ACCEPT udp ::/0 fe80::/64 udp dpt:546 ctstate NEW,UNTRACKED
-+    ACCEPT tcp ::/0 ::/0 tcp dpt:9090 ctstate NEW,UNTRACKED
- ])
- 
- FWD_CHECK([-q --zone=internal --add-rich-rule='rule family=ipv4 destination address="192.168.111.222/32" source address="10.10.10.0/24" service name="ssh" accept'])
-@@ -44,6 +47,7 @@ NFT_LIST_RULES([inet], [filter_IN_internal_allow], 0, [dnl
-             udp dport 137 ct state new,untracked accept
-             udp dport 138 ct state new,untracked accept
-             ip6 daddr fe80::/64 udp dport 546 ct state new,untracked accept
-+            tcp dport 9090 ct state new,untracked accept
-             ip daddr 192.168.122.235 tcp dport 22 ct state new,untracked accept
-             ip daddr 192.168.111.222 ip saddr 10.10.10.0/24 tcp dport 22 ct state new,untracked accept
-         }
-@@ -54,6 +58,7 @@ IPTABLES_LIST_RULES([filter], [IN_internal_allow], 0, [dnl
-     ACCEPT udp -- 0.0.0.0/0 224.0.0.251 udp dpt:5353 ctstate NEW,UNTRACKED
-     ACCEPT udp -- 0.0.0.0/0 0.0.0.0/0 udp dpt:137 ctstate NEW,UNTRACKED
-     ACCEPT udp -- 0.0.0.0/0 0.0.0.0/0 udp dpt:138 ctstate NEW,UNTRACKED
-+    ACCEPT tcp -- 0.0.0.0/0 0.0.0.0/0 tcp dpt:9090 ctstate NEW,UNTRACKED
-     ACCEPT tcp -- 0.0.0.0/0 192.168.122.235 tcp dpt:22 ctstate NEW,UNTRACKED
-     ACCEPT tcp -- 10.10.10.0/24 192.168.111.222 tcp dpt:22 ctstate NEW,UNTRACKED
- ])
-@@ -63,6 +68,7 @@ IP6TABLES_LIST_RULES([filter], [IN_internal_allow], 0, [dnl
-     ACCEPT udp ::/0 ::/0 udp dpt:137 ctstate NEW,UNTRACKED
-     ACCEPT udp ::/0 ::/0 udp dpt:138 ctstate NEW,UNTRACKED
-     ACCEPT udp ::/0 fe80::/64 udp dpt:546 ctstate NEW,UNTRACKED
-+    ACCEPT tcp ::/0 ::/0 tcp dpt:9090 ctstate NEW,UNTRACKED
- ])
- 
- FWD_CHECK([-q --zone=internal --add-rich-rule='rule family=ipv4 service name="ssdp" accept'])
-@@ -76,6 +82,7 @@ NFT_LIST_RULES([inet], [filter_IN_internal_allow], 0, [dnl
-             udp dport 137 ct state new,untracked accept
-             udp dport 138 ct state new,untracked accept
-             ip6 daddr fe80::/64 udp dport 546 ct state new,untracked accept
-+            tcp dport 9090 ct state new,untracked accept
-             ip daddr 192.168.122.235 tcp dport 22 ct state new,untracked accept
-             ip daddr 192.168.111.222 ip saddr 10.10.10.0/24 tcp dport 22 ct state new,untracked accept
-             ip daddr 239.255.255.250 udp dport 1900 ct state new,untracked accept
-@@ -87,6 +94,7 @@ IPTABLES_LIST_RULES([filter], [IN_internal_allow], 0, [dnl
-     ACCEPT udp -- 0.0.0.0/0 224.0.0.251 udp dpt:5353 ctstate NEW,UNTRACKED
-     ACCEPT udp -- 0.0.0.0/0 0.0.0.0/0 udp dpt:137 ctstate NEW,UNTRACKED
-     ACCEPT udp -- 0.0.0.0/0 0.0.0.0/0 udp dpt:138 ctstate NEW,UNTRACKED
-+    ACCEPT tcp -- 0.0.0.0/0 0.0.0.0/0 tcp dpt:9090 ctstate NEW,UNTRACKED
-     ACCEPT tcp -- 0.0.0.0/0 192.168.122.235 tcp dpt:22 ctstate NEW,UNTRACKED
-     ACCEPT tcp -- 10.10.10.0/24 192.168.111.222 tcp dpt:22 ctstate NEW,UNTRACKED
-     ACCEPT udp -- 0.0.0.0/0 239.255.255.250 udp dpt:1900 ctstate NEW,UNTRACKED
-@@ -97,6 +105,7 @@ IP6TABLES_LIST_RULES([filter], [IN_internal_allow], 0, [dnl
-     ACCEPT udp ::/0 ::/0 udp dpt:137 ctstate NEW,UNTRACKED
-     ACCEPT udp ::/0 ::/0 udp dpt:138 ctstate NEW,UNTRACKED
-     ACCEPT udp ::/0 fe80::/64 udp dpt:546 ctstate NEW,UNTRACKED
-+    ACCEPT tcp ::/0 ::/0 tcp dpt:9090 ctstate NEW,UNTRACKED
- ])
- 
- FWD_CHECK([-q --zone=internal --add-rich-rule='rule family=ipv4 destination address="192.168.122.235/32" service name="mdns" accept'], 122, [ignore], [ignore])
+         dnl fib matching is pretty new in nftables. Don't use rpfilter on older
+         dnl kernels.
+         m4_if(nftables, FIREWALL_BACKEND, [
 -- 
-2.23.0
+2.27.0
 

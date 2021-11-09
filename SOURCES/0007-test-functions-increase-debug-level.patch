@@ -1,0 +1,27 @@
+From 9f1e32fd5dea726904ba3fc9373269d15b70dd7d Mon Sep 17 00:00:00 2001
+From: Eric Garver <eric@garver.life>
+Date: Fri, 5 Feb 2021 12:34:01 -0500
+Subject: [PATCH 07/22] test(functions): increase debug level
+
+(cherry picked from commit 39b7ad4a5568bb65cc46db4b70eb133e8625974f)
+(cherry picked from commit f78cc99a67a4b4ef3660703fd2e43db00634b6ca)
+---
+ src/tests/functions.at | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/tests/functions.at b/src/tests/functions.at
+index 562bc6105a8f..631beee6e2d8 100644
+--- a/src/tests/functions.at
++++ b/src/tests/functions.at
+@@ -11,7 +11,7 @@ m4_define([FWD_STOP_FIREWALLD], [
+ m4_define([FWD_START_FIREWALLD], [
+     FIREWALLD_ARGS="--nofork --nopid --log-file ./firewalld.log --system-config ./"
+     dnl if testsuite ran with debug flag, add debug output
+-    ${at_debug_p} && FIREWALLD_ARGS="--debug=3 ${FIREWALLD_ARGS}"
++    ${at_debug_p} && FIREWALLD_ARGS="--debug=10 ${FIREWALLD_ARGS}"
+     if test "x${FIREWALLD_DEFAULT_CONFIG}" != x ; then
+         FIREWALLD_ARGS+=" --default-config ${FIREWALLD_DEFAULT_CONFIG}"
+     fi
+-- 
+2.27.0
+
