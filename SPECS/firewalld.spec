@@ -1,7 +1,7 @@
 Summary: A firewall daemon with D-Bus interface providing a dynamic firewall
 Name: firewalld
 Version: 0.9.3
-Release: 7%{?dist}
+Release: 11%{?dist}
 URL:     http://www.firewalld.org
 License: GPLv2+
 Source0: https://github.com/firewalld/firewalld/releases/download/v%{version}/firewalld-%{version}.tar.gz
@@ -41,6 +41,16 @@ Patch33: 0033-fix-policy-warn-instead-of-error-for-overlapping-por.patch
 Patch34: 0034-test-zone-verify-overlapping-ports-don-t-halt-zone-l.patch
 Patch35: v1.0.0-0035-fix-ipset-normalize-entries-in-CIDR-notation.patch
 Patch36: v1.0.0-0036-fix-ipset-disallow-overlapping-entries.patch
+Patch37: 0037-docs-firewall-cmd-client-conntrack-helpers-must-use-.patch
+Patch38: 0038-fix-nftables-do-not-log-icmp-block-if-inversion.patch
+Patch39: 0039-test-icmp-don-t-log-blocked-if-ICMP-inversion.patch
+Patch40: 0040-fix-nftables-rich-source-address-with-netmask.patch
+Patch41: 0041-test-rich-source-address-with-netmask.patch
+Patch42: 0042-test-zone-source-with-netmask.patch
+Patch43: 0043-fix-fw_config-zone-on-rename-remove-then-add.patch
+Patch44: 0044-fix-io-functions-check_config-against-on-disk-conf.patch
+Patch45: 0045-fix-zone-detect-same-source-interface-in-zones.patch
+Patch46: 0046-test-zone-detect-same-source-interface-in-zones.patch
 
 BuildArch: noarch
 BuildRequires: autoconf
@@ -242,6 +252,18 @@ desktop-file-install --delete-original \
 %{_mandir}/man1/firewall-config*.1*
 
 %changelog
+* Tue Nov 16 2021 Eric Garver <egarver@redhat.com> - 0.9.3-11
+- fix(zone): detect same source/interface in zones
+
+* Tue Nov 16 2021 Eric Garver <egarver@redhat.com> - 0.9.3-10
+- fix(nftables): rich: source address with netmask
+
+* Tue Nov 16 2021 Eric Garver <egarver@redhat.com> - 0.9.3-9
+- fix(nftables): do not log icmp block if inversion
+
+* Tue Nov 16 2021 Eric Garver <egarver@redhat.com> - 0.9.3-8
+- docs(firewall-*cmd): client conntrack helpers must use a policy
+
 * Tue Jul 13 2021 Eric Garver <egarver@redhat.com> - 0.9.3-7
 - fix(ipset): disallow overlapping entries
 
