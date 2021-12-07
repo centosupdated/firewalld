@@ -1,12 +1,11 @@
 Summary: A firewall daemon with D-Bus interface providing a dynamic firewall
 Name: firewalld
 Version: 1.0.0
-Release: 3%{?dist}
+Release: 2%{?dist}
 URL:     http://www.firewalld.org
 License: GPLv2+
 Source0: https://github.com/firewalld/firewalld/releases/download/v%{version}/firewalld-%{version}.tar.gz
 Patch1: 0001-RHEL-only-Add-cockpit-by-default-to-some-zones.patch
-Patch2: 0002-fix-firewalld-keep-linux-capability-CAP_SYS_MODULE.patch
 BuildArch: noarch
 BuildRequires: autoconf
 BuildRequires: automake
@@ -228,9 +227,6 @@ rm -rf %{buildroot}%{_datadir}/firewalld/testsuite
 %{_mandir}/man1/firewall-config*.1*
 
 %changelog
-* Tue Sep 07 2021 Eric Garver <egarver@redhat.com> - 1.0.0-3
-- fix(firewalld): keep linux capability CAP_SYS_MODULE
-
 * Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 1.0.0-2
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
