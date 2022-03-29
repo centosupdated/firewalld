@@ -1,0 +1,26 @@
+From 8ef0683614704039f1dc7bfe22ace159f9961f15 Mon Sep 17 00:00:00 2001
+From: Eric Garver <eric@garver.life>
+Date: Wed, 15 Sep 2021 14:38:28 -0400
+Subject: [PATCH 42/50] test(zone): source with netmask
+
+(cherry picked from commit e635bdffa630c827ff0ed2fc2bb201d560631be0)
+(cherry picked from commit 818f39d4c3b029b12e744505cfe35b0b47bed7db)
+---
+ src/tests/cli/firewall-cmd.at | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/src/tests/cli/firewall-cmd.at b/src/tests/cli/firewall-cmd.at
+index 450737776a9f..f36f634853fa 100644
+--- a/src/tests/cli/firewall-cmd.at
++++ b/src/tests/cli/firewall-cmd.at
+@@ -214,6 +214,7 @@ sources: $1
+ 
+     check_zone_source([1.2.3.4])
+     check_zone_source([192.168.1.0/24])
++    check_zone_source([192.168.1.1/255.255.255.0])
+     IF_HOST_SUPPORTS_IPV6_RULES([
+     check_zone_source([3ffe:501:ffff::/64])
+     check_zone_source([dead:beef::babe])
+-- 
+2.27.0
+
