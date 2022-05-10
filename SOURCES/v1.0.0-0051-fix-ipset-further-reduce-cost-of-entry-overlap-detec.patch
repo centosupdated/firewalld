@@ -1,7 +1,7 @@
-From e61807c71c8532cfd23f9946d903beec7f496abc Mon Sep 17 00:00:00 2001
+From 33b10b9112f2f51df049315438204efec7a5434c Mon Sep 17 00:00:00 2001
 From: Eric Garver <eric@garver.life>
 Date: Tue, 25 Jan 2022 09:29:32 -0500
-Subject: [PATCH 39/39] fix(ipset): further reduce cost of entry overlap
+Subject: [PATCH 51/51] fix(ipset): further reduce cost of entry overlap
  detection
 
 This makes the complexity linear by sorting the networks ahead of time.

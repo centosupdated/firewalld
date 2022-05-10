@@ -1,7 +1,7 @@
-From 3eb0f3239b9b35a1c388a91fc2e546b1e87cb020 Mon Sep 17 00:00:00 2001
+From 34967402eda57d051b239c1551ecc0259881e7d4 Mon Sep 17 00:00:00 2001
 From: Eric Garver <eric@garver.life>
 Date: Tue, 30 Nov 2021 14:54:20 -0500
-Subject: [PATCH 37/39] fix(ipset): reduce cost of entry overlap detection
+Subject: [PATCH 49/51] fix(ipset): reduce cost of entry overlap detection
 
 This increases peak memory usage to reduce the duration it takes to
 apply the set entries. Building the list of IPv4Network objects up front

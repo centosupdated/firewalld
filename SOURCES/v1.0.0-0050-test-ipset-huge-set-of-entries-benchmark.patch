@@ -1,7 +1,7 @@
-From 976260a0d74009cea18f3c60e4b03e7f41de8fa9 Mon Sep 17 00:00:00 2001
+From 344753267f6b40d029a3b690cce74720a355cb4d Mon Sep 17 00:00:00 2001
 From: Eric Garver <eric@garver.life>
 Date: Tue, 30 Nov 2021 14:50:17 -0500
-Subject: [PATCH 38/39] test(ipset): huge set of entries benchmark
+Subject: [PATCH 50/51] test(ipset): huge set of entries benchmark
 
 Coverage: #881
 (cherry picked from commit 114936c71ab1b12a5598d06805b7e9e13f7ee190)
@@ -43,13 +43,13 @@ index 000000000000..c7326805b555
 +
 +FWD_END_TEST()
 diff --git a/src/tests/regression/regression.at b/src/tests/regression/regression.at
-index aadd948a459f..6ef6579434b1 100644
+index a20b913fbe59..4045563d0b91 100644
 --- a/src/tests/regression/regression.at
 +++ b/src/tests/regression/regression.at
-@@ -42,3 +42,4 @@ m4_include([regression/ipset_netmask_allowed.at])
- m4_include([regression/rhbz1940928.at])
- m4_include([regression/rhbz1936896.at])
- m4_include([regression/rhbz1914935.at])
+@@ -45,3 +45,4 @@ m4_include([regression/rhbz1914935.at])
+ m4_include([regression/gh696.at])
+ m4_include([regression/rhbz1917766.at])
+ m4_include([regression/rhbz2014383.at])
 +m4_include([regression/gh881.at])
 -- 
 2.31.1
