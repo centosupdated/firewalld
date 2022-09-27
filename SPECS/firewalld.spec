@@ -1,13 +1,15 @@
 Summary: A firewall daemon with D-Bus interface providing a dynamic firewall
 Name: firewalld
-Version: 1.0.0
-Release: 4%{?dist}
+Version: 1.1.1
+Release: 3%{?dist}
 URL:     http://www.firewalld.org
 License: GPLv2+
 Source0: https://github.com/firewalld/firewalld/releases/download/v%{version}/firewalld-%{version}.tar.gz
 Patch1: 0001-RHEL-only-Add-cockpit-by-default-to-some-zones.patch
-Patch2: 0002-fix-firewalld-keep-linux-capability-CAP_SYS_MODULE.patch
-Patch3: 0003-fix-firewalld-check-capng_apply-return-code.patch
+Patch2: 0002-test-functions-commonize-iptables-output-normalizati.patch
+Patch3: 0003-test-functions-normalize-iptables-ipv6-icmp-icmpv6.patch
+Patch4: 0004-fix-runtimeToPermanent-errors-for-interfaces-not-in-.patch
+Patch5: 0005-test-runtimeToPermanent-verify-when-NM-interfaces-pr.patch
 BuildArch: noarch
 BuildRequires: autoconf
 BuildRequires: automake
@@ -229,6 +231,15 @@ rm -rf %{buildroot}%{_datadir}/firewalld/testsuite
 %{_mandir}/man1/firewall-config*.1*
 
 %changelog
+* Wed Aug 03 2022 Eric Garver <egarver@redhat.com> - 1.1.1-3
+- fix(runtimeToPermanent): errors for interfaces not in zone
+
+* Fri Jul 15 2022 Eric Garver <egarver@redhat.com> - 1.1.1-2
+- test(functions): normalize iptables ipv6-icmp/icmpv6
+
+* Mon May 16 2022 Eric Garver <egarver@redhat.com> - 1.1.1-1
+- package rebase to v1.1.1
+
 * Mon Nov 22 2021 Eric Garver <egarver@redhat.com> - 1.0.0-4
 - fix(firewalld): check capng_apply() return code
 
