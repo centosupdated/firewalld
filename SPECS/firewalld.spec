@@ -1,15 +1,11 @@
 Summary: A firewall daemon with D-Bus interface providing a dynamic firewall
 Name: firewalld
-Version: 1.1.1
-Release: 3%{?dist}
+Version: 1.2.1
+Release: 1%{?dist}
 URL:     http://www.firewalld.org
 License: GPLv2+
 Source0: https://github.com/firewalld/firewalld/releases/download/v%{version}/firewalld-%{version}.tar.gz
 Patch1: 0001-RHEL-only-Add-cockpit-by-default-to-some-zones.patch
-Patch2: 0002-test-functions-commonize-iptables-output-normalizati.patch
-Patch3: 0003-test-functions-normalize-iptables-ipv6-icmp-icmpv6.patch
-Patch4: 0004-fix-runtimeToPermanent-errors-for-interfaces-not-in-.patch
-Patch5: 0005-test-runtimeToPermanent-verify-when-NM-interfaces-pr.patch
 BuildArch: noarch
 BuildRequires: autoconf
 BuildRequires: automake
@@ -141,7 +137,7 @@ rm -rf %{buildroot}%{_datadir}/firewalld/testsuite
 %systemd_postun_with_restart firewalld.service 
 
 %files -f %{name}.lang
-%doc COPYING README
+%doc COPYING README.md
 %{_sbindir}/firewalld
 %{_bindir}/firewall-cmd
 %{_bindir}/firewall-offline-cmd
@@ -150,7 +146,7 @@ rm -rf %{buildroot}%{_datadir}/firewalld/testsuite
 %dir %{_datadir}/zsh/site-functions
 %{_datadir}/zsh/site-functions/_firewalld
 %{_prefix}/lib/firewalld/icmptypes/*.xml
-%{_prefix}/lib/firewalld/ipsets/README
+%{_prefix}/lib/firewalld/ipsets/README.md
 %{_prefix}/lib/firewalld/policies/*.xml
 %{_prefix}/lib/firewalld/services/*.xml
 %{_prefix}/lib/firewalld/zones/*.xml
@@ -231,6 +227,9 @@ rm -rf %{buildroot}%{_datadir}/firewalld/testsuite
 %{_mandir}/man1/firewall-config*.1*
 
 %changelog
+* Mon Nov 07 2022 Eric Garver <egarver@redhat.com> - 1.2.1-1
+- package rebase to v1.2.1
+
 * Wed Aug 03 2022 Eric Garver <egarver@redhat.com> - 1.1.1-3
 - fix(runtimeToPermanent): errors for interfaces not in zone
 
